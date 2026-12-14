@@ -118,7 +118,7 @@ public static class PerkPurchaseEngine
 				CallOfMadnessPerkDef callOfMadnessPerkDef = perk.prerequisites[i];
 				if (callOfMadnessPerkDef != null && state.FindPerkRecord(((Def)callOfMadnessPerkDef).defName) == null)
 				{
-					return PerkPurchaseCheck.Blocked(PerkBlockReason.MissingPrerequisite, TaggedString.op_Implicit(((Def)callOfMadnessPerkDef).LabelCap));
+					return PerkPurchaseCheck.Blocked(PerkBlockReason.MissingPrerequisite, ((Def)callOfMadnessPerkDef).LabelCap);
 				}
 			}
 		}
@@ -135,7 +135,7 @@ public static class PerkPurchaseEngine
 			TraitDef val = FindConflictingTrait(pawn, perk.grantsTrait, perk.grantsTraitDegree);
 			if (val != null)
 			{
-				return PerkPurchaseCheck.Blocked(PerkBlockReason.ConflictingTrait, TaggedString.op_Implicit(((Def)val).LabelCap));
+				return PerkPurchaseCheck.Blocked(PerkBlockReason.ConflictingTrait, ((Def)val).LabelCap);
 			}
 		}
 		CostFor(perk, payWith, out var ci, out var ad);
@@ -176,7 +176,7 @@ public static class PerkPurchaseEngine
 		PerkPurchaseCheck perkPurchaseCheck = CanPurchase(pawn, comp, perk, payWith);
 		if (!perkPurchaseCheck.allowed)
 		{
-			Messages.Message(perkPurchaseCheck.Message, LookTargets.op_Implicit((Thing)(object)pawn), MessageTypeDefOf.RejectInput, false);
+			Messages.Message(perkPurchaseCheck.Message, (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.RejectInput, false);
 			return false;
 		}
 		CostFor(perk, payWith, out var ci, out var ad);
@@ -207,7 +207,7 @@ public static class PerkPurchaseEngine
 		}
 		if (perk.grantsHediff != null && !pawn.health.hediffSet.HasHediff(perk.grantsHediff, false))
 		{
-			pawn.health.AddHediff(perk.grantsHediff, (BodyPartRecord)null, (Nullable)null, (DamageResult)null);
+			pawn.health.AddHediff(perk.grantsHediff, null, null);
 		}
 		state.purchasedPerks.Add(new PerkPurchaseRecord
 		{
@@ -379,7 +379,7 @@ public static class PerkPurchaseEngine
 				CallOfMadnessPerkDef callOfMadnessPerkDef = mastery.prerequisites[i];
 				if (callOfMadnessPerkDef != null && state.FindPerkRecord(((Def)callOfMadnessPerkDef).defName) == null)
 				{
-					return PerkPurchaseCheck.Blocked(PerkBlockReason.MissingPrerequisite, TaggedString.op_Implicit(((Def)callOfMadnessPerkDef).LabelCap));
+					return PerkPurchaseCheck.Blocked(PerkBlockReason.MissingPrerequisite, ((Def)callOfMadnessPerkDef).LabelCap);
 				}
 			}
 		}
@@ -411,7 +411,7 @@ public static class PerkPurchaseEngine
 		PerkPurchaseCheck perkPurchaseCheck = CanPurchaseMasteryLevel(pawn, comp, mastery);
 		if (!perkPurchaseCheck.allowed)
 		{
-			Messages.Message(perkPurchaseCheck.Message, LookTargets.op_Implicit((Thing)(object)pawn), MessageTypeDefOf.RejectInput, false);
+			Messages.Message(perkPurchaseCheck.Message, (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.RejectInput, false);
 			return false;
 		}
 		FourfoldImplantState state = comp.State;

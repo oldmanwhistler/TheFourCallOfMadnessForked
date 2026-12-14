@@ -144,7 +144,7 @@ public static class CoMDebugActions
 				text += "\n\nOver capacity. These points are spendable, but a perk still needs capacity at least equal to its cost - buy Expanded Archive to raise it.";
 			}
 			CoMLog.Msg(text);
-			Messages.Message(text, LookTargets.op_Implicit((Thing)(object)((HediffComp)comp).Pawn), MessageTypeDefOf.NeutralEvent, false);
+			Messages.Message(text, (LookTargets)(Thing)(object)((HediffComp)comp).Pawn, MessageTypeDefOf.NeutralEvent, false);
 		}
 	}
 
@@ -230,7 +230,7 @@ public static class CoMDebugActions
 		int num8 = 0;
 		for (int i = 0; i < 300; i++)
 		{
-			Pawn val2 = PawnGenerator.GeneratePawn(new PawnGenerationRequest(coM_KnifeBeliever, val, (PawnGenerationContext)2, (Nullable)PlanetTile.op_Implicit(-1), true, false, false, true, false, 1f, false, true, false, true, true, false, false, false, false, 0f, 0f, (Pawn)null, 1f, (Predicate<Pawn>)null, (Predicate<Pawn>)null, (IEnumerable<TraitDef>)null, (IEnumerable<TraitDef>)null, (float?)null, (float?)null, (float?)null, (Nullable)null, (string)null, (string)null, (RoyalTitleDef)null, (Ideo)null, false, false, false, false, (List<GeneDef>)null, (List<GeneDef>)null, (XenotypeDef)null, (CustomXenotype)null, (List<XenotypeDef>)null, 0f, (DevelopmentalStage)8, (Func<XenotypeDef, PawnKindDef>)null, (Nullable)null, (Nullable)null, false, false, false, -1, 0, false));
+			Pawn val2 = PawnGenerator.GeneratePawn(new PawnGenerationRequest(coM_KnifeBeliever, val, (PawnGenerationContext)2, (PlanetTile?)PlanetTile.Invalid, true, false, false, true, false, 1f, false, true, false, true, true, false, false, false, false, 0f, 0f, (Pawn)null, 1f, (Predicate<Pawn>)null, (Predicate<Pawn>)null, (IEnumerable<TraitDef>)null, (IEnumerable<TraitDef>)null, (float?)null, (float?)null, (float?)null, (Gender?)null, (string)null, (string)null, (RoyalTitleDef)null, (Ideo)null, false, false, false, false, (List<GeneDef>)null, (List<GeneDef>)null, (XenotypeDef)null, (CustomXenotype)null, (List<XenotypeDef>)null, 0f, (DevelopmentalStage)8, (Func<XenotypeDef, PawnKindDef>)null, (FloatRange?)null, (FloatRange?)null, false, false, false, -1, 0, false));
 			if (val2 == null)
 			{
 				continue;

@@ -27,7 +27,7 @@ public class ScenPart_FourfoldImplant : ScenPart_PawnModifier
 			}
 			else
 			{
-				pawn.health.AddHediff(CoM_HediffDefOf.CoM_FourfoldCorticalImplant, val, (Nullable)null, (DamageResult)null);
+				pawn.health.AddHediff(CoM_HediffDefOf.CoM_FourfoldCorticalImplant, val);
 			}
 		}
 	}

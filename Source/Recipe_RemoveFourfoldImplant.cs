@@ -21,7 +21,7 @@ public class Recipe_RemoveFourfoldImplant : Recipe_RemoveImplant
 		}
 		if (billDoer != null)
 		{
-			bool flag = ((Recipe_Surgery)this).CheckSurgeryFail(billDoer, pawn, ingredients, part, bill);
+			bool flag = CheckSurgeryFail(billDoer, pawn, ingredients, part, bill);
 			if (!flag && CoMDebugActions.ForceSurgeryFailure)
 			{
 				CoMLog.Msg("Forcing extraction failure on " + ((Entity)pawn).LabelShort + " (dev override).");
@@ -57,8 +57,8 @@ public class Recipe_RemoveFourfoldImplant : Recipe_RemoveImplant
 		pawn.health.RemoveHediff(val);
 		if (PawnUtility.ShouldSendNotificationAbout(pawn))
 		{
-			Messages.Message(hostRefundResult.AnythingRefunded ? ("The fourfold cortical implant has been extracted from " + ((Entity)pawn).LabelShortCap + ". Its host configuration was refunded: " + hostRefundResult.refundedCI + " cortical imprints and " + hostRefundResult.refundedAD + " adaptive data.") : ("The fourfold cortical implant has been extracted from " + ((Entity)pawn).LabelShortCap + "."), LookTargets.op_Implicit(val2), MessageTypeDefOf.PositiveEvent, false);
+			Messages.Message(hostRefundResult.AnythingRefunded ? ("The fourfold cortical implant has been extracted from " + ((Entity)pawn).LabelShortCap + ". Its host configuration was refunded: " + hostRefundResult.refundedCI + " cortical imprints and " + hostRefundResult.refundedAD + " adaptive data.") : ("The fourfold cortical implant has been extracted from " + ((Entity)pawn).LabelShortCap + "."), (LookTargets)val2, MessageTypeDefOf.PositiveEvent, false);
 		}
-		((Recipe_Surgery)this).OnSurgerySuccess(pawn, part, billDoer, ingredients, bill);
+		OnSurgerySuccess(pawn, part, billDoer, ingredients, bill);
 	}
 }

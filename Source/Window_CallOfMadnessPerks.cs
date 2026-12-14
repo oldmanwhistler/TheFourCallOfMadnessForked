@@ -110,12 +110,12 @@ public class Window_CallOfMadnessPerks : Window
 		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
 		float num = (rect.width - 6f) / 2f;
 		GUI.color = (showingSummary ? Color.gray : Color.white);
-		if (Widgets.ButtonText(new Rect(rect.x, rect.y, num, rect.height), "Perks", true, true, true, (Nullable)null))
+		if (Widgets.ButtonText(new Rect(rect.x, rect.y, num, rect.height), "Perks", true, true, true, null))
 		{
 			showingSummary = false;
 		}
 		GUI.color = (showingSummary ? Color.white : Color.gray);
-		if (Widgets.ButtonText(new Rect(rect.x + num + 6f, rect.y, num, rect.height), "Summary", true, true, true, (Nullable)null))
+		if (Widgets.ButtonText(new Rect(rect.x + num + 6f, rect.y, num, rect.height), "Summary", true, true, true, null))
 		{
 			showingSummary = true;
 		}
@@ -173,15 +173,15 @@ public class Window_CallOfMadnessPerks : Window
 		}
 		foreach (KeyValuePair<PawnCapacityDef, float> capacityOffset in aggregates.CapacityOffsets)
 		{
-			list.Add(TaggedString.op_Implicit(((Def)capacityOffset.Key).LabelCap + "  " + ((capacityOffset.Value >= 0f) ? "+" : "") + (capacityOffset.Value * 100f).ToString("0.#") + "%"));
+			list.Add(((Def)capacityOffset.Key).LabelCap + "  " + ((capacityOffset.Value >= 0f) ? "+" : "") + (capacityOffset.Value * 100f).ToString("0.#") + "%");
 		}
 		foreach (KeyValuePair<StatDef, float> offset in aggregates.Offsets)
 		{
-			list.Add(TaggedString.op_Implicit(((Def)offset.Key).LabelCap + "  " + ((offset.Value >= 0f) ? "+" : "") + offset.Value.ToString("0.###")));
+			list.Add(((Def)offset.Key).LabelCap + "  " + ((offset.Value >= 0f) ? "+" : "") + offset.Value.ToString("0.###"));
 		}
 		foreach (KeyValuePair<StatDef, float> factor in aggregates.Factors)
 		{
-			list.Add(TaggedString.op_Implicit(((Def)factor.Key).LabelCap + "  x" + factor.Value.ToString("0.###")));
+			list.Add(((Def)factor.Key).LabelCap + "  x" + factor.Value.ToString("0.###"));
 		}
 		list.Sort(StringComparer.Ordinal);
 		if (list.Count == 0)
@@ -220,7 +220,7 @@ public class Window_CallOfMadnessPerks : Window
 		Widgets.Label(rect, "Cortical imprints " + FormatBalance(state.corticalImprints, state.ciCapacity) + "        Adaptive data " + FormatBalance(state.adaptiveData, state.adCapacity));
 		if (state.corticalImprints > state.ciCapacity || state.adaptiveData > state.adCapacity)
 		{
-			TooltipHandler.TipRegion(rect, TipSignal.op_Implicit("A balance above capacity comes from an extraction refund or a dev grant. Those points are yours and are fully spendable, but that currency earns nothing new until it falls back below capacity, and a purchase still requires capacity at least equal to its cost."));
+			TooltipHandler.TipRegion(rect, (TipSignal)"A balance above capacity comes from an extraction refund or a dev grant. Those points are yours and are fully spendable, but that currency earns nothing new until it falls back below capacity, and a purchase still requires capacity at least equal to its cost.");
 		}
 	}
 
@@ -351,7 +351,7 @@ public class Window_CallOfMadnessPerks : Window
 			}
 			SoundStarter.PlayOneShotOnCamera(SoundDefOf.Click, (Map)null);
 		}
-		TooltipHandler.TipRegion(rect, TipSignal.op_Implicit(flag ? "Click to expand this lane." : "Click to collapse this lane."));
+		TooltipHandler.TipRegion(rect, (TipSignal)(flag ? "Click to expand this lane." : "Click to collapse this lane."));
 	}
 
 	private void DrawPerkRow(Rect rect, CallOfMadnessPerkDef perk, FourfoldImplantState state, bool canTransact)
@@ -415,7 +415,7 @@ public class Window_CallOfMadnessPerks : Window
 		GUI.color = Color.white;
 		if (!GenText.NullOrEmpty(((Def)perk).description))
 		{
-			TooltipHandler.TipRegion(rect, TipSignal.op_Implicit(((Def)perk).description));
+			TooltipHandler.TipRegion(rect, ((Def)perk).description);
 		}
 		if (flag)
 		{
@@ -444,9 +444,9 @@ public class Window_CallOfMadnessPerks : Window
 		{
 			GUI.color = ColorLibrary.RedReadable;
 		}
-		bool flag2 = Widgets.ButtonText(val, text, true, true, flag, (Nullable)null);
+		bool flag2 = Widgets.ButtonText(val, text, true, true, flag, null);
 		GUI.color = Color.white;
-		TooltipHandler.TipRegion(val, TipSignal.op_Implicit(flag ? ("Remove this perk for " + fee + ((currency == ImplantCurrency.CorticalImprints) ? " cortical imprints" : " adaptive data") + ".\n\nThis is a FEE, not a refund. The points are spent, the perk is gone, and extraction will not pay anything back for it later.") : why));
+		TooltipHandler.TipRegion(val, flag ? ("Remove this perk for " + fee + ((currency == ImplantCurrency.CorticalImprints) ? " cortical imprints" : " adaptive data") + ".\n\nThis is a FEE, not a refund. The points are spent, the perk is gone, and extraction will not pay anything back for it later.") : why);
 		if (flag2)
 		{
 			PerkRemoval.TryRemove(pawn, comp, perk);
@@ -505,7 +505,7 @@ public class Window_CallOfMadnessPerks : Window
 		{
 			GUI.color = ColorLibrary.RedReadable;
 		}
-		bool flag = Widgets.ButtonText(rect, label, true, true, perkPurchaseCheck.allowed, (Nullable)null);
+		bool flag = Widgets.ButtonText(rect, label, true, true, perkPurchaseCheck.allowed, null);
 		GUI.color = Color.white;
 		if (flag)
 		{
@@ -513,7 +513,7 @@ public class Window_CallOfMadnessPerks : Window
 		}
 		if (!perkPurchaseCheck.allowed && Mouse.IsOver(rect))
 		{
-			TooltipHandler.TipRegion(rect, TipSignal.op_Implicit(perkPurchaseCheck.Message));
+			TooltipHandler.TipRegion(rect, perkPurchaseCheck.Message);
 		}
 	}
 
@@ -546,7 +546,7 @@ public class Window_CallOfMadnessPerks : Window
 		int num = MasteryCosts.CostForNextLevel(mastery.costBase, mastery.costPerLevel, currentLevel);
 		string text = ((mastery.costMode == PerkCostMode.ADOnly) ? " AD" : " CI");
 		Rect val = new Rect(rect.x + 8f, rect.y + 4f, rect.width - 202f - 16f, rect.height - 8f);
-		Widgets.Label(new Rect(val.x, val.y, val.width, 22f), TaggedString.op_Implicit(((Def)mastery).LabelCap + "  (level ") + currentLevel + ")");
+		Widgets.Label(new Rect(val.x, val.y, val.width, 22f), ((Def)mastery).LabelCap + "  (level " + currentLevel + ")");
 		PerkPurchaseCheck perkPurchaseCheck = PerkPurchaseEngine.CanPurchaseMasteryLevel(pawn, comp, mastery);
 		string text2 = "Next level: " + num + text + (perkPurchaseCheck.allowed ? "" : ("  -  " + perkPurchaseCheck.ShortMessage));
 		GUI.color = (perkPurchaseCheck.allowed ? Color.white : BlockColor(perkPurchaseCheck.reason));
@@ -556,7 +556,7 @@ public class Window_CallOfMadnessPerks : Window
 		GUI.color = Color.white;
 		if (!GenText.NullOrEmpty(((Def)mastery).description))
 		{
-			TooltipHandler.TipRegion(rect, TipSignal.op_Implicit(((Def)mastery).description));
+			TooltipHandler.TipRegion(rect, ((Def)mastery).description);
 		}
 		if (canTransact)
 		{
@@ -565,7 +565,7 @@ public class Window_CallOfMadnessPerks : Window
 			{
 				GUI.color = ColorLibrary.RedReadable;
 			}
-			bool flag = Widgets.ButtonText(val2, "+1", true, true, perkPurchaseCheck.allowed, (Nullable)null);
+			bool flag = Widgets.ButtonText(val2, "+1", true, true, perkPurchaseCheck.allowed, null);
 			GUI.color = Color.white;
 			if (flag)
 			{
@@ -573,7 +573,7 @@ public class Window_CallOfMadnessPerks : Window
 			}
 			if (!perkPurchaseCheck.allowed && Mouse.IsOver(val2))
 			{
-				TooltipHandler.TipRegion(val2, TipSignal.op_Implicit(perkPurchaseCheck.Message));
+				TooltipHandler.TipRegion(val2, perkPurchaseCheck.Message);
 			}
 		}
 	}

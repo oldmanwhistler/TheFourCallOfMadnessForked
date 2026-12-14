@@ -220,7 +220,7 @@ public class HediffComp_Reconstituting : HediffComp
 		}
 		if (num > 0)
 		{
-			pawn.health.CheckForStateChange((Nullable)null, (Hediff)null);
+			pawn.health.CheckForStateChange(null, null);
 		}
 		return num;
 	}

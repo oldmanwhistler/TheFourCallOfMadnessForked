@@ -37,14 +37,14 @@ public static class Patch_HealthTracker_ShouldBeDead_Immortality
 		{
 			return true;
 		}
-		return PawnCapacityUtility.CalculatePartEfficiency(pawn.health.hediffSet, val, false, (List<CapacityImpactor>)null) <= 0.0001f;
+		return PawnCapacityUtility.CalculatePartEfficiency(pawn.health.hediffSet, val, false, (List<PawnCapacityUtility.CapacityImpactor>)null) <= 0.0001f;
 	}
 
 	private static void BeginReconstituting(Pawn pawn)
 	{
 		if (!pawn.health.hediffSet.HasHediff(CoM_HediffDefOf.CoM_Reconstituting, false))
 		{
-			pawn.health.AddHediff(CoM_HediffDefOf.CoM_Reconstituting, (BodyPartRecord)null, (Nullable)null, (DamageResult)null);
+			pawn.health.AddHediff(CoM_HediffDefOf.CoM_Reconstituting, null, (DamageInfo?)null, null);
 			CoMLog.Msg(((Entity)pawn).LabelShort + " should have died; the four refused and began reconstituting. Thirteen hours.");
 		}
 	}

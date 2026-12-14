@@ -68,7 +68,7 @@ public class Need_TheFour(Pawn pawn) : Need(pawn)
 		{
 			if (CallOfMadnessMod.TheFourEnabled && Implant != null)
 			{
-				return ((Need)this).ShowOnNeedList;
+				return base.ShowOnNeedList;
 			}
 			return false;
 		}
@@ -80,13 +80,13 @@ public class Need_TheFour(Pawn pawn) : Need(pawn)
 		{
 			if (CallOfMadnessMod.TheFourEnabled && Implant != null)
 			{
-				return ((Need)this).IsFrozen;
+				return base.IsFrozen;
 			}
 			return true;
 		}
 	}
 
-	public bool IsDormant => ((Need)this).IsFrozen;
+	public bool IsDormant => base.IsFrozen;
 
 	public override void SetInitialLevel()
 	{
@@ -102,7 +102,7 @@ public class Need_TheFour(Pawn pawn) : Need(pawn)
 		}
 		int num2 = num - lastDecayTick;
 		lastDecayTick = num;
-		if (!((Need)this).IsFrozen && num2 > 0)
+		if (!base.IsFrozen && num2 > 0)
 		{
 			if (num2 > 2500)
 			{
@@ -114,7 +114,7 @@ public class Need_TheFour(Pawn pawn) : Need(pawn)
 
 	public void Notify_CloseRangeDeath(VictimClass victimClass)
 	{
-		if (!((Need)this).IsFrozen)
+		if (!base.IsFrozen)
 		{
 			float num = TheFour.RewardFor(victimClass);
 			if (num > 0f)

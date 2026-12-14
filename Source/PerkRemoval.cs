@@ -53,7 +53,7 @@ public static class PerkRemoval
 		CallOfMadnessPerkDef callOfMadnessPerkDef = FindOwnedDependent(state, perk);
 		if (callOfMadnessPerkDef != null)
 		{
-			why = TaggedString.op_Implicit(((Def)callOfMadnessPerkDef).LabelCap + " requires this and is still installed.");
+			why = ((Def)callOfMadnessPerkDef).LabelCap + " requires this and is still installed.";
 			return false;
 		}
 		currency = ((perkPurchaseRecord.paidCI <= 0) ? ImplantCurrency.AdaptiveData : ImplantCurrency.CorticalImprints);
@@ -88,7 +88,7 @@ public static class PerkRemoval
 		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
 		if (!CanRemove(pawn, comp, perk, out var fee, out var currency, out var why))
 		{
-			Messages.Message(why, LookTargets.op_Implicit((Thing)(object)pawn), MessageTypeDefOf.RejectInput, false);
+			Messages.Message(why, (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.RejectInput, false);
 			return false;
 		}
 		FourfoldImplantState state = comp.State;
@@ -99,7 +99,7 @@ public static class PerkRemoval
 		PerkPurchaseEngine.ApplyDerivedState(state);
 		comp.InvalidateAggregates();
 		CoMLog.Msg(((Entity)pawn).LabelShort + " had " + ((Def)perk).defName + " removed for " + fee + ((currency == ImplantCurrency.CorticalImprints) ? " CI." : " AD."));
-		Messages.Message(TaggedString.op_Implicit(((Def)perk).LabelCap + " removed."), LookTargets.op_Implicit((Thing)(object)pawn), MessageTypeDefOf.NeutralEvent, false);
+		Messages.Message(((Def)perk).LabelCap + " removed.", (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.NeutralEvent, false);
 		return true;
 	}
 

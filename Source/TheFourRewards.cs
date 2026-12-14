@@ -38,7 +38,7 @@ public static class TheFourRewards
 			GameComponent_CallOfMadness current = GameComponent_CallOfMadness.Current;
 			if (current != null && current.TryDiscoverTheFour())
 			{
-				Messages.Message("The Four noticed.", LookTargets.op_Implicit((Thing)(object)host), MessageTypeDefOf.NeutralEvent, false);
+				Messages.Message("The Four noticed.", (LookTargets)(Thing)(object)host, MessageTypeDefOf.NeutralEvent, false);
 			}
 		}
 	}

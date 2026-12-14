@@ -69,7 +69,7 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 		if (val4 != null)
 		{
 			int num = Rand.RangeInclusive((int)minQuality, (int)maxQuality);
-			val4.SetQuality((QualityCategory)(byte)num, (Nullable)(ArtGenerationContext)1);
+			val4.SetQuality((QualityCategory)(byte)num, ArtGenerationContext.Colony);
 		}
 		return val3;
 	}

@@ -139,7 +139,7 @@ public static class ImplantTransfer
 		Map mapHeld = ((Thing)pawn).MapHeld;
 		if (mapHeld != null)
 		{
-			return GenPlace.TryPlaceThing(implant, ((Thing)pawn).PositionHeld, mapHeld, (ThingPlaceMode)1, (Action<Thing, int>)null, (Predicate<IntVec3>)null, (Nullable)null, 1);
+			return GenPlace.TryPlaceThing(implant, ((Thing)pawn).PositionHeld, mapHeld, (ThingPlaceMode)1, (Action<Thing, int>)null, (Predicate<IntVec3>)null, null, 1);
 		}
 		if (CaravanUtility.IsCaravanMember(pawn))
 		{

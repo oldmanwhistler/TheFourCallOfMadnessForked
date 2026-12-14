@@ -22,7 +22,7 @@ public class GameComponent_CallOfMadness(Game game) : GameComponent
 	{
 		get
 		{
-			Game game = Current.Game;
+			Game game = Verse.Current.Game;
 			if (game != null)
 			{
 				return game.GetComponent<GameComponent_CallOfMadness>();

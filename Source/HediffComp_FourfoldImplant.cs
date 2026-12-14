@@ -79,7 +79,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 		InvalidateAggregates();
 	}
 
-	public override void Notify_KilledPawn(Pawn victim, Nullable dinfo)
+	public override void Notify_KilledPawn(Pawn victim, DamageInfo? dinfo)
 	{
 		((HediffComp)this).Notify_KilledPawn(victim, dinfo);
 		if (victim == null || victim == ((HediffComp)this).Pawn)
@@ -141,7 +141,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 		if (pawn != null && PawnUtility.ShouldSendNotificationAbout(pawn))
 		{
 			string text = ((currency == ImplantCurrency.CorticalImprints) ? "cortical imprints" : "adaptive data");
-			Messages.Message(((Entity)pawn).LabelShortCap + "'s implant archive is full: " + discarded + " " + text + " could not be stored. Expand the archive to keep earning.", LookTargets.op_Implicit((Thing)(object)pawn), MessageTypeDefOf.NegativeEvent, false);
+			Messages.Message(((Entity)pawn).LabelShortCap + "'s implant archive is full: " + discarded + " " + text + " could not be stored. Expand the archive to keep earning.", (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.NegativeEvent, false);
 		}
 	}
 
