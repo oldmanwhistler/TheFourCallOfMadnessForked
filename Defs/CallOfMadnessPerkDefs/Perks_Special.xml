@@ -30,7 +30,7 @@
   <CallOfMadness.CallOfMadnessPerkDef>
     <defName>CoM_SureFooting</defName>
     <label>sure footing</label>
-    <description>Mud, marsh, sand and snow stop registering as obstacles. The host's pace over broken ground is the same as over a paved floor.\n\nIgnores terrain movement penalties, on the map and while travelling in a caravan.\n\nOne implanted traveller is enough to speed up a whole caravan.</description>
+    <description>Mud, marsh, sand and snow stop registering as obstacles. The host's pace over broken ground is the same as over a paved floor.\n\nIgnores terrain movement penalties, on the map and while traveling in a caravan.\n\nOne implanted traveler is enough to speed up a whole caravan.</description>
     <lane>Special</lane>
     <tier>5</tier>
     <uiOrder>0</uiOrder>

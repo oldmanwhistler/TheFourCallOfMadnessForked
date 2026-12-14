@@ -45,13 +45,13 @@ Craft the Fourfold cortical implant and install it in a colonist. Killing humanl
 
 Use the implant's perk window to buy updates. The control is on the pawn's gizmo bar.
 
-Imprinting - multiply what every kill pays
-Archive - the capacity that gates everything above
+- Upgrade/Imprinting - multiply what every kill pays
+- Upgrade/Archive - the capacity that gates everything above
 Rites - repeatable services
-Melee - damage, hit chance, dodge, armour penetration
-Ranged - aim time, cooldown, shooting accuracy
-Attack - raw outgoing damage
-Defense - sharp and blunt armour, incoming damage
+- Combat/Melee - damage, hit chance, dodge, armour penetration
+- Combat/Ranged - aim time, cooldown, shooting accuracy
+- Combat/Attack - raw outgoing damage
+- Combat/Defense - sharp and blunt armour, incoming damage
 Survival - regeneration, hunger, sleep, temperature, immunity
 Mobility - move speed and rough terrain
 Expedition - carrying capacity and caravan pace

@@ -15,6 +15,8 @@ public class Window_CallOfMadnessPerks : Window
 
 	private const float LaneGapAbove = 14f;
 
+	private const float GroupHeaderHeight = 30f;
+
 	private const float LaneGapBelow = 6f;
 
 	private const float HeaderBlockHeight = 78f;
@@ -186,7 +188,23 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawBalances(Rect rect, FourfoldImplantState state)
 	{
-		Widgets.Label(rect, "Cortical imprints " + FormatBalance(state.corticalImprints, state.ciCapacity) + "        Adaptive data " + FormatBalance(state.adaptiveData, state.adCapacity));
+		const float buttonWidth = 92f;
+		const float buttonGap = 6f;
+		float buttonsWidth = buttonWidth * 2f + buttonGap;
+		Rect balanceRect = new Rect(rect.x, rect.y, rect.width - buttonsWidth - 10f, rect.height);
+		Widgets.Label(balanceRect, "Cortical imprints " + FormatBalance(state.corticalImprints, state.ciCapacity) + "        Adaptive data " + FormatBalance(state.adaptiveData, state.adCapacity));
+		float buttonY = rect.y - 3f;
+		float collapseX = rect.xMax - buttonWidth;
+		float expandX = collapseX - buttonWidth - buttonGap;
+		if (Widgets.ButtonText(new Rect(expandX, buttonY, buttonWidth, rect.height + 4f), "CoM_ExpandAllLanes".Translate()))
+		{
+			CollapsedLanes.Clear();
+		}
+		if (Widgets.ButtonText(new Rect(collapseX, buttonY, buttonWidth, rect.height + 4f), "CoM_CollapseAllLanes".Translate()))
+		{
+			foreach (CallOfMadnessPerkDef perk in PerkPurchaseEngine.AllPerks())
+				if (!string.IsNullOrEmpty(perk.lane)) CollapsedLanes.Add(perk.lane);
+		}
 		if (state.corticalImprints > state.ciCapacity || state.adaptiveData > state.adCapacity)
 		{
 			TooltipHandler.TipRegion(rect, (TipSignal)"A balance above capacity comes from an extraction refund or a dev grant. Those points are yours and are fully spendable, but that currency earns nothing new until it falls back below capacity, and a purchase still requires capacity at least equal to its cost.");
@@ -212,29 +230,43 @@ public class Window_CallOfMadnessPerks : Window
 			Widgets.Label(outRect, "No perks are defined yet.");
 			return;
 		}
+		List<CallOfMadnessPerkLaneGroupDef> groups = DefDatabase<CallOfMadnessPerkLaneGroupDef>.AllDefsListForReading;
 		float num = 0f;
 		string text = null;
+		CallOfMadnessPerkLaneGroupDef currentGroup = null;
 		for (int i = 0; i < list.Count; i++)
 		{
+			CallOfMadnessPerkLaneGroupDef group = GroupForLane(list[i].lane, groups);
 			if (list[i].lane != text)
 			{
+				if (group != currentGroup && group != null) num += 8f + GroupHeaderHeight;
+				currentGroup = group;
 				text = list[i].lane;
-				num += 52f;
+				num += 14f + LaneHeaderHeight + LaneHeaderHeight + LaneGapBelow;
 			}
-			if (!IsCollapsed(list[i].lane))
-			{
-				num += 56f;
-			}
+			if (!IsCollapsed(list[i].lane)) num += 56f;
 		}
 		Rect val = new Rect(0f, 0f, outRect.width - 20f, num);
 		Widgets.BeginScrollView(outRect, ref scrollPosition, val, true);
 		float num2 = 0f;
 		string text2 = null;
+		CallOfMadnessPerkLaneGroupDef currentDrawGroup = null;
 		for (int j = 0; j < list.Count; j++)
 		{
 			CallOfMadnessPerkDef callOfMadnessPerkDef = list[j];
 			if (callOfMadnessPerkDef.lane != text2)
 			{
+				CallOfMadnessPerkLaneGroupDef group = GroupForLane(callOfMadnessPerkDef.lane, groups);
+				if (group != currentDrawGroup && group != null)
+				{
+					num2 += 8f;
+					Widgets.DrawMenuSection(new Rect(0f, num2, val.width, GroupHeaderHeight));
+					Text.Anchor = (TextAnchor)3;
+					Widgets.Label(new Rect(8f, num2, val.width - 16f, GroupHeaderHeight), ((Def)group).LabelCap);
+					Text.Anchor = (TextAnchor)0;
+					num2 += GroupHeaderHeight;
+					currentDrawGroup = group;
+				}
 				text2 = callOfMadnessPerkDef.lane;
 				num2 += 14f;
 				DrawLaneHeader(new Rect(0f, num2, val.width, 32f), text2, list, state);
@@ -268,16 +300,40 @@ public class Window_CallOfMadnessPerks : Window
 
 	private static int ComparePerks(CallOfMadnessPerkDef a, CallOfMadnessPerkDef b)
 	{
-		int num = string.Compare(a.lane, b.lane, StringComparison.Ordinal);
-		if (num != 0)
+		List<CallOfMadnessPerkLaneGroupDef> groups = DefDatabase<CallOfMadnessPerkLaneGroupDef>.AllDefsListForReading;
+		CallOfMadnessPerkLaneGroupDef groupA = GroupForLane(a.lane, groups);
+		CallOfMadnessPerkLaneGroupDef groupB = GroupForLane(b.lane, groups);
+		int groupOrderA = groupA?.uiOrder ?? int.MaxValue;
+		int groupOrderB = groupB?.uiOrder ?? int.MaxValue;
+		int num = groupOrderA.CompareTo(groupOrderB);
+		if (num != 0) return num;
+		if (groupA != groupB)
 		{
-			return num;
+			num = string.Compare(groupA?.defName ?? a.lane, groupB?.defName ?? b.lane, StringComparison.Ordinal);
+			if (num != 0) return num;
+		}
+		if (groupA != null && groupA == groupB)
+		{
+			num = groupA.LaneOrder(a.lane).CompareTo(groupA.LaneOrder(b.lane));
+			if (num != 0) return num;
+		}
+		else
+		{
+			num = string.Compare(a.lane, b.lane, StringComparison.Ordinal);
+			if (num != 0) return num;
 		}
 		if (a.uiOrder != b.uiOrder)
 		{
 			return a.uiOrder.CompareTo(b.uiOrder);
 		}
 		return a.tier.CompareTo(b.tier);
+	}
+
+	private static CallOfMadnessPerkLaneGroupDef GroupForLane(string lane, List<CallOfMadnessPerkLaneGroupDef> groups)
+	{
+		for (int i = 0; i < groups.Count; i++)
+			if (groups[i].lanes != null && groups[i].lanes.Contains(lane)) return groups[i];
+		return null;
 	}
 
 	private static bool IsCollapsed(string lane)

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+    <defName>CoM_LaneGroup_Upgrades</defName>
+    <label>Upgrades</label>
+    <uiOrder>0</uiOrder>
+    <lanes><li>Cortical imprinting</li><li>Adaptive imprinting</li><li>Archive</li><li>Rites</li></lanes>
+  </CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+  <CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+    <defName>CoM_LaneGroup_Body</defName>
+    <label>Body</label>
+    <uiOrder>100</uiOrder>
+    <lanes><li>Labor</li><li>Mobility</li><li>Survival</li><li>Expedition</li></lanes>
+  </CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+
+  <CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+    <defName>CoM_LaneGroup_Combat</defName>
+    <label>Combat</label>
+    <uiOrder>200</uiOrder>
+    <lanes><li>Attack</li><li>Defense</li><li>Melee</li><li>Ranged</li></lanes>
+  </CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+
+  <CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+    <defName>CoM_LaneGroup_Mind</defName>
+    <label>Mind and presence</label>
+    <uiOrder>300</uiOrder>
+    <lanes><li>Mind</li><li>Presence</li><li>The Four</li></lanes>
+  </CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+
+  <CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+    <defName>CoM_LaneGroup_Special</defName>
+    <label>Unique</label>
+    <uiOrder>500</uiOrder>
+    <lanes><li>Special</li></lanes>
+  </CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+</Defs>
