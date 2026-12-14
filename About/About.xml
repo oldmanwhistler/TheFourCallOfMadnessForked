@@ -2,107 +2,22 @@
 <ModMetaData>
   <packageId>taokanong.callofmadness</packageId>
   <name>The Four: Call of Madness (Unofficial Fork)</name>
-  <author>TaoKanong & OldManWhistler</author>
+  <author>TaoKanong &amp; OldManWhistler</author>
   <supportedVersions>
     <li>1.7</li>	
   </supportedVersions>
   <modVersion>1.1.0</modVersion>
-  <description>Adds a craftable brain implant that turns every kill into progression points - what died decides which kind - and spends them on permanent upgrades for the pawn carrying it, paid for with a hunger that only more killing keeps quiet.
+  <description>
+- EN: A brain implant that turns kills into points. Spend them on permanent upgrades for the pawn carrying it.
+- ZH: 一种将击杀转化为点数的脑部植入物。可消耗点数为携带它的棋子购买永久升级。
+- KO: 처치를 포인트로 전환하는 뇌 이식물입니다. 획득한 포인트는 이를 장착한 폰의 영구 업그레이드에 사용할 수 있습니다.
+- JA: キルをポイントに変換する脳インプラント。獲得したポイントは装備しているポーンの永続強化に使用できる。
+- RU: Мозговой имплант, превращающий убийства в очки. Тратьте их на постоянные улучшения для носителя-пешки.
+- ES: Un implante cerebral que convierte las bajas en puntos. Gástalos en mejoras permanentes para el peón que lo lleve.
+- FR: Un implant cérébral qui transforme les éliminations en points. Dépensez-les pour des améliorations permanentes sur le pion qui le porte.
 
-It also adds a hostile melee faction that raids in large numbers.
 
-WHAT YOU DO
-
-Craft the Fourfold cortical implant and install it in a colonist. From then on everything that colonist kills pays out, and what died decides the currency:
-
-- humanlikes pay Cortical Imprints
-- mechanoids, animals, insects and everything else pay Adaptive Data
-
-Spend them in the implant's own perk window:
-
-- Melee - damage, hit chance, dodge, armour penetration
-- Ranged - aim time, cooldown, shooting accuracy
-- Combat - raw outgoing damage
-- Defense - sharp and blunt armour, incoming damage
-- Survival - regeneration, hunger, sleep, temperature, immunity
-- Mobility - move speed and rough terrain
-- Expedition - carrying capacity and caravan pace
-- Labor - work speed, mining, learning
-- Mind - consciousness, and traits the implant writes in
-- The Four - slow the need, or raise its ceiling
-- Presence - stop feeding the raid scaler your pawn's value
-- Imprinting - multiply what every kill pays
-- Archive - the capacity that gates everything above
-- Specials - one-off upgrades, up to refusing to die
-- Rites - repeatable services, bought and consumed
-
-About 270 perks in total. Higher tiers are visible from day one; what stops you buying them is archive capacity. Tiers replace each other rather than stacking, so a lane is a ladder to one final effect.
-
-THE COST
-
-The Four is a need bar. It drains every day and refills only when the host kills something within five tiles of them. Let it empty and the host's mood collapses. Perks can slow the drain, raise the ceiling or quiet the four, but nothing removes them.
-
-The implant is transferable. Extract it and every point and upgrade travels to the next colonist, with the old host's perks refunded.
-
-Perks and rites cannot be bought for 10 seconds after the host's own last attack or wound. Earning is not affected - kills still pay, The Four still fills, and the perk window stays open. Only the host's own combat counts: another colonist fighting, or a raid still running elsewhere, does not lock anything.
-
-THE KNIFE BELIEVERS
-
-A permanently hostile faction added by this mod. Their threat is numbers, not equipment.
-
-- Every raider carries one steel knife, a cloth shirt and pants. No guns, no armour.
-- Melee skill 1-6. They are bad fighters individually.
-- Bigger raids mean more raiders, not better ones. The cost per pawn is capped, so extra raid points can only buy bodies.
-- Most have a major melee passion and some have bloodlust, so a raid is both a large source of Cortical Imprints and a pool of future implant hosts.
-- About 1 in 16 wears a duster: melee 9-15, guaranteed major melee passion, and 3 traits picked from tough, brawler, bloodlust, jogger and nimble. They do not appear in raids smaller than 16 raiders.
-
-They only exist in a new world. RimWorld decides which factions a world has when it is generated.
-
-WHAT THIS IS NOT
-
-This is not an overhaul, and it does not turn RimWorld into a progression game.
-It adds one implant and one faction. It does not alter your other factions, your existing raids, vanilla weapons, or anything else about how your colony already runs.
-
-COMPATIBILITY
-
-Biotech is required - the implant is built from high subcores.
-
-Combat Extended is strongly recommended. The mod detects CE and switches to its armour, penetration, aiming and reload values, and several combat perks are tuned around CE's numbers. It runs correctly without CE.
-
-Anomaly is optional, and unlocks the Regeneration lane. RimWorld only heals a pawn from regeneration while Anomaly is active - it is the same mechanic that keeps ghouls on their feet - so those ten perks need the DLC to do anything. Without Anomaly they are shown but cannot be bought, so you can never spend points on a perk that would not work. Everything else in the mod is unaffected.
-
-Safe to add to a save in progress. Research, the implant and all perks work immediately. The knife believers will not appear in that save - factions are fixed when a world is generated.
-
-If you remove the mod, extract the implant first. Extraction takes back everything it granted and refunds the points. If you remove the mod while an implant is installed, any trait it gave that colonist stays on them permanently, because the code that removes it goes with the mod.
-
-STILL BEING BALANCED - AND I WANT TO HEAR FROM YOU
-
-The mechanics are done and tested. The numbers are not settled.
-
-Perk costs, the two currencies, how fast points come in, how hard The Four pushes - all of that is a first pass, and I expect to keep changing it. If something feels too cheap, too expensive, mandatory in every run, or not worth buying at all, that is exactly what I need to know. One person cannot feel out a 270-perk economy alone, which is why I would rather tune it with players than guess at it first.
-
-So please tell me:
-
-- a perk or lane that feels overpowered, useless, or like a trap
-- a price that does not match what it gives you
-- a point of progression that drags, or that goes by too fast
-- The Four being too demanding, or too easy to ignore
-- anything that reads as a bug
-
-Post it in the comments or the discussions - I read all of it, and design feedback is as welcome as bug reports. Balance will change between versions; your saves will not break when it does.
-
-- - -
-
-Call of Madness doesn’t replace RimWorld’s gameplay—it infects it.
-Every raid, hunt, injury, and death feeds a living implant that evolves its host into something increasingly inhuman.
-
-The implant is built around four high subcores and a mass of cultivated neural tissue. Its design does not preserve the minds encoded in those subcores. It reshapes them, forcing four separate consciousnesses into a single shared pattern of fixation, violence and need.
-
-They are awake, and they watch through the host's eyes. What they want is to be close enough to see something die. Give them that and they go quiet, and they are generous with what they have learned from the body. Deprive them and they start talking - to each other first, then to the host.
-
-That is what the need tab is counting. Not hunger, not mood. How long it has been since the four were last satisfied.
-
-Nobody remembers who built it, and the host will not be the last to carry it.</description>
+  </description>
   <modDependencies>
     <li>
       <packageId>Ludeon.RimWorld.Biotech</packageId>
