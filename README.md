@@ -1,10 +1,12 @@
-- EN: A brain implant that turns every kill into progression points. Spend them on permanent upgrades for the pawn carrying it.
-- ZH: 
-- KO: 
-- JA: 
-- RU: 
-- ES: 
-- FR: 
+# The Four: Call of Madness (Unofficial Fork)
+
+- EN: A brain implant that turns kills into points. Spend them on permanent upgrades for the pawn carrying it.
+- ZH: 一种将击杀转化为点数的脑部植入物。可消耗点数为携带它的棋子购买永久升级。
+- KO: 처치를 포인트로 전환하는 뇌 이식물입니다. 획득한 포인트는 이를 장착한 폰의 영구 업그레이드에 사용할 수 있습니다.
+- JA: キルをポイントに変換する脳インプラント。獲得したポイントは装備しているポーンの永続強化に使用できる。
+- RU: Мозговой имплант, превращающий убийства в очки. Тратьте их на постоянные улучшения для носителя-пешки.
+- ES: Un implante cerebral que convierte las bajas en puntos. Gástalos en mejoras permanentes para el peón que lo lleve.
+- FR: Un implant cérébral qui transforme les éliminations en points. Dépensez-les pour des améliorations permanentes sur le pion qui le porte.
 
 ## What You Get
 
@@ -18,7 +20,7 @@ Original mod for [RimWorld 1.6 by Fiery Turtle](https://steamcommunity.com/share
 
 ## Requirements
 
-- Biotech DLC - it's an bionic implant.
+- Biotech DLC - it's a bionic implant.
 
 ## Supported Mods
 
