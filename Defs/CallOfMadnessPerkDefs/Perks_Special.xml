@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- SPECIALS: single high-value purchases rather than tiered lanes. No series, no
+       prerequisites, each stands alone.
+
+       ALL CORTICAL IMPRINTS, per readme.txt ("all of it use CI point with high cost"). v3
+       phase F moved the five originals off Adaptive Data. That partly undoes v2 phase H's
+       option A, which pushed three lanes TO CI because CI had nothing to buy - PRICING
+       _ANALYSIS.md needs re-deriving now that the specials sit on the CI side too.
+
+       EVERY NEW SPECIAL COSTS THE FOUR. The decay penalties below are the point of the group:
+       power is bought with upkeep, and a host who takes several of these without investing in
+       the decay lane (Perks_TheFour.xml, fifteen tiers of -2/day) cannot keep up with them.
+       The five originals carry no penalty - they predate the mechanic and are cheap enough
+       that adding one would be a stealth nerf.
+
+       Costs sit at the top of the CI ladder on purpose. The dearest of them need Unbound
+       Archive (100 CI capacity) before they can be processed at all, which is the intended
+       gate on a categorical upgrade. At one imprint per humanlike kill, 64 CI is 64 kills.
+
+       THE FLOOR IS 20 CI (v4 phase B1). No perk in this file costs less, whatever it does -
+       a special is a categorical upgrade and none of them should read as small change. Sure
+       Footing and Dark Sight were 13 and were raised to the floor; check_curve.py has no
+       opinion on this, so it is enforced by reading the file. -->
+
+
+  <!-- ==================== the five originals ==================== -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_SureFooting</defName>
+    <label>sure footing</label>
+    <description>Mud, marsh, sand and snow stop registering as obstacles. The host's pace over broken ground is the same as over a paved floor.\n\nIgnores terrain movement penalties, on the map and while travelling in a caravan.\n\nOne implanted traveller is enough to speed up a whole caravan.</description>
+    <lane>Special</lane>
+    <tier>5</tier>
+    <uiOrder>0</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>20</costCI>
+    <ignoresTerrainPenalty>true</ignoresTerrainPenalty>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_DarkSight</defName>
+    <label>dark sight</label>
+    <description>A reflective layer grows behind the retina, and the four stop minding the dark at all. The host works and fights at night as though it were noon, and no longer finds unlit places distressing.\n\nUnaffected by darkness - the same effect as the dark vision gene.\n\nWith Combat Extended installed, this also grants implant-grade night vision.</description>
+    <lane>Special</lane>
+    <tier>5</tier>
+    <uiOrder>5</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>20</costCI>
+    <!-- Vanilla darkness has no StatDef; it is a flag read through
+         Pawn_GeneTracker.AffectedByDarkness, which Patch_DarkSight forces false. -->
+    <ignoresDarkness>true</ignoresDarkness>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_NoPain</defName>
+    <label>no pain. no pain...</label>
+    <description>The four simply stop forwarding the signal. The injury is still there. The host's opinion of it is not.\n\nPain x0.</description>
+    <lane>Special</lane>
+    <tier>5</tier>
+    <uiOrder>10</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>28</costCI>
+    <painFactor>0</painFactor>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_ThroughHeavyArmor</defName>
+    <label>through heavy armor</label>
+    <description>Bare hands stop caring what is in the way. The four rebuild the bones of both hands until a hand stops being a hand.\n\nGrants an armor-piercing unarmed attack, and raises melee armor penetration.\n\nWith Combat Extended this carries 120 MPa of blunt penetration - marine armor stops 41, power armor 45.</description>
+    <lane>Special</lane>
+    <tier>6</tier>
+    <uiOrder>20</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>60</costCI>
+
+    <!-- Both figures are written to DamageInfo.ArmorPenetrationInt by Patch_OutgoingDamage,
+         which IS read by both armour systems. Two earlier attempts failed on the SCALE, not
+         the mechanism: a MeleeArmorPenetration statOffset was inert (CE gives that StatDef a
+         custom StatWorker, so it is computed for display), and 45 against marine armour's 41
+         only shaved damage because CE penetration is a curve, not a threshold.
+
+         Vanilla stays at 1.0 and still carries PERK_SPEC S9 - a 0-1 fraction, so +1 is +100%.
+
+         grantsHediff no longer carries the penetration; CoM_ArmorPiercingFists is kept for
+         what it does on its own, a harder unarmed attack. -->
+    <meleeArmorPenetration>1.0</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>120</meleeArmorPenetrationCE>
+    <grantsHediff>CoM_ArmorPiercingFists</grantsHediff>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_ViolentPack</defName>
+    <label>violent pack</label>
+    <description>All four minds pull in the same direction at once. It does not last, and while it does the host is not really steering.\n\nAll damage dealt x1.8, moving speed +0.8, melee damage x1.15.</description>
+    <lane>Special</lane>
+    <tier>7</tier>
+    <uiOrder>30</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>21</costCI>
+    <!-- PERK_SPEC S10: the source line mixed conventions. "outgoing damage +0.8" read as a
+         FACTOR of 1.8 to match the Outgoing Damage lane; "movement speed +0.8" as an offset,
+         matching Accelerated Gait. -->
+    <outgoingDamageFactor>1.8</outgoingDamageFactor>
+    <statOffsets>
+      <MoveSpeed>0.8</MoveSpeed>
+      <MeleeDamageFactor>0.15</MeleeDamageFactor>
+    </statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- ==================== v3 phase F: the new specials ====================
+       Each carries theFourDecayOffset, in display points per day. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_MultiTasking</defName>
+    <label>multi-tasking</label>
+    <description>Four minds, four sets of hands, one body to argue over. The host stops being the bottleneck.\n\nManipulation +35%, global work speed x1.35.\n\nThe Four grows restless 2 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>8</tier>
+    <uiOrder>40</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>34</costCI>
+    <theFourDecayOffset>2</theFourDecayOffset>
+    <!-- Manipulation is a PawnCapacityDef on a 0..1 scale, so +35% is 0.35 - not 35. -->
+    <capMods>
+      <li><capacity>Manipulation</capacity><offset>0.35</offset></li>
+    </capMods>
+    <statFactors><WorkSpeedGlobal>1.35</WorkSpeedGlobal></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_ProfessionalMiner</defName>
+    <label>professional miner</label>
+    <description>The four have decided that stone is a filing problem, and they are very good at filing.\n\nMining yield x1.25, mining and deep drilling speed x2.00.\n\nThe Four grows restless 1 point/day faster.</description>
+    <lane>Special</lane>
+    <tier>8</tier>
+    <uiOrder>45</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>21</costCI>
+    <theFourDecayOffset>1</theFourDecayOffset>
+    <!-- MiningYield is an OFFSET here, not a factor, and deliberately overshoots.
+         Vanilla's MiningYield has maxValue 1.25 - readme.txt's "125% (cap)" is literally that
+         ceiling - and base yield scales with the mining skill, from about 0.6 at level 0. A
+         x1.25 factor would take an unskilled miner to 0.75, not to the cap, so the perk would
+         quietly mean something different for every pawn. +1.25 puts everyone past the clamp,
+         and the clamp does the work. -->
+    <statOffsets>
+      <MiningYield>1.25</MiningYield>
+    </statOffsets>
+    <statFactors>
+      <MiningSpeed>2.00</MiningSpeed>
+      <DeepDrillingSpeed>2.00</DeepDrillingSpeed>
+    </statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_Beautiful</defName>
+    <label>beautiful</label>
+    <description>Something in the host's face has been rearranged, very slightly, by four entities with strong opinions about what a face is for. Nobody can say what changed. Everybody looks.\n\nBeauty +3.\n\nThe Four grows restless 2 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>8</tier>
+    <uiOrder>50</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>21</costCI>
+    <theFourDecayOffset>2</theFourDecayOffset>
+    <!-- PawnBeauty, not Beauty. The latter is a ThingDef stat for furniture; the pawn-facing
+         one lives in Stats_Pawns_Social.xml. -->
+    <statOffsets><PawnBeauty>3</PawnBeauty></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_GoldenBrain</defName>
+    <label>golden brain</label>
+    <description>Four minds read over the host's shoulder and none of them forget anything. Learning stops being effortful and starts being involuntary.\n\nGlobal learning speed x5.00.\n\nThe Four grows restless 4 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>9</tier>
+    <uiOrder>55</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>46</costCI>
+    <theFourDecayOffset>4</theFourDecayOffset>
+    <statFactors><GlobalLearningFactor>5.00</GlobalLearningFactor></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_RelentlessStudy</defName>
+    <label>relentless study</label>
+    <description>The four do not sleep and they do not lose the thread. Whatever the host was working on last night is still open.\n\nResearch speed x4.00.\n\nThe Four grows restless 4 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>9</tier>
+    <uiOrder>60</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>46</costCI>
+    <theFourDecayOffset>4</theFourDecayOffset>
+    <statFactors><ResearchSpeed>4.00</ResearchSpeed></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_LoadBearingBulk</defName>
+    <label>load-bearing bulk</label>
+    <description>Not a frame this time. Mass, laid down wherever the four decided it would help.\n\nCarrying capacity +75.\n\nWith Combat Extended installed, this also raises carry weight and bulk by 75.\n\nThe Four grows restless 2 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>8</tier>
+    <uiOrder>65</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>24</costCI>
+    <theFourDecayOffset>2</theFourDecayOffset>
+    <statOffsets><CarryingCapacity>75</CarryingCapacity></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_UsedToSharpObjects</defName>
+    <label>I'm used to sharp objects</label>
+    <description>The skin has stopped treating a blade as news.\n\nSharp armor +50%.\n\nWith Combat Extended: +10mm RHA, which is most of a composite vest on its own.\n\nThe Four grows restless 4 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>9</tier>
+    <uiOrder>70</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>46</costCI>
+    <theFourDecayOffset>4</theFourDecayOffset>
+    <!-- readme.txt states "+10 (CE)", which is a CE-scale figure - 10mm RHA against a
+         composite vest's 14. The vanilla profile needs its own number, because 10 on a 0-1
+         fraction would be +1000%. Patches/CombatExtended/ swaps the value, exactly as it does
+         for Reinforced Tissue. -->
+    <statOffsets><ArmorRating_Sharp>0.50</ArmorRating_Sharp></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_ImmuneToFire</defName>
+    <label>immune to fire</label>
+    <description>The host stops catching. Burning is still unpleasant; it is simply no longer contagious.\n\nFlammability x0 - the host cannot be set alight - and heat armor +100%.\n\nThe Four grows restless 3 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>9</tier>
+    <uiOrder>75</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>28</costCI>
+    <theFourDecayOffset>3</theFourDecayOffset>
+    <!-- Flammability x0 is what stops a pawn catching fire at all; heat armour handles the
+         damage from flames that are already there. There is no single "immune to fire" flag
+         in vanilla, so this is two stats doing the job between them - and a host standing in
+         a fire still takes heat damage, which the description says rather than overclaiming. -->
+    <statFactors><Flammability>0</Flammability></statFactors>
+    <statOffsets><ArmorRating_Heat>1.00</ArmorRating_Heat></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_PerfectImmune</defName>
+    <label>perfect immune</label>
+    <description>Four immune systems, running in parallel, disagreeing about nothing. Infection stops being a race the host can lose.\n\nImmunity gain speed x10.00.\n\nThe Four grows restless 4 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>10</tier>
+    <uiOrder>80</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>64</costCI>
+    <theFourDecayOffset>4</theFourDecayOffset>
+    <!-- There is no "immune to all disease" flag in vanilla. Immunity is a race between the
+         disease's progress and the pawn's immunity gain, so a 10x gain rate means the host
+         wins essentially every time - which is what the design asks for, reached the way
+         vanilla actually models it. implant-buff-toggle uses the same figure. -->
+    <statFactors><ImmunityGainSpeed>10.00</ImmunityGainSpeed></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- ODYSSEY ONLY. MayRequire keeps the whole def out of the database when Odyssey is
+       absent, which matters because VacuumResistance is an Odyssey StatDef - without the
+       guard this would be an unresolved cross-reference for every player who does not own it.
+       This mod requires Biotech, not Odyssey. -->
+  <CallOfMadness.CallOfMadnessPerkDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CoM_ImmuneToVacuum</defName>
+    <label>immune to vacuum</label>
+    <description>The four stop needing the host to breathe, and are mildly offended that it ever mattered.\n\nComplete vacuum resistance - the same protection the breathless gene gives.\n\nThe Four grows restless 3 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>9</tier>
+    <uiOrder>85</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>28</costCI>
+    <theFourDecayOffset>3</theFourDecayOffset>
+    <!-- +1 is total immunity: Odyssey's VacuumResistance_Total gene ("breathless") sets
+         exactly this. -->
+    <statOffsets><VacuumResistance>1</VacuumResistance></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- ==================== v4 phase D: three more, no code required ====================
+       Each carries theFourDecayOffset exactly as readme.txt states it. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_ObsessiveCleanliness</defName>
+    <label>obsessive cleanliness</label>
+    <description>Filth offends all four of them simultaneously, and they have four times the opinions about it. The host does not decide to clean. The host finds they have already cleaned.\n\nCleaning speed x10.\n\nThe Four grows restless 4 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>9</tier>
+    <uiOrder>90</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>34</costCI>
+    <theFourDecayOffset>4</theFourDecayOffset>
+    <!-- CleaningSpeed, not CleaningTimeFactor - the latter is a stat about the filth, this is
+         the pawn stat. Base 1.0, so x10 is what "multiplier *10" means. -->
+    <statFactors><CleaningSpeed>10.00</CleaningSpeed></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_VeryEfficient</defName>
+    <label>very efficient</label>
+    <description>Four minds divide the task before the host has finished being told what it is, and one of them is always reading ahead.\n\nGlobal work speed x1.40, global learning speed x1.40.\n\nThe Four grows restless 4 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>9</tier>
+    <uiOrder>95</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>46</costCI>
+    <theFourDecayOffset>4</theFourDecayOffset>
+    <!-- readme.txt says "+40" for both. Both stats have a base of 1.0, so that is a FACTOR of
+         1.40 - matching multi-tasking's x1.35 on the same WorkSpeedGlobal. An offset of +40
+         would be +4000% and would break the mod. -->
+    <statFactors>
+      <WorkSpeedGlobal>1.40</WorkSpeedGlobal>
+      <GlobalLearningFactor>1.40</GlobalLearningFactor>
+    </statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_ImmuneToToxic</defName>
+    <label>immune to toxic</label>
+    <description>Whatever the host breathes in, four sets of chemistry disagree with it and win.\n\nComplete toxic immunity - no toxic buildup from fallout, pollution, rot stink or venom.\n\nThe Four grows restless 6 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>10</tier>
+    <uiOrder>100</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>46</costCI>
+    <theFourDecayOffset>6</theFourDecayOffset>
+    <!-- TWO stats, because vanilla splits the job and one alone would leave a visible hole.
+         ToxicResistance covers buildup from fallout and venom; ToxicEnvironmentResistance
+         covers standing in pollution and rot stink. Both are 0-1 with maxValue 1 and a base
+         of 0, so +1 is total on each - the same shape as immune to vacuum, and exactly what
+         Biotech's toxin-immune gene sets. -->
+    <statOffsets>
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+    </statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- These two are the only specials in the file that need C# behind them. Both are
+       Harmony patches because the effect exists nowhere as a stat; see Patch_Gestation.cs
+       and Patch_SkillDecay.cs, each of which records the search that came up empty. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_AcceleratedGestation</defName>
+    <label>accelerated gestation</label>
+    <description>Four minds take an interest in the passenger, and find the usual schedule unnecessary.\n\nThe host's own pregnancy runs to term in about five days instead of eighteen.\n\nThe Four grows restless 4 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>9</tier>
+    <uiOrder>105</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>34</costCI>
+    <theFourDecayOffset>4</theFourDecayOffset>
+    <!-- Human gestation is 18 days (stated in PregnantHuman's own description), so x3.6 is
+         exactly the "around 5 days" the design asks for. Affects the HOST only - the patch
+         is keyed on the pregnant pawn's own implant. -->
+    <gestationSpeedFactor>3.6</gestationSpeedFactor>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_PerfectRecall</defName>
+    <label>perfect recall</label>
+    <description>Nothing the host has ever learned is allowed to fade. The four keep it whether the host wants it kept or not.\n\nSkills never decay.\n\nThe Four grows restless 6 points/day faster.</description>
+    <lane>Special</lane>
+    <tier>10</tier>
+    <uiOrder>110</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>46</costCI>
+    <theFourDecayOffset>6</theFourDecayOffset>
+    <skillsNeverDecay>true</skillsNeverDecay>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- ============ THE FOUR'S CEILING: a three-tier series ============
+       readme.txt: "increase cap of the four need +130 / +50 / +20", with decay +10 / +4 / +2.
+
+       A SERIES, so tier replacement applies: +130 is the TOTAL, not +200 on top of the other
+       two. They are alternatives at three price points, not a ladder to climb - which is why
+       each carries the decay penalty stated for it rather than the sum.
+
+       THE MOOD THRESHOLDS STAY ABSOLUTE. At a cap of 230 the host still reaches "laughing" at
+       80, so everything above that is banked time at maximum mood rather than a harder bar to
+       fill. Scaling the thresholds with the ceiling instead would need 184/230 for the same
+       mood and would make all three of these strictly worse than not owning them - see
+       Need_TheFour.MaxLevel and TheFour.StageIndexFor.
+
+       requiresSettingTheFour, like everything else that touches the need: with the mechanic
+       switched off these are hidden and inert, and NOT refunded. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_DeeperWellBase" Abstract="True">
+    <lane>Special</lane>
+    <series>CoM_TheFour_Ceiling</series>
+    <requiresSettingTheFour>true</requiresSettingTheFour>
+    <costMode>CIOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DeeperWellBase">
+    <defName>CoM_DeeperWellI</defName>
+    <label>a deeper well</label>
+    <description>The four make a little more room for what they are owed, and are correspondingly less patient about filling it.\n\nThe Four can hold 120 instead of 100.\n\nMood still peaks at 80, so the extra 20 is time in hand rather than a longer climb.\n\nThe Four grows restless 2 points/day faster.</description>
+    <tier>8</tier>
+    <uiOrder>115</uiOrder>
+    <costCI>21</costCI>
+    <theFourMaxLevelOffset>20</theFourMaxLevelOffset>
+    <theFourDecayOffset>2</theFourDecayOffset>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DeeperWellBase">
+    <defName>CoM_DeeperWellII</defName>
+    <label>a deeper well II</label>
+    <description>Whatever the four are keeping, there is more of it now, and the host is not told where.\n\nThe Four can hold 150 instead of 100, replacing the previous tier.\n\nThe Four grows restless 4 points/day faster.</description>
+    <tier>9</tier>
+    <uiOrder>120</uiOrder>
+    <costCI>34</costCI>
+    <theFourMaxLevelOffset>50</theFourMaxLevelOffset>
+    <theFourDecayOffset>4</theFourDecayOffset>
+    <prerequisites><li>CoM_DeeperWellI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DeeperWellBase">
+    <defName>CoM_DeeperWellIII</defName>
+    <label>a deeper well III</label>
+    <description>There is no longer a sensible answer to how much the four can be given at once. There is still an answer to how fast they want it.\n\nThe Four can hold 230 instead of 100, replacing the previous tier.\n\nWith mood peaking at 80, a full well is well over a month of quiet - and the four take it back faster than any other perk in the implant.\n\nThe Four grows restless 10 points/day faster.</description>
+    <tier>10</tier>
+    <uiOrder>125</uiOrder>
+    <costCI>64</costCI>
+    <theFourMaxLevelOffset>130</theFourMaxLevelOffset>
+    <theFourDecayOffset>10</theFourDecayOffset>
+    <prerequisites><li>CoM_DeeperWellII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- NOT BUILT, and deliberately absent rather than half-built:
+
+       SUPER CLOT ("bleeding wound close very quickly"). Vanilla has no bleed-rate stat - a
+       search of every StatDef in Core and the DLCs turns up nothing. The working precedent is
+       implant-buff-toggle's closeBleedingWounds, which repeatedly TENDS bleeding injuries;
+       that needs a ticking HediffComp rather than a stat, and grantsHediff (v3 phase C) is
+       the delivery mechanism it would use. Small, but genuinely new behaviour.
+
+       IMMORTALITY IS BUILT - see Perks_Immortality.xml. It moved out of this list in v3
+       phase H, when Patch_Immortality made death refusable at Pawn_HealthTracker.ShouldBeDead. -->
+
+</Defs>

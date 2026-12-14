@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- REINFORCED TISSUE I-X. Values from PERK_SPEC.md section 9.
+       Totals, not increments - the highest purchased tier replaces the rest.
+
+       The values in these Defs are the VANILLA profile. With Combat Extended active,
+       Patches/CombatExtended/Patch_CEStatProfiles.xml strips ArmorRating_* from every tier
+       and substitutes CE's BodyPartSharpArmor / BodyPartBluntArmor. Two incompatible armour
+       systems, so a tier carries one profile or the other and never both. The descriptions
+       state both, because the patch does not rewrite them.
+
+       ON PASSING 100% SHARP: this is not immunity, and an earlier note in PERK_SPEC saying
+       so was wrong. Vanilla armour compares the rating against a random roll; above 100% a
+       hit is always at least halved and converted to blunt, with the excess raising the
+       chance of outright deflection. Vanilla apparel already ships ratings up to 1.20, and
+       tier X's 1.06 is marine-armour territory - strong, and deliberately so at the top of a
+       ten-tier Apex lane, but not invulnerability. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_TissueBase" Abstract="True">
+    <lane>Defense</lane>
+    <series>CoM_Defense_Tissue</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>40</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueI</defName>
+    <label>reinforced tissue I</label>
+    <description>Connective tissue is rebuilt denser than it has any reason to be. Cuts close before they should.\n\nArmor - sharp +4.9%, blunt +3%.\n\nWith Combat Extended: body part sharp armor +0.92mm, blunt +3 MPa.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statOffsets><ArmorRating_Sharp>0.049</ArmorRating_Sharp><ArmorRating_Blunt>0.03</ArmorRating_Blunt></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueII</defName>
+    <label>reinforced tissue II</label>
+    <description>Armor - sharp +13.0%, blunt +7.2% total.\n\nWith Combat Extended: sharp +2.46mm, blunt +7.2 MPa.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statOffsets><ArmorRating_Sharp>0.130</ArmorRating_Sharp><ArmorRating_Blunt>0.072</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueIII</defName>
+    <label>reinforced tissue III</label>
+    <description>Armor - sharp +24.5%, blunt +12% total.\n\nWith Combat Extended: sharp +4.62mm, blunt +12 MPa.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statOffsets><ArmorRating_Sharp>0.245</ArmorRating_Sharp><ArmorRating_Blunt>0.12</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueIV</defName>
+    <label>reinforced tissue IV</label>
+    <description>Armor - sharp +40.8%, blunt +21% total.\n\nWith Combat Extended: sharp +7.69mm, blunt +21 MPa.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statOffsets><ArmorRating_Sharp>0.408</ArmorRating_Sharp><ArmorRating_Blunt>0.21</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueV</defName>
+    <label>reinforced tissue V</label>
+    <description>Armor - sharp +62.0%, blunt +30% total.\n\nWith Combat Extended: sharp +11.69mm, blunt +30 MPa.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statOffsets><ArmorRating_Sharp>0.620</ArmorRating_Sharp><ArmorRating_Blunt>0.30</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueVI</defName>
+    <label>reinforced tissue VI</label>
+    <description>Armor - sharp +86.5%, blunt +33% total.\n\nWith Combat Extended: sharp +16.31mm, blunt +33 MPa.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statOffsets><ArmorRating_Sharp>0.865</ArmorRating_Sharp><ArmorRating_Blunt>0.33</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueVII</defName>
+    <label>reinforced tissue VII</label>
+    <description>Armor - sharp +91.4%, blunt +36% total.\n\nWith Combat Extended: sharp +17.23mm, blunt +36 MPa.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statOffsets><ArmorRating_Sharp>0.914</ArmorRating_Sharp><ArmorRating_Blunt>0.36</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueVIII</defName>
+    <label>reinforced tissue VIII</label>
+    <description>Armor - sharp +96.3%, blunt +39% total.\n\nWith Combat Extended: sharp +18.15mm, blunt +39 MPa.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statOffsets><ArmorRating_Sharp>0.963</ArmorRating_Sharp><ArmorRating_Blunt>0.39</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueIX</defName>
+    <label>reinforced tissue IX</label>
+    <description>Blades stop finding anything soft to open.\n\nArmor - sharp +101.1%, blunt +42% total.\n\nWith Combat Extended: sharp +19.08mm, blunt +42 MPa.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statOffsets><ArmorRating_Sharp>1.011</ArmorRating_Sharp><ArmorRating_Blunt>0.42</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TissueBase">
+    <defName>CoM_ReinforcedTissueX</defName>
+    <label>reinforced tissue X</label>
+    <description>The host wears no armour and does not need to.\n\nArmor - sharp +106%, blunt +45% total.\n\nWith Combat Extended: sharp +20mm, blunt +45 MPa.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statOffsets><ArmorRating_Sharp>1.06</ArmorRating_Sharp><ArmorRating_Blunt>0.45</ArmorRating_Blunt></statOffsets>
+    <prerequisites><li>CoM_ReinforcedTissueIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

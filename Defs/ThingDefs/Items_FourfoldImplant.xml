@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Parented to BodyPartBase rather than BodyPartBionicBase on purpose: the bionic
+       base carries <tradeTags>Bionic</tradeTags>, techLevel Spacer, and a FabricationBench
+       recipeMaker, all of which we would have to override anyway. The bionic tradeTag in
+       particular would put the implant into trader stock, which design v0.4 forbids. -->
+
+  <ThingDef ParentName="BodyPartBase">
+    <defName>CoM_FourfoldCorticalImplant</defName>
+    <label>fourfold cortical implant</label>
+    <description>A cranial implant built around four high subcores and a mass of cultivated neural tissue. Its design does not preserve the minds encoded within the subcores. Instead, it reshapes them, forcing four separate consciousnesses into a shared pattern of fixation, violence, and need.\n\nRecipients report unfamiliar memories, whispered arguments, and the sensation of being watched from behind their own eyes. The four minds appear to want something, though they rarely agree on how to ask for it.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>CoM_InstallFourfoldCorticalImplant</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Spacer</techLevel>
+    <thingCategories>
+      <li>BodyPartsUltra</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(120, 78, 78)</color>
+    </graphicData>
+
+    <!-- Every implant carries unique state (points, The Four level, save version), so two
+         of them must never merge into a stack. -->
+    <stackLimit>1</stackLimit>
+
+    <statBases>
+      <!-- 13 silver is deliberate and load-bearing. Accumulated progression must not
+           inflate colony wealth or storyteller raid points. Do NOT "correct" this to
+           match the recipe cost. -->
+      <MarketValue>13</MarketValue>
+      <WorkToMake>50000</WorkToMake>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>1</Mass>
+    </statBases>
+
+    <!-- Acquisition is crafting, the custom scenario, and a dedicated rare loot roll only.
+         tradeTags is cleared (BodyPartBase adds TechHediff, which trader stock generators
+         read) and tradeability blocks the rest. The rare-loot roll arrives in step 12 and
+         must use its own probability, never market-value weighting - at 13 silver, value
+         budgeting would make this common. -->
+    <tradeTags Inherit="false" />
+    <tradeability>None</tradeability>
+    <thingSetMakerTags Inherit="false" />
+
+    <costList>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <Steel>350</Steel>
+      <Plasteel>80</Plasteel>
+      <Gold>50</Gold>
+      <Uranium>50</Uranium>
+      <ComponentSpacer>3</ComponentSpacer>
+      <SubcoreHigh>4</SubcoreHigh>
+    </costList>
+
+    <!-- Appended to BodyPartBase's CompProperties_Forbiddable - RimWorld merges child list
+         entries onto the parent's rather than replacing them. -->
+    <comps>
+      <li Class="CallOfMadness.CompProperties_FourfoldImplantState" />
+    </comps>
+
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>CoM_CallOfMadness</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <displayPriority>300</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

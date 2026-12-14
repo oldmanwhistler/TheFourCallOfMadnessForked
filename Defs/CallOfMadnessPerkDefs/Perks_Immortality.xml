@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- THE MOST EXPENSIVE PURCHASE IN THE MOD, and the only reason archive tier 4 exists.
+
+       100 CI, at one imprint per humanlike kill, is a hundred people. It was 380 - readme.txt's
+       19,000 rescaled by the v3 phase A factor of 50 - and v4 phase B5 cut it to 100 for the
+       reason the author gave: this is consumed on use, and a totem is not worth what a
+       permanent immortality was.
+
+       IT NOW FITS UNBOUND ARCHIVE EXACTLY (100 CI). Capacity no longer forces Boundless, and
+       the prerequisite below is doing that work alone - deliberately, because the design
+       wants the endgame archive before the endgame perk. Boundless still has to exist for
+       the regeneration lane, whose tiers IX and X cost 112 and 136; see Perks_Archive.xml.
+
+       +10/day of Four decay is the steepest penalty of any perk. Against a base of 4 that is
+       three and a half times the normal rate, and the fifteen-tier decay lane exists partly
+       to make this survivable - tier XV alone is -30/day. It only runs while the perk is
+       HELD, so a host who has spent theirs stops paying for it.
+
+       CONSUMED ON USE - the totem-of-undying model. The record is destroyed when the recovery
+       finishes, which frees the host to buy it again and stops the decay penalty running
+       forever for a perk that has already done its one job. Extraction BEFORE it fires still
+       refunds the full price, because it was bought and never spent.
+
+       The mechanism lives in Patch_Immortality and Hediffs_Immortality.xml. In short: death is
+       REFUSED at Pawn_HealthTracker.ShouldBeDead rather than undone afterwards, because
+       Corpse.ShouldTickContents returns false and nothing inside a corpse can count down
+       thirteen hours. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_FourfoldPersistence</defName>
+    <label>fourfold persistence</label>
+    <description>Four minds decide, jointly and without consulting the host, that the arrangement is going to continue.\n\nThe next death does not happen. The host is put down for 13 hours instead, during which the four rebuild whatever was destroyed - organs, limbs, the brain - burn out every disease and infection the body was carrying, and wake them ravenous.\n\nSPENT ON USE. Saving the host consumes the arrangement, and it has to be bought again. Destroying the torso still works; nothing is left to rebuild from.\n\nThe Four grows restless 10 points/day faster while it is held.</description>
+    <lane>Special</lane>
+    <tier>12</tier>
+    <uiOrder>100</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>100</costCI>
+    <theFourDecayOffset>10</theFourDecayOffset>
+    <grantsHediff>CoM_Immortal</grantsHediff>
+    <consumedOnTrigger>true</consumedOnTrigger>
+    <prerequisites>
+      <li>CoM_BoundlessArchive</li>
+    </prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

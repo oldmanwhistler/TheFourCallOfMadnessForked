@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- REGENERATION I-X, plus a passive.
+
+       HediffStage.regeneration, in hit points per day - the same vanilla field ghouls use,
+       which is why readme.txt's "tier 1: equal to ghoul 100hp per day" is literally 100 here.
+       Plumbed in v3 phase D; see implant-buff-toggle for the working precedent.
+
+       CI ONLY AND DELIBERATELY EXPENSIVE: FOUR TIMES the standard CI ladder, rebased in v4
+       phase B4 from twice it ("regeneration tier start at 8 CI"). Healing that fast is the
+       closest thing in the mod to not dying.
+
+       8, 12, 16, 24, 36, 52, 84, 96, 112, 136 - 576 CI for the full ladder, which at one
+       imprint per humanlike kill is 576 people. Tiers IX and X are the ONLY costs in the mod
+       that exceed Unbound Archive's 100 CI of processing capacity, which makes this lane the
+       reason Boundless Archive still has to exist; see Perks_Archive.xml.
+
+       This heals INJURIES. It never restores a missing body part - that needs its own
+       mechanic and is not built.
+
+       ====================== THIS LANE REQUIRES ANOMALY ======================
+
+       And nothing about the Defs shows it. HediffStage.regeneration is a field on a CORE
+       class in the one assembly RimWorld ships, so it resolves for every player and passes
+       every checker in this repo. The code that READS it is double-gated:
+       Pawn_HealthTracker.HealthTickInterval tests ModsConfig.AnomalyActive at the call site,
+       and HediffSet.HasRegeneration opens with "if (!AnomalyActive) return false".
+
+       Without the DLC this entire lane charges correctly, displays correctly, and heals
+       nothing - 576 CI, or 576 humanlike kills, for no effect. Found 2026-08-12 only because
+       the author asked whether the mod needed Anomaly; every test until then had been run
+       with it enabled.
+
+       PerkPurchaseEngine therefore BLOCKS these perks when Anomaly is inactive, derived from
+       perk.regeneration rather than from a flag, so a regeneration perk added later is
+       covered without anyone remembering this. Anomaly stays OPTIONAL for the mod as a whole -
+       this is the only mechanic that needs it.
+
+       A fallback that runs vanilla's own healing loop when Anomaly is absent is written and
+       working on the regen-without-anomaly branch. It was held back deliberately: it is the
+       only per-tick path in the mod, and the author judged one lane not worth that risk
+       before a first release. Revisit it later. -->
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_RegenBase" Abstract="True">
+    <lane>Survival</lane>
+    <series>CoM_Survival_Regeneration</series>
+    <costMode>CIOnly</costMode>
+    <uiOrder>55</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationI</defName>
+    <label>regeneration I</label>
+    <description>Torn tissue knits while the host watches.\n\n100 hit points healed per day.\n\nThis matches a ghoul's regeneration.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>1</tier>
+    <costCI>8</costCI>
+    <regeneration>100</regeneration>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationII</defName>
+    <label>regeneration II</label>
+    <description>Torn tissue knits while the host watches.\n\n150 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>2</tier>
+    <costCI>12</costCI>
+    <regeneration>150</regeneration>
+    <prerequisites><li>CoM_RegenerationI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationIII</defName>
+    <label>regeneration III</label>
+    <description>Torn tissue knits while the host watches.\n\n200 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>3</tier>
+    <costCI>16</costCI>
+    <regeneration>200</regeneration>
+    <prerequisites><li>CoM_RegenerationII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationIV</defName>
+    <label>regeneration IV</label>
+    <description>Torn tissue knits while the host watches.\n\n250 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>4</tier>
+    <costCI>24</costCI>
+    <regeneration>250</regeneration>
+    <prerequisites><li>CoM_RegenerationIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationV</defName>
+    <label>regeneration V</label>
+    <description>Torn tissue knits while the host watches.\n\n300 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>5</tier>
+    <costCI>36</costCI>
+    <regeneration>300</regeneration>
+    <prerequisites><li>CoM_RegenerationIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationVI</defName>
+    <label>regeneration VI</label>
+    <description>Torn tissue knits while the host watches.\n\n350 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>6</tier>
+    <costCI>52</costCI>
+    <regeneration>350</regeneration>
+    <prerequisites><li>CoM_RegenerationV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationVII</defName>
+    <label>regeneration VII</label>
+    <description>Torn tissue knits while the host watches.\n\n400 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>7</tier>
+    <costCI>84</costCI>
+    <regeneration>400</regeneration>
+    <prerequisites><li>CoM_RegenerationVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationVIII</defName>
+    <label>regeneration VIII</label>
+    <description>Torn tissue knits while the host watches.\n\n450 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>8</tier>
+    <costCI>96</costCI>
+    <regeneration>450</regeneration>
+    <prerequisites><li>CoM_RegenerationVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationIX</defName>
+    <label>regeneration IX</label>
+    <description>Torn tissue knits while the host watches.\n\n500 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>9</tier>
+    <costCI>112</costCI>
+    <regeneration>500</regeneration>
+    <prerequisites><li>CoM_RegenerationVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_RegenBase">
+    <defName>CoM_RegenerationX</defName>
+    <label>regeneration X</label>
+    <description>Torn tissue knits while the host watches.\n\n550 hit points healed per day total, replacing the previous tier.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <tier>10</tier>
+    <costCI>136</costCI>
+    <regeneration>550</regeneration>
+    <prerequisites><li>CoM_RegenerationIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_EndlessMending</defName>
+    <label>endless mending</label>
+    <description>The four have stopped treating damage as an event and started treating it as weather.\n\n+10 hit points healed per day per level, on top of the lane's highest tier.\n\nCost rises by 16 CI with each level already held.\n\nRequires the Anomaly DLC - regeneration only heals while Anomaly is active, the same as it does for ghouls.</description>
+    <lane>Survival</lane>
+    <tier>11</tier>
+    <uiOrder>56</uiOrder>
+    <repeatable>true</repeatable>
+    <costMode>CIOnly</costMode>
+    <!-- Doubled alongside the lane in v4 phase B4. Left at 48 it would have been cheaper
+         than tier VII of the ladder that unlocks it. -->
+    <costBase>96</costBase>
+    <costPerLevel>16</costPerLevel>
+    <regenerationPerLevel>10</regenerationPerLevel>
+    <prerequisites><li>CoM_RegenerationX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

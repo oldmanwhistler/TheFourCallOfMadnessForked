@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The cost of the hediff purge. A memory rather than a situational thought, because it
+       has to outlive the moment it was earned and stack with itself.
+
+       stackLimit 5 and durationDays 9 are from readme.txt. Five uses inside nine days is -40
+       mood, which is meant to make the purge a decision rather than a routine - the four take
+       something back every time they are asked to clean house. -->
+
+  <ThoughtDef>
+    <defName>CoM_PurgedByTheFour</defName>
+    <durationDays>9</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>1.0</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>they took something back</label>
+        <description>They cleaned it out of me. I did not see how, and I have stopped asking what it cost. Something is missing that was not the illness.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

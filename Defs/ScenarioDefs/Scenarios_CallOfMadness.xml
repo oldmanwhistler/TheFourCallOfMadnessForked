@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The Call of Madness start. Structure came from Naked Brutality: one pawn, drop pods,
+       opening dialog, plus the implant itself and the framing text.
+
+       NO LONGER NAKED (v4 phase G). ScenPart_Naked and ScenPart_NoPossessions are gone,
+       because both would have destroyed everything added below - Naked strips the clothes,
+       NoPossessions clears the starting items. The start is still brutal; it is now brutal
+       with a knife and ten meals rather than brutal with nothing.
+
+       Deliberately NOT included: any starting research. The design wants the pawn to begin
+       with the implant already installed but the CoM_CallOfMadness project unresearched, so a
+       second implant is still a long way off (AT-22).
+
+       The implant arrives factory-new - 0 CI, 0 AD, The Four at 50, no perks, capacities at
+       the factory 3 CI / 24 AD - because ScenPart_FourfoldImplant just creates the hediff and
+       lets the comp build its own state. -->
+
+  <!-- ParentName="ScenarioBase" is required, not cosmetic. The abstract base supplies
+       playerFaction, surfaceLayer, and Odyssey's planet-layer part; a scenario that declares
+       its own playerFaction and skips the base loses the rest. Every vanilla scenario,
+       Naked Brutality included, inherits from it. RimWorld appends child list entries to the
+       parent's, so the parts below add to the base's rather than replacing them. -->
+
+  <ScenarioDef ParentName="ScenarioBase">
+    <defName>CoM_CallOfMadness</defName>
+    <label>Call of Madness</label>
+    <description>You awaken alone, in someone else's ragged clothes, with a knife and enough food for a week. Four unfamiliar minds awaken with you. They do not know where they are. They do not know who you are. But they are already watching.\n\nWarning: one colonist, almost nothing to build with, and an implant that starts making demands on the first day.</description>
+    <scenario>
+      <summary>One colonist, a knife, and four minds in one skull that want something. Very difficult.</summary>
+      <parts>
+
+        <!-- One pawn, as in Naked Brutality. -->
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>1</pawnCount>
+          <pawnChoiceCount>8</pawnChoiceCount>
+        </li>
+
+        <li Class="ScenPart_PlayerPawnsArriveMethod">
+          <def>PlayerPawnsArriveMethod</def>
+          <visible>false</visible>
+          <method>DropPods</method>
+        </li>
+
+        <!-- Clothes. Replaces whatever pawn generation produced, rather than adding to it -
+             with ScenPart_Naked gone the pawnkind dresses itself first, and without the
+             replacement the host would arrive in a parka over the cloth shirt. -->
+        <li Class="CallOfMadness.ScenPart_StartingApparel">
+          <def>CoM_StartingApparel</def>
+          <context>PlayerStarter</context>
+          <chance>1.0</chance>
+          <apparel>
+            <li>Apparel_BasicShirt</li>
+            <li>Apparel_Pants</li>
+          </apparel>
+          <stuff>Cloth</stuff>
+          <minQuality>Awful</minQuality>
+          <maxQuality>Poor</maxQuality>
+        </li>
+
+        <!-- Starting items. These land beside the drop pod, not in the pawn's hands. -->
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MeleeWeapon_Knife</thingDef>
+          <stuff>Steel</stuff>
+          <count>1</count>
+        </li>
+
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MealSurvivalPack</thingDef>
+          <count>10</count>
+        </li>
+
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MedicineIndustrial</thingDef>
+          <count>5</count>
+        </li>
+
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Silver</thingDef>
+          <count>100</count>
+        </li>
+
+        <!-- The implant. context PlayerStarter restricts it to the starting colonist, so a
+             later joiner or refugee never arrives already implanted. -->
+        <li Class="CallOfMadness.ScenPart_FourfoldImplant">
+          <def>CoM_FourfoldImplantStart</def>
+          <context>PlayerStarter</context>
+          <chance>1.0</chance>
+        </li>
+
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <text>You awaken alone, in clothes that were never yours, beside a knife, a little medicine, and food that will not last.\n\nFour unfamiliar minds awaken with you. They do not know where they are. They do not know who you are. But they are already watching.\n\nThey have not asked you for anything yet.</text>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+</Defs>

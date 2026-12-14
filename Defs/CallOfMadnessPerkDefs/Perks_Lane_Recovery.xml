@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- INJURY HEALING I-X. Values from readme.txt.
+
+       statFactors rather than statOffsets: InjuryHealingFactor has a base of 1.0, so x1.50
+       is what "*150%" means. Tier replacement applies - tier X is x4.00 total, not the
+       product of everything below it. -->
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_HealingBase" Abstract="True">
+    <lane>Survival</lane>
+    <series>CoM_Survival_Healing</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>50</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingI</defName>
+    <label>injury healing I</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x1.50.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statFactors><InjuryHealingFactor>1.50</InjuryHealingFactor></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingII</defName>
+    <label>injury healing II</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x1.70 total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statFactors><InjuryHealingFactor>1.70</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingIII</defName>
+    <label>injury healing III</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x1.90 total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statFactors><InjuryHealingFactor>1.90</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingIV</defName>
+    <label>injury healing IV</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x2.10 total, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statFactors><InjuryHealingFactor>2.10</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingV</defName>
+    <label>injury healing V</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x2.30 total, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statFactors><InjuryHealingFactor>2.30</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingVI</defName>
+    <label>injury healing VI</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x2.40 total, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statFactors><InjuryHealingFactor>2.40</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingVII</defName>
+    <label>injury healing VII</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x2.60 total, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statFactors><InjuryHealingFactor>2.60</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingVIII</defName>
+    <label>injury healing VIII</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x2.80 total, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statFactors><InjuryHealingFactor>2.80</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingIX</defName>
+    <label>injury healing IX</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x3.50 total, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statFactors><InjuryHealingFactor>3.50</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_HealingBase">
+    <defName>CoM_InjuryHealingX</defName>
+    <label>injury healing X</label>
+    <description>Wounds close at a rate the host's own biology never agreed to.\n\nInjury healing x4.00 total, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statFactors><InjuryHealingFactor>4.00</InjuryHealingFactor></statFactors>
+    <prerequisites><li>CoM_InjuryHealingIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Hediffs a perk adds to its host, rather than effects the implant's own dynamic stage
+       can express. Granted by PerkPurchaseEngine.TryPurchase via CallOfMadnessPerkDef
+       .grantsHediff, and removed by ImplantTransfer.StripHostConfiguration on extraction.
+
+       Nothing else in the game grants these, so their presence on a pawn is proof the
+       implant put them there - which is why they need no equivalent of the
+       psychopathGrantedByImplant source flag that the Psychopath trait does. -->
+
+  <HediffDef>
+    <defName>CoM_ArmorPiercingFists</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>reinforced fists</label>
+    <labelNoun>reinforced fists</labelNoun>
+    <description>The four have rebuilt the bones of both hands, and reinforced the tissue over them until the hand stops being a hand and becomes a tool for opening things.\n\nGrants an armor-piercing unarmed attack.</description>
+
+    <!-- Not a disease, not curable, not something a scenario can hand out. -->
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <!-- WHY A TOOL AND NOT A STAT: Combat Extended takes melee armour penetration
+                 from CombatExtended.ToolCE.armorPenetrationSharp / armorPenetrationBlunt on
+                 the attacking tool. It never reads DamageInfo.armorPenetrationInt -
+                 CombatExtended.dll contains zero references to that field - and its
+                 MeleeArmorPenetration StatDef has a custom StatWorker, so it is computed for
+                 display rather than read as an input. A tool is the only route CE actually
+                 consults, and it can be declared in pure XML.
+
+                 Patches/CombatExtended/ retargets this same <li> to ToolCE and adds the two
+                 CE penetration figures when CE is loaded. Under vanilla it stays a plain Tool
+                 and armorPenetration below is what applies.
+
+                 NO linkedBodyPartsGroup on purpose: a normal fist is disabled by losing the
+                 hand, and "bare hands stop caring what is in the way" should not be.
+
+                 power is well above a natural fist's 8.2 so melee verb selection actually
+                 picks this over the host's own hands - a tool that never gets chosen would
+                 look exactly like the perk doing nothing.
+
+                 Field set deliberately kept to the ones CE's own conversions use. An earlier
+                 revision also set alwaysTreatAsWeapon, which none of CE's examples do; it is
+                 gone rather than left as an untested difference. -->
+            <label>reinforced fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>18</power>
+            <cooldownTime>2</cooldownTime>
+            <armorPenetration>1.0</armorPenetration>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

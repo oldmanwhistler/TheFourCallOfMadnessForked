@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- DEFENSE: Incoming Damage I-X and Unstoppable I-X.
+       Values from PERK_SPEC.md sections 5 and 6.
+
+       Both stats have a base of 1.0 and a minimum of 0, so these are FACTORS - unlike the
+       melee lane, nothing stacks a passive point on top of them, so there is no
+       offsets-before-factors ordering problem to avoid here.
+
+       The source table wrote incoming damage as "x0.95%"; read as plain factors.
+
+       WARNING, carried from PERK_SPEC section 5: Incoming Damage X leaves the host taking
+       10% damage, and Unstoppable X removes stagger entirely. Stacked with Reinforced Tissue
+       these approach invulnerability. That is a deliberate top-of-Apex outcome, not an
+       accident, but it is the reason both lanes are priced at the top of the curve. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_IncomingBase" Abstract="True">
+    <lane>Defense</lane>
+    <series>CoM_Defense_Incoming</series>
+    <costMode>ADOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageI</defName>
+    <label>deadened nerves I</label>
+    <description>The implant edits out the parts of an injury the host does not need to know about.\n\nIncoming damage x0.95.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statFactors><IncomingDamageFactor>0.95</IncomingDamageFactor></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageII</defName>
+    <label>deadened nerves II</label>
+    <description>Incoming damage x0.80 total.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statFactors><IncomingDamageFactor>0.80</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageIII</defName>
+    <label>deadened nerves III</label>
+    <description>Incoming damage x0.75 total.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statFactors><IncomingDamageFactor>0.75</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageIV</defName>
+    <label>deadened nerves IV</label>
+    <description>Incoming damage x0.65 total.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statFactors><IncomingDamageFactor>0.65</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageV</defName>
+    <label>deadened nerves V</label>
+    <description>Incoming damage x0.60 total.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statFactors><IncomingDamageFactor>0.60</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageVI</defName>
+    <label>deadened nerves VI</label>
+    <description>Incoming damage x0.50 total.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statFactors><IncomingDamageFactor>0.50</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageVII</defName>
+    <label>deadened nerves VII</label>
+    <description>Incoming damage x0.40 total.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statFactors><IncomingDamageFactor>0.40</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageVIII</defName>
+    <label>deadened nerves VIII</label>
+    <description>Incoming damage x0.30 total.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statFactors><IncomingDamageFactor>0.30</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageIX</defName>
+    <label>deadened nerves IX</label>
+    <description>Incoming damage x0.20 total.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statFactors><IncomingDamageFactor>0.20</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_IncomingBase">
+    <defName>CoM_IncomingDamageX</defName>
+    <label>deadened nerves X</label>
+    <description>The body still comes apart. The host simply stops being affected by it at anything like the normal rate.\n\nIncoming damage x0.10 total.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statFactors><IncomingDamageFactor>0.10</IncomingDamageFactor></statFactors>
+    <prerequisites><li>CoM_IncomingDamageIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- UNSTOPPABLE I-X -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_UnstoppableBase" Abstract="True">
+    <lane>Defense</lane>
+    <series>CoM_Defense_Unstoppable</series>
+    <costMode>CIOnly</costMode>
+    <uiOrder>20</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableI</defName>
+    <label>unstoppable I</label>
+    <description>A hit that would rock the host back barely interrupts them.\n\nStagger time x0.9.</description>
+    <tier>1</tier>
+    <costCI>2</costCI>
+    <statFactors><StaggerDurationFactor>0.9</StaggerDurationFactor></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableII</defName>
+    <label>unstoppable II</label>
+    <description>Stagger time x0.8 total.</description>
+    <tier>2</tier>
+    <costCI>3</costCI>
+    <statFactors><StaggerDurationFactor>0.8</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableIII</defName>
+    <label>unstoppable III</label>
+    <description>Stagger time x0.7 total.</description>
+    <tier>3</tier>
+    <costCI>4</costCI>
+    <statFactors><StaggerDurationFactor>0.7</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableIV</defName>
+    <label>unstoppable IV</label>
+    <description>Stagger time x0.6 total.</description>
+    <tier>4</tier>
+    <costCI>6</costCI>
+    <statFactors><StaggerDurationFactor>0.6</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableV</defName>
+    <label>unstoppable V</label>
+    <description>Stagger time x0.5 total.</description>
+    <tier>5</tier>
+    <costCI>9</costCI>
+    <statFactors><StaggerDurationFactor>0.5</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableVI</defName>
+    <label>unstoppable VI</label>
+    <description>Stagger time x0.4 total.</description>
+    <tier>6</tier>
+    <costCI>13</costCI>
+    <statFactors><StaggerDurationFactor>0.4</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableVII</defName>
+    <label>unstoppable VII</label>
+    <description>Stagger time x0.3 total.</description>
+    <tier>7</tier>
+    <costCI>21</costCI>
+    <statFactors><StaggerDurationFactor>0.3</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableVIII</defName>
+    <label>unstoppable VIII</label>
+    <description>Stagger time x0.2 total.</description>
+    <tier>8</tier>
+    <costCI>24</costCI>
+    <statFactors><StaggerDurationFactor>0.2</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableIX</defName>
+    <label>unstoppable IX</label>
+    <description>Stagger time x0.1 total.</description>
+    <tier>9</tier>
+    <costCI>28</costCI>
+    <statFactors><StaggerDurationFactor>0.1</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_UnstoppableBase">
+    <defName>CoM_UnstoppableX</defName>
+    <label>unstoppable X</label>
+    <description>Nothing interrupts the host any more. They simply keep coming.\n\nStagger time x0 - never staggered.</description>
+    <tier>10</tier>
+    <costCI>34</costCI>
+    <statFactors><StaggerDurationFactor>0</StaggerDurationFactor></statFactors>
+    <prerequisites><li>CoM_UnstoppableIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

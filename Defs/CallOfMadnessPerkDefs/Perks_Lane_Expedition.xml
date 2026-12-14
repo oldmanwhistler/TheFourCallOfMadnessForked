@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- LONG MARCH I-X plus its passive point. Values from PERK_SPEC.md section 2.
+       CaravanBonusSpeedFactor has a base of 1.0, so an offset of 0.15 reads as +15%.
+       Tier I drops from the old +50% to +15%.
+
+       Tier I is also one of the two dual-currency test nodes (PERK_SPEC S6). -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_MarchBase" Abstract="True">
+    <lane>Expedition</lane>
+    <series>CoM_Expedition_March</series>
+    <costMode>ADOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchI</defName>
+    <label>long march I</label>
+    <description>The host stops registering distance as effort. Companions report that they simply do not slow down.\n\nCaravan speed +15%.</description>
+    <tier>1</tier>
+    <!-- DUAL-CURRENCY TEST NODE: CI is the dearer route because expedition adaptations are
+         an Adaptive Data concept. Which perks are really dual-currency is open (S6). -->
+    <costMode>Either</costMode>
+    <costAD>16</costAD>
+    <costCI>3</costCI>
+    <statOffsets><CaravanBonusSpeedFactor>0.15</CaravanBonusSpeedFactor></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchII</defName>
+    <label>long march II</label>
+    <description>Caravan speed +24% total.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>0.24</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchIII</defName>
+    <label>long march III</label>
+    <description>Caravan speed +30% total.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>0.30</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchIV</defName>
+    <label>long march IV</label>
+    <description>Caravan speed +38% total.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>0.38</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchV</defName>
+    <label>long march V</label>
+    <description>Caravan speed +45% total.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>0.45</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchVI</defName>
+    <label>long march VI</label>
+    <description>Caravan speed +58% total.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>0.58</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchVII</defName>
+    <label>long march VII</label>
+    <description>Caravan speed +68% total.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>0.68</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchVIII</defName>
+    <label>long march VIII</label>
+    <description>Caravan speed +80% total.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>0.80</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchIX</defName>
+    <label>long march IX</label>
+    <description>Caravan speed +95% total.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>0.95</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MarchBase">
+    <defName>CoM_LongMarchX</defName>
+    <label>long march X</label>
+    <description>The caravan moves at whatever pace the four decide it moves at.\n\nCaravan speed +120% total.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statOffsets><CaravanBonusSpeedFactor>1.20</CaravanBonusSpeedFactor></statOffsets>
+    <prerequisites><li>CoM_LongMarchIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- The lane's passive point: repeatable, ADDITIVE from the level count, unlocked by
+       tier X. Note it has no series - mastery bypasses tier replacement entirely. -->
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_EndlessMarch</defName>
+    <label>endless march</label>
+    <description>There is no longer a distance the four consider too far.\n\n+7% caravan speed per level, added from the level count.\n\nCost rises by 32 AD with each level already held.</description>
+    <lane>Expedition</lane>
+    <tier>11</tier>
+    <repeatable>true</repeatable>
+    <costMode>ADOnly</costMode>
+    <costBase>192</costBase>
+    <costPerLevel>32</costPerLevel>
+    <statOffsetsPerLevel><CaravanBonusSpeedFactor>0.07</CaravanBonusSpeedFactor></statOffsetsPerLevel>
+    <prerequisites><li>CoM_LongMarchX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

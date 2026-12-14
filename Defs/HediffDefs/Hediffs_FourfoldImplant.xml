@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>CoM_FourfoldCorticalImplant</defName>
+    <!-- Overrides the parent's Hediff_Implant. Hediff_FourfoldImplant builds its stage
+         dynamically from the host's purchased perks, so the <stages> entry below is only a
+         fallback for the moment before the comp exists. -->
+    <hediffClass>CallOfMadness.Hediff_FourfoldImplant</hediffClass>
+    <label>fourfold cortical implant</label>
+    <labelNoun>a fourfold cortical implant</labelNoun>
+    <description>An installed fourfold cortical implant. Four reshaped consciousnesses share the host's skull, watching through the host's eyes and pressing for something the host cannot refuse indefinitely.</description>
+    <descriptionHyperlinks>
+      <ThingDef>CoM_FourfoldCorticalImplant</ThingDef>
+    </descriptionHyperlinks>
+
+    <!-- NOTE: spawnThingOnRemoved is deliberately absent.
+         Vanilla would spawn a fresh, stateless implant whenever this hediff is removed -
+         including on failed surgery and on brain destruction. Design v0.4 requires that a
+         failed removal spawn nothing, and that brain destruction or death lose the implant
+         permanently. Item creation is a step-3 responsibility of the custom extraction
+         recipe, which spawns one item and copies state into it only after success. -->
+
+    <comps>
+      <li Class="CallOfMadness.HediffCompProperties_FourfoldImplant" />
+    </comps>
+
+    <stages>
+      <li>
+        <!-- THIS IS WHAT MAKES THE FOUR EXIST.
+             Pawn_NeedsTracker.ShouldHaveNeed sees CoM_TheFour's onlyIfCausedByHediff and
+             calls HediffSet.EnablesNeed, which checks a cache built by HediffSet.CacheNeeds
+             from each hediff's CurStage.enablesNeeds. It does NOT consult the NeedDef's
+             hediffRequiredAny on that path - that is a separate, later check.
+
+             Because the cache reads CurStage, Hediff_FourfoldImplant.BuildStage has to carry
+             this forward onto the stage it builds. It does, by cloning this declared stage
+             first. Removing either half silently removes the need from the Needs tab. -->
+        <enablesNeeds>
+          <li>CoM_TheFour</li>
+        </enablesNeeds>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

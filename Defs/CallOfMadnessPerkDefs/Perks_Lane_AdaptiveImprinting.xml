@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ADAPTIVE IMPRINTING I-IV, the AD mirror of Efficient Imprinting.
+
+       CUT FROM TEN TIERS AND REPRICED, 2026-08-10, off a playtest: "i try to buy to tier 3
+       adaptive it very OP and easy to buy (it only around 16-46 AD point)". It was, and the
+       reason is worth keeping: this lane multiplies INCOME, so any tier that pays for itself
+       quickly makes every price after it meaningless. Tier III at 32 AD paid itself back in
+       about three animals.
+
+       TIER IV IS x2.00, NOT x3.00. Author, 2026-08-11: "retune imprinting on both point to
+       tier 4 is only *2". Both imprinting lanes end at double; see Perks_Cortical.xml for why
+       double is the right ceiling for a lane that multiplies income.
+
+       PRICED AT EXACTLY 8x ITS CORTICAL TWIN, which is the economy's own CI:AD rate:
+
+         I     16 AD   x1.25      (cortical I is   2 CI)
+         II    24 AD   x1.50      (cortical II is  3 CI)
+         III  320 AD   x1.75      (cortical III is 40 CI)
+         IV   600 AD   x2.00      (cortical IV is  75 CI)
+
+       At 3 AD per animal, tier IV is 200 animals - and it only starts earning at animal 201.
+       III lands exactly on Deep Archive's 320 AD ceiling; IV needs Unbound.
+
+       (Those kill counts went up on 2026-08-11 without a price changing: animals were cut
+       from 4 AD to 3 against forest-biome farming. See KillValuation.)
+
+       Multiplies the adaptive data from every non-humanlike kill. Like its CI twin, the
+       multiplier stays in float all the way to the accumulator - at 3 AD per animal, rounding
+       here would turn x1.25 into x1.33. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_AdImprintBase" Abstract="True">
+    <lane>Adaptive imprinting</lane>
+    <series>CoM_Adaptive_Imprinting</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>0</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_AdImprintBase">
+    <defName>CoM_AdaptiveImprintingI</defName>
+    <label>adaptive imprinting I</label>
+    <description>The implant stops discarding what it learns from things that were never people.\n\nAdaptive data from non-humanlike kills x1.25.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <adRewardFactor>1.25</adRewardFactor>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_AdImprintBase">
+    <defName>CoM_AdaptiveImprintingII</defName>
+    <label>adaptive imprinting II</label>
+    <description>A carcass is read the way a mind is: for the shape of the thing rather than what it wanted.\n\nAdaptive data from non-humanlike kills x1.50 total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <adRewardFactor>1.50</adRewardFactor>
+    <prerequisites><li>CoM_AdaptiveImprintingI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_AdImprintBase">
+    <defName>CoM_AdaptiveImprintingIII</defName>
+    <label>adaptive imprinting III</label>
+    <description>Every animal the host puts down is filed against every animal before it, and the pattern is getting shorter.\n\nAdaptive data from non-humanlike kills x1.75 total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costAD>320</costAD>
+    <adRewardFactor>1.75</adRewardFactor>
+    <prerequisites><li>CoM_AdaptiveImprintingII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_AdImprintBase">
+    <defName>CoM_AdaptiveImprintingIV</defName>
+    <label>adaptive imprinting IV</label>
+    <description>There is nothing left to learn from a body that the four have not already written down twice.\n\nAdaptive data from non-humanlike kills x2.00 total, replacing the previous tier.\n\nThis is as far as adaptive imprinting goes.</description>
+    <tier>4</tier>
+    <costAD>600</costAD>
+    <adRewardFactor>2.00</adRewardFactor>
+    <prerequisites><li>CoM_AdaptiveImprintingIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

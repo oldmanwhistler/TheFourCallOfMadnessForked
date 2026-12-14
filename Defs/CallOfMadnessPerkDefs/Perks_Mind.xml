@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Psychopathic Rewriting. Effect is locked; cost is provisional pending Q9 and sits at
+       the Evolution band, since it is a substantially larger change than a Foundation node.
+
+       Priced in CI: section 6 gives Cortical Imprints to "cognition, personality,
+       human-specific adaptations", and rewriting a personality is exactly that.
+
+       Three safeguards, all enforced in PerkPurchaseEngine, not here:
+         - Pawn already a Psychopath (rolled at birth, forced by a gene, or set by a
+           scenario) -> shown as INHERENT, charged nothing, granted nothing, and never
+           removed on extraction.
+         - A conflicting trait -> purchase BLOCKED. The implant does not silently delete a
+           personality to make room.
+         - Otherwise granted, and flagged psychopathGrantedByImplant so extraction removes
+           that instance and only that instance (AT-15). -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_PsychopathicRewriting</defName>
+    <label>psychopathic rewriting</label>
+    <description>The four minds edit out the host's objection to what they want. Nothing else about the host changes, which is the part observers find hardest to accept.\n\nGrants the Psychopath trait.\n\nIf the host is already a psychopath, this costs nothing and changes nothing. A conflicting trait blocks it entirely - the implant will not overwrite a personality it did not build.</description>
+    <lane>Mind</lane>
+    <tier>4</tier>
+    <costMode>CIOnly</costMode>
+    <costCI>8</costCI>
+    <grantsTrait>Psychopath</grantsTrait>
+    <grantsTraitDegree>0</grantsTraitDegree>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- IRON WILL. readme.txt: "give iron will trait 8 CI".
+
+       The trait is Nerves at DEGREE 2, labelled "iron-willed" in
+       Core/Defs/TraitDefs/Traits_Spectrum.xml: MentalBreakThreshold -0.18, and with Ideology
+       installed CertaintyLossFactor x0.25.
+
+       THIS IS THE MOD'S FIRST SPECTRUM TRAIT, and it broke two assumptions that had held
+       only because Psychopath is singular:
+
+         - IsInherentFor matched on the TraitDef alone, so a NERVOUS pawn (Nerves at -1)
+           read as already iron-willed - charged nothing, granted nothing. It now matches
+           degree as well.
+         - FindConflictingTrait skipped the granting def outright, so nothing would have
+           stopped GainTrait bolting a second Nerves onto a pawn who already had one. A
+           different degree of the same trait is now a conflict, which blocks the purchase -
+           the design's existing rule that the implant never overwrites a personality it did
+           not build.
+
+       Both fixes are in PerkPurchaseEngine and apply to every trait-granting perk. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_IronWill</defName>
+    <label>iron will</label>
+    <description>Four minds take turns holding the host upright. Whatever would have broken them has to break all four first, and the four do not agree on when to give up.\n\nGrants the iron-willed trait: far harder to push into a mental break, and far slower to lose faith in an ideoligion.\n\nIf the host is already iron-willed, this costs nothing and changes nothing. Any other temperament on the same spectrum - steadfast, nervous, volatile - blocks it entirely; the implant will not overwrite a personality it did not build.</description>
+    <lane>Mind</lane>
+    <tier>4</tier>
+    <uiOrder>10</uiOrder>
+    <costMode>CIOnly</costMode>
+    <costCI>8</costCI>
+    <grantsTrait>Nerves</grantsTrait>
+    <grantsTraitDegree>2</grantsTraitDegree>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

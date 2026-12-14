@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The only pawn kind the knife believers field. One kind is the design, not a placeholder:
+       no ranged caste, no elite melee, no boss (section 18).
+
+       WHAT THIS FILE CAN AND CANNOT DO. PawnKindDef expresses equipment, apparel, quality and
+       skill RANGES, and all of that is below. It cannot express a probability - Verse.SkillRange
+       carries only a skill and a range, and passion is rolled inside PawnGenerator.GenerateSkills
+       by a private local function that no XML field reaches. So "60-70% major melee passion",
+       "20-30% Bloodlust" and the thin/normal body restriction are phase C's job, in C#, keyed
+       on this defName. Nothing here should try to approximate them. -->
+  <PawnKindDef Name="CoM_KnifeBelieverBase" Abstract="True">
+    <race>Human</race>
+    <defaultFactionDef>CoM_KnifeBelievers</defaultFactionDef>
+
+    <!-- HONEST, NOT CHEAP. The faction's cost curve already forces headcount by capping what a
+         raid may spend per pawn; this number must therefore describe the real threat rather
+         than be shaded down to buy more bodies. Section 5 forbids that explicitly, and the
+         failure it produces is a raid that reads as forty and hits like a hundred.
+
+         MEASURED, 2026-08-14. Started at 35, placed just under vanilla's tribal penitent. A
+         10,000-point raid then arrived as about 300 pawns - an order of magnitude past the
+         design's stated "dozens", and past what the author wanted to watch walk across a map.
+
+         55 is calibrated against a real comparison rather than guessed. A fierce tribe at the
+         same 10,000 points fields about 170, so their average pawn costs roughly 59 - warriors
+         at 50, archers at 45 and chiefs at 85, blended. Sitting just under that average puts a
+         knife believer raid a little above a fierce tribe's headcount, which is the target the
+         author set: recognisably the same kind of event, with more bodies in it. About 190.
+
+         This is a PRICE RISE, which is the direction section 5 permits freely - the rule it
+         forbids breaking is underpricing to manufacture mobs. Nothing about the pawn changed;
+         the first estimate was simply too low for what a knife swarm does to a chokepoint.
+
+         RAISING THIS ABOVE maxPawnCostPerTotalPointsCurve BREAKS RAIDS SILENTLY. The curve caps
+         what one pawn may cost, so a combatPower over the cap means the generator cannot afford
+         anybody and the raid arrives empty, with no error. The two move together, always. -->
+    <combatPower>55</combatPower>
+
+    <!-- ONE STEEL KNIFE. CoM_KnifeOnly is a mod-private tag added to MeleeWeapon_Knife by
+         Patches/KnifeFaction - the vanilla tags are shared with the whole neolithic melee set
+         and would arm this faction with clubs and spears. weaponStuffOverride pins the material,
+         because the tag alone would let a rich raid roll plasteel. weaponMoney only has to clear
+         a steel knife's price; it never buys anything else. -->
+    <weaponTags>
+      <li>CoM_KnifeOnly</li>
+    </weaponTags>
+    <weaponStuffOverride>Steel</weaponStuffOverride>
+    <weaponMoney>100~100</weaponMoney>
+
+    <!-- Cloth shirt and pants, nothing else, nothing on the head. apparelMoney is kept low and
+         quality capped at Normal so a mass raid is not also a clothing windfall - "loot farming"
+         is a named risk, and the control for it is that there is nothing worth taking. -->
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+    </apparelRequired>
+    <apparelMoney>30~70</apparelMoney>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <minApparelQuality>Awful</minApparelQuality>
+    <maxApparelQuality>Normal</maxApparelQuality>
+    <itemQuality>Awful</itemQuality>
+    <gearHealthRange>0.4~1.0</gearHealthRange>
+
+    <!-- Bad fighters on arrival, and that is the point: everything interesting about one of
+         these pawns is what a player could build them into, never what they are. Shooting is
+         floored too, so capturing one is never a shortcut to a ranged colonist.
+
+         1-6 rather than the design's initial 0-4, raised on the author's call after watching
+         them fight. The floor of 1 matters more than the ceiling: a melee 0 pawn is not weak,
+         it is inert, and a raid of them stops being a threat the player has to answer. -->
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>1~6</range>
+      </li>
+      <li>
+        <skill>Shooting</skill>
+        <range>0~2</range>
+      </li>
+    </skills>
+
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+
+    <!-- Capture stays a real investment. The design wants a promising raider to become
+         terrifying through player effort and the implant, never through the faction quietly
+         handing over easy recruits. -->
+    <initialWillRange>1~3</initialWillRange>
+    <initialResistanceRange>8~16</initialResistanceRange>
+  </PawnKindDef>
+
+  <!-- The kind raids are actually built from. Carries NO factionLeader flag, and must not -
+       see the warning on the leader below. -->
+  <PawnKindDef ParentName="CoM_KnifeBelieverBase">
+    <defName>CoM_KnifeBeliever</defName>
+    <label>knife believer</label>
+  </PawnKindDef>
+
+  <!-- THE SWORN KNIVES - the ones who lived.
+       About one raider in ten. Author's call, 2026-08-14, and a deliberate reversal of the
+       plan's section 18 ("no custom boss or elite caste"). Worth the reversal: a swarm where
+       every member is interchangeable is a swarm the player stops looking at, and one duster in
+       a crowd of cloth gives them something to pick out and worry about. It also makes the
+       capture decision visible from across the map instead of requiring an inspection.
+
+       Everything that makes them dangerous is what a knife believer would become if it survived
+       long enough - melee practice, a coat, a habit of moving fast, and a taste for it. No new
+       weapon, no armour, no ranged. They are not a different caste; they are the same caste,
+       later.
+
+       COST. 110 against the ordinary 55, which is honest rather than convenient: double the
+       melee skill, Tough, jogger and a duster is genuinely about twice the pawn. At a 90/10
+       weighting the average pick costs about 60, so a 10,000-point raid lands near 165 with
+       roughly sixteen sworn knives in it - close to the fierce tribe's 170 that this faction is
+       calibrated against, and the count barely moves.
+
+       THE FACTION'S COST CAP HAD TO RAMP FOR THIS TO WORK AT ALL. A flat 60 would have made
+       this def unaffordable at every raid size, so it would have loaded, validated, and never
+       once appeared. See Factions_KnifeBelievers.xml. -->
+  <PawnKindDef ParentName="CoM_KnifeBelieverBase">
+    <defName>CoM_KnifeBeliever_Veteran</defName>
+    <label>sworn knife</label>
+    <combatPower>110</combatPower>
+
+    <!-- NO forcedTraits HERE, DELIBERATELY. A sworn knife takes THREE traits shuffled out of
+         five - tough, brawler, bloodlust, jogger, nimble - and forcedTraits can only express
+         "all of these, always". Picking three of five is Patch_KnifeBelieverGeneration's job.
+
+         The reason it is three of five rather than three fixed: a duster has to promise the
+         player something worth worrying about without promising the SAME thing every time.
+         Fixed traits make the tenth veteran identical to the first; a shuffle keeps them a
+         type rather than a template, and leaves the player reading each one.
+
+         Left here as a warning if anyone is tempted to move it back into XML: the element name
+         is the trait and its inner text is the degree (<Tough>0</Tough>), NOT
+         <li><def>Tough</def></li>. TraitRequirement's custom loader reads a <li> node's inner
+         text as the def name and never looks at degree, so the obvious form silently resolves
+         to a trait named "SpeedOffset2" and throws during pawn generation. And jogger is
+         SpeedOffset degree TWO - degree 1 is "fast walker". -->
+
+    <!-- The one place the base's 0-4 is overridden. These have actually been in fights, and
+         the floor is deliberately above 7: a sworn knife is never a bad fighter, only a
+         better or worse one. Major melee passion is guaranteed in the patch.
+
+         Inherit="false" IS LOAD-BEARING AND ITS ABSENCE IS SILENT. RimWorld MERGES a child's
+         list onto its parent's rather than replacing it, so without this the veteran carried
+         BOTH entries - the base's Melee 0~4 and this Melee 8~14 - and
+         PawnGenerator.FinalLevelOfSkill takes the FIRST match and breaks out of the loop
+         immediately. The parent's entry is first, so every sworn knife rolled 0-4 and the
+         range below was never read. Observed in play as a duster with melee 1.
+
+         Third time this project has been caught by list-merge inheritance: the apparel
+         duplication two commits ago, the comps note in Items_FourfoldImplant.xml, and this. A
+         child list that is meant to REPLACE always needs the attribute. -->
+    <skills Inherit="false">
+      <li>
+        <skill>Melee</skill>
+        <range>9~15</range>
+      </li>
+      <li>
+        <skill>Shooting</skill>
+        <range>0~2</range>
+      </li>
+    </skills>
+
+    <!-- The duster is the whole point: it is the read. Shirt and pants come from the abstract
+         parent and must NOT be repeated here - RimWorld MERGES a child's list onto its parent's
+         rather than replacing it, so listing them again produced
+         "required apparel can't be worn together (Apparel_BasicShirt, Apparel_BasicShirt)".
+         The pawn is still wearing all three; only the duster is declared. -->
+    <apparelRequired>
+      <li>Apparel_Duster</li>
+    </apparelRequired>
+    <apparelMoney>200~320</apparelMoney>
+    <minApparelQuality>Poor</minApparelQuality>
+    <maxApparelQuality>Good</maxApparelQuality>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.6~1.0</gearHealthRange>
+
+    <!-- Harder to break than the rest of them, and worth more if you manage it. -->
+    <initialWillRange>2~5</initialWillRange>
+    <initialResistanceRange>14~24</initialResistanceRange>
+    <minGenerationAge>25</minGenerationAge>
+  </PawnKindDef>
+
+  <!-- THE FIRST KNIFE - the faction leader, and DELIBERATELY NOT A RAID OPTION.
+       Referenced only by FactionDef.fixedLeaderKinds; it never appears in pawnGroupMakers.
+
+       WHY IT HAS TO BE A SEPARATE KIND. Faction.TryGenerateNewLeader needs some kind flagged
+       factionLeader, or the faction generates and then reports having no leader. The obvious
+       fix - flagging the ordinary member, since section 18 forbids a boss caste - CAPS EVERY
+       RAID AT ONE PAWN. PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints sets a "leader
+       chosen" flag the moment it picks a flagged kind, and CanUseOption then rejects every
+       flagged option for the rest of the group:
+
+           if (leaderChosen && option.kind.factionLeader) return false;
+
+       With one option, and it flagged, the generator picks one pawn and has nothing left it is
+       allowed to use. A 10,000-point raid arrived as two people. NOTHING ERRORED - the raid was
+       simply tiny, which reads as a balance problem rather than a def problem, and would have
+       been blamed on maxPawnCostPerTotalPointsCurve for a long time.
+
+       So the leader lives outside the group makers entirely. It inherits the same weak profile
+       as everyone else: section 18 still forbids an elite caste, and "the first knife" being no
+       better at fighting than anybody else is the whole character of the faction. -->
+  <PawnKindDef ParentName="CoM_KnifeBelieverBase">
+    <defName>CoM_KnifeBeliever_First</defName>
+    <label>the first knife</label>
+    <factionLeader>true</factionLeader>
+    <minGenerationAge>30</minGenerationAge>
+  </PawnKindDef>
+
+</Defs>

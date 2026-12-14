@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- TEMPERATURE TOLERANT I-V. Values from readme.txt: the comfortable band widens by
+       the same amount at both ends, so tier V is a 30-degree window on top of the host's
+       own. Five tiers, not ten - that is what the readme specifies. -->
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_TempBase" Abstract="True">
+    <lane>Survival</lane>
+    <series>CoM_Survival_Temperature</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>60</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TempBase">
+    <defName>CoM_TemperatureTolerantI</defName>
+    <label>temperature tolerant I</label>
+    <description>The four stop forwarding the complaint.\n\nComfortable temperature range widened by 3 degrees at both ends.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statOffsets><ComfyTemperatureMax>3</ComfyTemperatureMax><ComfyTemperatureMin>-3</ComfyTemperatureMin></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TempBase">
+    <defName>CoM_TemperatureTolerantII</defName>
+    <label>temperature tolerant II</label>
+    <description>The four stop forwarding the complaint.\n\nComfortable temperature range widened by 6 degrees at both ends total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statOffsets><ComfyTemperatureMax>6</ComfyTemperatureMax><ComfyTemperatureMin>-6</ComfyTemperatureMin></statOffsets>
+    <prerequisites><li>CoM_TemperatureTolerantI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TempBase">
+    <defName>CoM_TemperatureTolerantIII</defName>
+    <label>temperature tolerant III</label>
+    <description>The four stop forwarding the complaint.\n\nComfortable temperature range widened by 9 degrees at both ends total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statOffsets><ComfyTemperatureMax>9</ComfyTemperatureMax><ComfyTemperatureMin>-9</ComfyTemperatureMin></statOffsets>
+    <prerequisites><li>CoM_TemperatureTolerantII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TempBase">
+    <defName>CoM_TemperatureTolerantIV</defName>
+    <label>temperature tolerant IV</label>
+    <description>The four stop forwarding the complaint.\n\nComfortable temperature range widened by 12 degrees at both ends total, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statOffsets><ComfyTemperatureMax>12</ComfyTemperatureMax><ComfyTemperatureMin>-12</ComfyTemperatureMin></statOffsets>
+    <prerequisites><li>CoM_TemperatureTolerantIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TempBase">
+    <defName>CoM_TemperatureTolerantV</defName>
+    <label>temperature tolerant V</label>
+    <description>The four stop forwarding the complaint.\n\nComfortable temperature range widened by 15 degrees at both ends total, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statOffsets><ComfyTemperatureMax>15</ComfyTemperatureMax><ComfyTemperatureMin>-15</ComfyTemperatureMin></statOffsets>
+    <prerequisites><li>CoM_TemperatureTolerantIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

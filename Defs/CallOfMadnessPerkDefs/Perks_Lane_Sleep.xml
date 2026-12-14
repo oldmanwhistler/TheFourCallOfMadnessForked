@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- REDUCED SLEEP I-X. Grown from a single node in v4 phase C2
+       ("reduce sleep perk add to tier 10. tier 10 is *0.2").
+
+       restFallFactor is a HediffStage field, not a StatDef. Lower is better: at x0.20 the
+       rest need drains at a fifth of the normal rate, so the host needs roughly one night in
+       five.
+
+       TIER REPLACEMENT: tier X is x0.20 TOTAL. All ten share CoM_Survival_Sleep.
+
+       THE OLD DEF IS GONE, NOT RENUMBERED. CoM_ReducedSleep had no tier number in its
+       defName and sat at x0.40 for 56 AD; it is deleted rather than repurposed, because
+       reusing the defName for a new tier I would silently change an owned perk's strength
+       from x0.40 to x0.92 under a player who had already bought it. A save holding the old
+       def is refunded at its RECORDED price by PerkPurchaseEngine.ReconcileMissingPerks on
+       load and the record dropped - the designed path for exactly this, and the reason
+       refunds read history rather than present-day cost. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_SleepBase" Abstract="True">
+    <lane>Survival</lane>
+    <series>CoM_Survival_Sleep</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>20</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepI</defName>
+    <label>reduced sleep I</label>
+    <description>The host wakes a little before they meant to, every time, and cannot say why.\n\nRest falls at x0.92 the normal rate.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <restFallFactor>0.92</restFallFactor>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepII</defName>
+    <label>reduced sleep II</label>
+    <description>Something in the skull keeps working through the night shift.\n\nRest falls at x0.84 the normal rate, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <restFallFactor>0.84</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepIII</defName>
+    <label>reduced sleep III</label>
+    <description>Only part of the host sleeps at a time. The host is never entirely sure which part.\n\nRest falls at x0.76 the normal rate, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <restFallFactor>0.76</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepIV</defName>
+    <label>reduced sleep IV</label>
+    <description>Rest has been reorganised into shifts, and the four do not all take theirs at once.\n\nRest falls at x0.68 the normal rate, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <restFallFactor>0.68</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepV</defName>
+    <label>reduced sleep V</label>
+    <description>The host dreams less, and reports that this is a relief.\n\nRest falls at x0.60 the normal rate, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <restFallFactor>0.60</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepVI</defName>
+    <label>reduced sleep VI</label>
+    <description>Whole nights pass with the lamp on and nobody minding.\n\nRest falls at x0.52 the normal rate, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <restFallFactor>0.52</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepVII</defName>
+    <label>reduced sleep VII</label>
+    <description>The four have stopped pretending they were ever asleep.\n\nRest falls at x0.44 the normal rate, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <restFallFactor>0.44</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepVIII</defName>
+    <label>reduced sleep VIII</label>
+    <description>Rest is now something the body is reminded to do rather than something it demands.\n\nRest falls at x0.36 the normal rate, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <restFallFactor>0.36</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepIX</defName>
+    <label>reduced sleep IX</label>
+    <description>The host lies down out of politeness to the colony's schedule.\n\nRest falls at x0.28 the normal rate, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <restFallFactor>0.28</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SleepBase">
+    <defName>CoM_ReducedSleepX</defName>
+    <label>reduced sleep X</label>
+    <description>One night in five, and even that is a courtesy.\n\nRest falls at x0.20 the normal rate, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <restFallFactor>0.20</restFallFactor>
+    <prerequisites><li>CoM_ReducedSleepIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Situational thought: ThoughtDef.IsSituational is true whenever workerClass is set, so
+       no extra registration is needed. Stage ORDER is load-bearing - ThoughtWorker_TheFour
+       returns an index from TheFour.StageIndexFor, where 0 is the calmest band and 4 the
+       worst. Reordering these without changing that method silently inverts the mood. -->
+
+  <ThoughtDef>
+    <defName>CoM_TheFour</defName>
+    <workerClass>CallOfMadness.ThoughtWorker_TheFour</workerClass>
+    <!-- Only stage 5 needs the custom class, and only for its label; every other stage falls
+         through to the base implementation. -->
+    <thoughtClass>CallOfMadness.Thought_TheFour</thoughtClass>
+    <stages>
+      <!-- 0: 80-100 -->
+      <li>
+        <label>the four are laughing</label>
+        <description>They keep replaying what happened. Each of them remembers it differently, but all four are laughing.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+      <!-- 1: 60-80 -->
+      <li>
+        <label>the four are quiet</label>
+        <description>The voices have finally settled. I can still feel them behind my thoughts, but for now, they are quiet.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+      <!-- 2: 40-60 -->
+      <li>
+        <label>the four are watching</label>
+        <description>They are silent, but not gone. I can feel all four of them watching through my eyes.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+      <!-- 3: 20-40 -->
+      <li>
+        <label>the four are whispering</label>
+        <description>They are discussing the people around me. I try not to listen closely enough to understand why.</description>
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+      <!-- 4: 0-20 -->
+      <li>
+        <label>the four are screaming</label>
+        <description>Four voices are shouting over one another. I cannot understand every word, but they all seem to want the same thing.</description>
+        <baseMoodEffect>-42</baseMoodEffect>
+      </li>
+      <!-- 5: empty. Thought_TheFour replaces this label at runtime with the host's own name
+           in front of it. The label below is the fallback if that class ever fails to bind -
+           it must stay something readable rather than a placeholder. -->
+      <li>
+        <label>we really need this!!</label>
+        <description>There is nothing left to give them. They are not asking any more, and I have stopped being able to tell which of the four is me.</description>
+        <baseMoodEffect>-42</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

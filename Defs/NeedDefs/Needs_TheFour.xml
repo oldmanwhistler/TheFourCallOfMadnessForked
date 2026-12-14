@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- hediffRequiredAny + onlyIfCausedByHediff is a native gate: Pawn_NeedsTracker.
+       ShouldHaveNeed reads both fields directly, so the need exists exactly while the
+       implant does, with no patch. Need_TheFour additionally hides and freezes itself when
+       there is no implant, so a gate failure degrades to an inert need rather than a
+       decaying one on an unimplanted pawn.
+
+       baseLevel is present for completeness only - Need_TheFour overrides SetInitialLevel
+       and takes its value from the implant's stored state instead. -->
+
+  <NeedDef>
+    <defName>CoM_TheFour</defName>
+    <needClass>CallOfMadness.Need_TheFour</needClass>
+    <label>the four</label>
+    <description>Four living minds share this skull. They whisper, argue, and make demands the host cannot fully understand. At times they become quiet, though the reason for their silence is unclear.</description>
+    <minIntelligence>Humanlike</minIntelligence>
+    <onlyIfCausedByHediff>true</onlyIfCausedByHediff>
+    <hediffRequiredAny>
+      <li>CoM_FourfoldCorticalImplant</li>
+    </hediffRequiredAny>
+    <baseLevel>0.5</baseLevel>
+    <!-- 4 points/day on the design's 0-100 scale. -->
+    <fallPerDay>0.04</fallPerDay>
+    <major>true</major>
+    <showOnNeedList>true</showOnNeedList>
+    <listPriority>250</listPriority>
+  </NeedDef>
+
+</Defs>

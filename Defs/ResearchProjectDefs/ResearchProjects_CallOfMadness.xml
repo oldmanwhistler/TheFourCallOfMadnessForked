@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Deliberately standalone: no prerequisites, no required bench beyond the simple
+       research bench, no analyzer. Per design v0.4 the challenge is obtaining the
+       ingredients and surviving installation, not traversing a research chain. -->
+
+  <ResearchProjectDef>
+    <defName>CoM_CallOfMadness</defName>
+    <label>call of madness</label>
+    <description>Reshape ripscanned neural patterns into a shared cognitive substrate that can be seated against a living brain. The technique is well documented. What the resulting minds want is not.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>8.00</researchViewX>
+    <researchViewY>7.20</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- PARTING THE PLATE I-X. readme.txt: "add melee pentration bonus 10 tier. tier 10 is +10".
+
+       Melee armour penetration has NO StatDef that a hediff can move - CE gives
+       MeleeArmorPenetration a custom StatWorker, so an offset there is computed for display
+       and never reaches a swing. The route that works in BOTH armour systems is
+       DamageInfo.ArmorPenetrationInt, written by Patch_OutgoingDamage. That is already built;
+       this lane just feeds it. See Perks_Special.xml's "through heavy armor" for the two
+       earlier attempts that failed on the scale rather than the mechanism.
+
+       ============== THE SCALE, WHICH IS THE WHOLE PROBLEM ==============
+
+       The two armour systems read the same field in different units:
+
+         vanilla   a 0-1 FRACTION. 1.0 means ignore armour entirely.
+         CE        mm RHA (sharp) / MPa (blunt). A fist is about 1. Marine armour stops 41,
+                   power armour 45. CE's own archotech unarmed tier is 81.
+
+       So "+10" cannot mean the same thing in both. Vanilla takes the readme's figure as a
+       tenth (+0.1 through +1.0), so tier X is exactly "ignore all armour" and matches Through
+       Heavy Armor's own vanilla figure.
+
+       THE CE COLUMN IS x6 THE README'S FIGURE: +6 through +60. It shipped at a literal +1..+10
+       in v4 step 10 with a warning attached that it would not beat plate, and the 2026-08-11
+       playtest confirmed exactly that - "AT 56 in CE look like it doesn't add any armor
+       pentrate to pawn", tested with a plasteel knife against marine armour. The mechanism was
+       never the problem: CombatExtended.ArmorUtilityCE.GetAfterArmorDamage reads
+       DamageInfo.ArmorPenetrationInt in three places, which is the field Patch_OutgoingDamage
+       writes. The SCALE was, for the third time in this mod.
+
+       Sized against what it has to defeat: marine armour is 18 sharp / 41 blunt, power armour
+       20 / 45. Tier VII (42) is the first tier that clears marine blunt, and tier X (60) is
+       clear of power armour with room to spare. It stops well short of Through Heavy Armor's
+       120, which stays the specialist tool for plate - and the two still SUM, because the
+       aggregate adds every contributing perk.
+
+       WHAT THE PLAYER WILL NOT SEE, and it is worth saying in the description one day: the
+       pawn's DISPLAYED melee armour penetration never moves. CE computes that stat from the
+       weapon through its own StatWorker; this writes the damage packet at swing time. Reading
+       the stat card is not a valid test of this lane. "CoM: dump melee tools" prints the
+       aggregate, which is.
+
+       TIER REPLACEMENT: tier X is the TOTAL for this lane, not the sum of the ladder below it.
+
+       COSTS ARE PROVISIONAL - the standard CI ladder, 144 for the full lane. readme.txt gave
+       no prices. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_MeleePenBase" Abstract="True">
+    <lane>Melee</lane>
+    <series>CoM_Melee_Penetration</series>
+    <costMode>CIOnly</costMode>
+    <uiOrder>40</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateI</defName>
+    <label>parting the plate I</label>
+    <description>The four have begun taking an interest in what is between the host and the target.\n\nMelee armor penetration +10%.\n\nWith Combat Extended installed: +6, in the units armor is measured in there.</description>
+    <tier>1</tier>
+    <costCI>2</costCI>
+    <meleeArmorPenetration>0.1</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>6</meleeArmorPenetrationCE>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateII</defName>
+    <label>parting the plate II</label>
+    <description>Blows land where the seams are, without the host choosing to aim there.\n\nMelee armor penetration +20% total, replacing the previous tier.\n\nWith Combat Extended installed: +12.</description>
+    <tier>2</tier>
+    <costCI>3</costCI>
+    <meleeArmorPenetration>0.2</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>12</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateIII</defName>
+    <label>parting the plate III</label>
+    <description>Armor has started to read as a suggestion.\n\nMelee armor penetration +30% total, replacing the previous tier.\n\nWith Combat Extended installed: +18.</description>
+    <tier>3</tier>
+    <costCI>4</costCI>
+    <meleeArmorPenetration>0.3</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>18</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateIV</defName>
+    <label>parting the plate IV</label>
+    <description>The host's hands have been quietly rebuilt for the job.\n\nMelee armor penetration +40% total, replacing the previous tier.\n\nWith Combat Extended installed: +24.</description>
+    <tier>4</tier>
+    <costCI>6</costCI>
+    <meleeArmorPenetration>0.4</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>24</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateV</defName>
+    <label>parting the plate V</label>
+    <description>Half of what a shield was for has stopped applying.\n\nMelee armor penetration +50% total, replacing the previous tier.\n\nWith Combat Extended installed: +30.</description>
+    <tier>5</tier>
+    <costCI>9</costCI>
+    <meleeArmorPenetration>0.5</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>30</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateVI</defName>
+    <label>parting the plate VI</label>
+    <description>The four do not go around plate. They go through the idea of it.\n\nMelee armor penetration +60% total, replacing the previous tier.\n\nWith Combat Extended installed: +36.</description>
+    <tier>6</tier>
+    <costCI>13</costCI>
+    <meleeArmorPenetration>0.6</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>36</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateVII</defName>
+    <label>parting the plate VII</label>
+    <description>Whatever the target is wearing, it is taking part in the injury.\n\nMelee armor penetration +70% total, replacing the previous tier.\n\nWith Combat Extended installed: +42.</description>
+    <tier>7</tier>
+    <costCI>21</costCI>
+    <meleeArmorPenetration>0.7</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>42</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateVIII</defName>
+    <label>parting the plate VIII</label>
+    <description>The host has stopped noticing what the target is wearing.\n\nMelee armor penetration +80% total, replacing the previous tier.\n\nWith Combat Extended installed: +48.</description>
+    <tier>8</tier>
+    <costCI>24</costCI>
+    <meleeArmorPenetration>0.8</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>48</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateIX</defName>
+    <label>parting the plate IX</label>
+    <description>Nine tenths of any armor is now decorative.\n\nMelee armor penetration +90% total, replacing the previous tier.\n\nWith Combat Extended installed: +54.</description>
+    <tier>9</tier>
+    <costCI>28</costCI>
+    <meleeArmorPenetration>0.9</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>54</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleePenBase">
+    <defName>CoM_PartingThePlateX</defName>
+    <label>parting the plate X</label>
+    <description>There is nothing between the four and the inside of a person that they are willing to acknowledge.\n\nMelee armor penetration +100% total - armor is ignored entirely - replacing the previous tier.\n\nWith Combat Extended installed: +60. Under CE this is a large boost to a bare fist and still short of marine plate; it adds to Through Heavy Armor rather than replacing it.</description>
+    <tier>10</tier>
+    <costCI>34</costCI>
+    <meleeArmorPenetration>1.0</meleeArmorPenetration>
+    <meleeArmorPenetrationCE>60</meleeArmorPenetrationCE>
+    <prerequisites><li>CoM_PartingThePlateIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

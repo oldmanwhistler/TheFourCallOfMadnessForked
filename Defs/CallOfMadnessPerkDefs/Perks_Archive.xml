@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The archive upgrade chain. Unlike everything else in this folder, these costs and
+       capacities are LOCKED (LOCKED_VALUES.md section 7), not provisional.
+
+       CI AND AD CAPACITIES ARE NOT EQUAL and have not been since v3 phase A: the ratio is 8:1
+       at every tier, matching 1 CI = 8 AD. The descriptions below state both figures
+       separately for that reason - "both capacities to 750" was true of the pre-v3 numbers
+       and was still being shown to the player fifty times too high.
+
+       Capacity is what actually gates progression. Higher-tier perks stay visible from the
+       start and use normal lane prerequisites; what stops an early purchase is that its cost
+       exceeds the archive's processing capacity - which is why 80 refunded CI still cannot
+       buy a 60-CI perk inside a factory archive of 3 (AT-29).
+
+       Each upgrade must fit inside the capacity the PREVIOUS one grants, or the chain
+       deadlocks. The self-check, against a factory archive of 3 CI / 24 AD:
+         Expanded   2 <=   3 CI,   16 <=  24 AD
+         Deep      13 <=  15 CI,  104 <= 120 AD
+         Unbound   36 <=  40 CI,  288 <= 320 AD
+         Boundless 80 <= 100 CI,  640 <= 800 AD
+       CallOfMadnessPerkDef.ConfigErrors re-checks this at load.
+
+       These are ordinary purchase records, so extraction refunds them at their recorded
+       price and capacity falls back to the factory 3 / 24 - which is exactly how a legal
+       overflow state like 80 / 3 comes about (AT-21). -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_ExpandedArchive</defName>
+    <label>expanded archive</label>
+    <description>The implant partitions additional substrate for storage. It processes more at once, and forgets less of what it takes.\n\nRaises archive capacity to 15 cortical imprints and 120 adaptive data.</description>
+    <lane>Archive</lane>
+    <tier>1</tier>
+    <uiOrder>-30</uiOrder>
+    <costMode>Hybrid</costMode>
+    <costCI>2</costCI>
+    <costAD>16</costAD>
+    <archiveCiCapacity>15</archiveCiCapacity>
+    <archiveAdCapacity>120</archiveAdCapacity>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_DeepArchive</defName>
+    <label>deep archive</label>
+    <description>Storage is pushed into the host's own neural tissue. The host reports dreams that are not theirs and cannot be made to stop.\n\nRaises archive capacity to 40 cortical imprints and 320 adaptive data.</description>
+    <lane>Archive</lane>
+    <tier>2</tier>
+    <uiOrder>-29</uiOrder>
+    <costMode>Hybrid</costMode>
+    <costCI>13</costCI>
+    <costAD>104</costAD>
+    <archiveCiCapacity>40</archiveCiCapacity>
+    <archiveAdCapacity>320</archiveAdCapacity>
+    <prerequisites>
+      <li>CoM_ExpandedArchive</li>
+    </prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_UnboundArchive</defName>
+    <label>unbound archive</label>
+    <description>The four minds stop distinguishing between what they have recorded and what they are. There is no longer a clear boundary to run out of.\n\nRaises archive capacity to 100 cortical imprints and 800 adaptive data.</description>
+    <lane>Archive</lane>
+    <tier>3</tier>
+    <uiOrder>-28</uiOrder>
+    <costMode>Hybrid</costMode>
+    <costCI>36</costCI>
+    <costAD>288</costAD>
+    <archiveCiCapacity>100</archiveCiCapacity>
+    <archiveAdCapacity>800</archiveAdCapacity>
+    <prerequisites>
+      <li>CoM_DeepArchive</li>
+    </prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- Archive tier 4, added in v3 phase A.
+
+       IT NO LONGER EXISTS FOR IMMORTALITY. It was added because Fourfold Persistence cost
+       380 CI and could not be processed by Unbound's 100; v4 phase B5 dropped Persistence to
+       100 - it is consumed on use, so it is not worth what a permanent immortality was - and
+       it now fits Unbound exactly.
+
+       WHAT IT EXISTS FOR NOW IS THE REPEATABLE MASTERIES, and by a route that is easy to miss.
+       Mastery is exempt from the "capacity >= cost" gate - but a currency stops accepting
+       rewards once its BALANCE reaches capacity, so capacity is still a hard ceiling on the
+       most expensive mastery level a host can ever save up for. Endless Mending costs
+       96 + 16/level: against 400 CI it stops being affordable at level 19, against 7,500 it
+       runs past 460. "Endless" needs the archive to be the thing that is endless.
+
+       It also still covers the REGENERATION LANE's top tiers - 112 and 136 CI, the only fixed
+       costs in the mod above Unbound's 100.
+
+       THE 8:1 RATIO DOES NOT HOLD HERE, and this is the only tier where it does not. Factory
+       through Unbound run 8:1; this tier is 7,500 CI / 12,000 AD, which is 1.6:1. Nothing
+       derives one capacity from the other, so that is safe - but it is the one place where
+       assuming the ratio would give a wrong answer.
+
+       Persistence keeps its prerequisite on this tier regardless. Prerequisites and capacity
+       are independent gates, and the design wants the endgame archive before the endgame
+       perk whether or not the arithmetic still forces it.
+
+       Either/or rather than Hybrid - 80 CI (80 humanlike kills) or 640 AD (160 animals),
+       whichever the host has. PerkCostMode.Either already existed for this.
+
+       Chain check: 80 <= Unbound's 100 CI and 640 <= its 800 AD, with headroom on both. -->
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_BoundlessArchive</defName>
+    <label>boundless archive</label>
+    <description>There is no longer a partition between what the implant has recorded and what the host was. The four have stopped keeping the difference, because keeping it was the only thing that ever limited them.\n\nRaises archive capacity to 7,500 cortical imprints and 12,000 adaptive data.\n\nNothing in the tree costs that much. This is what makes the repeatable masteries worth the name - the archive stops accepting points once it is full, so its size is the real ceiling on how far a passive can be pushed.</description>
+    <lane>Archive</lane>
+    <tier>4</tier>
+    <uiOrder>-27</uiOrder>
+    <costMode>Either</costMode>
+    <costCI>80</costCI>
+    <costAD>640</costAD>
+    <archiveCiCapacity>7500</archiveCiCapacity>
+    <archiveAdCapacity>12000</archiveAdCapacity>
+    <prerequisites>
+      <li>CoM_UnboundArchive</li>
+    </prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

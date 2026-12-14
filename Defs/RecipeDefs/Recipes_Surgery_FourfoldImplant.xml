@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Both workers move implant state transactionally; see the C# for the commit ordering
+       each one depends on. The extraction worker in particular does NOT call its base
+       implementation, because vanilla removes the hediff before an item exists. -->
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase">
+    <defName>CoM_InstallFourfoldCorticalImplant</defName>
+    <workerClass>CallOfMadness.Recipe_InstallFourfoldImplant</workerClass>
+    <label>install fourfold cortical implant</label>
+    <description>Seat a fourfold cortical implant against the spine and run its filaments up into the skull. The host is anesthetized throughout and does not experience the integration.</description>
+    <descriptionHyperlinks>
+      <ThingDef>CoM_FourfoldCorticalImplant</ThingDef>
+      <HediffDef>CoM_FourfoldCorticalImplant</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing fourfold cortical implant.</jobString>
+    <workAmount>5000</workAmount>
+    <surgerySuccessChanceFactor>0.7</surgerySuccessChanceFactor>
+
+    <!-- Minimum biological age 13. SurgeryInstallImplantBase defaults to "Child, Adult",
+         which would allow 3-year-olds, so this override is required rather than cosmetic.
+         RimWorld maps HumanlikeTeenager (minAge 13) to DevelopmentalStage.Adult - the
+         Child stage ends at 13 - so "Adult" alone is exactly the 13+ rule. -->
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+
+    <skillRequirements>
+      <Medicine>10</Medicine>
+    </skillRequirements>
+
+    <!-- Inherit="false" is required: RimWorld appends child list entries to the parent's,
+         so without it the base's 2 medicine would stack with the 4 below for 6 total. -->
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>CoM_FourfoldCorticalImplant</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter Inherit="false">
+      <thingDefs>
+        <li>CoM_FourfoldCorticalImplant</li>
+      </thingDefs>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+
+    <!-- TORSO, NOT BRAIN.
+         The implant grows through the host rather than sitting in one organ, and the seating
+         is chosen for what happens when the part is destroyed.
+
+         A hediff dies with the part it is attached to. On the brain that meant a host who
+         lost their head survived an immortality reconstitution with no implant, no points and
+         no perks. The torso is the core body part: it cannot be destroyed without killing the
+         host outright, and Patch_Immortality deliberately declines to refuse that death. So
+         the implant is now only ever lost in a case where there is no host left to lose it -
+         which is the same rule the design already had for death.
+
+         NOTE: eligibility is NOT filtered here. recipeUsers on the vanilla base (Human,
+         CreepJoiner) already excludes animals and mechanoids; an earlier comment claimed the
+         Brain restriction was doing that job and it was mistaken. -->
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>CoM_FourfoldCorticalImplant</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>CoM_RemoveFourfoldCorticalImplant</defName>
+    <workerClass>CallOfMadness.Recipe_RemoveFourfoldImplant</workerClass>
+    <label>extract fourfold cortical implant</label>
+    <description>Cut a fourfold cortical implant free of the neural tissue it has grown into. Harder than installation, and a failure destroys everything the implant has accumulated.</description>
+    <descriptionHyperlinks>
+      <ThingDef>CoM_FourfoldCorticalImplant</ThingDef>
+      <HediffDef>CoM_FourfoldCorticalImplant</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Extracting fourfold cortical implant.</jobString>
+    <workAmount>6000</workAmount>
+    <surgerySuccessChanceFactor>0.6</surgerySuccessChanceFactor>
+    <skillRequirements>
+      <Medicine>12</Medicine>
+    </skillRequirements>
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <!-- Matches the install seating. With the hediff genuinely on this part again, the
+         inherited GetPartsToApplyOn finds it by itself and needs no override. -->
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <removesHediff>CoM_FourfoldCorticalImplant</removesHediff>
+  </RecipeDef>
+
+</Defs>

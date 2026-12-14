@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- THE FOUR lane: the only thing in the mod that buys patience rather than power.
+
+       v3 phase B rebuilt this from two tiers to fifteen plus a passive. It exists to be spent
+       against the high-value specials, almost all of which carry a decay PENALTY ("The four
+       need decay faster +3"). A host who buys several of those and none of this will not be
+       able to keep up with them.
+
+       ADDITIVE, NOT MULTIPLICATIVE. These used to be theFourDecayFactor (x0.80 then x0.60,
+       answering Q7). They are now theFourDecayOffset in display points per day, because the
+       design states both halves of the mechanic additively and mixing the two conventions
+       made a +10 penalty and a -30 reduction impossible to reason about together. The factor
+       field still exists and still composes in a defined order - offsets cancel first, then
+       the factor applies - but nothing ships a value for it any more.
+
+       TIER REPLACEMENT: all fifteen share a series, so tier XV's -30 is the TOTAL, not the
+       sum of everything below it. The passive is additive on top of whichever tier is held.
+
+       THERE IS A FLOOR. TheFour.MinimumDecayPerDayDisplay holds decay at 0.5/day however deep
+       this lane goes - without it, -30 against a base of 4 would make The Four refill on its
+       own and invert the whole mechanic (T3).
+
+       requiresSettingTheFour marks every node as belonging to the optional mechanic. With
+       "Enable The Four" switched off they are hidden, inert, and NOT refunded - their purchase
+       records survive untouched so re-enabling restores exactly what was there (invariant I8,
+       AT-33). A successful extraction still refunds them normally.
+
+       Costs are the standard CI ladder, which at one CI per humanlike kill reads directly as
+       a kill count: 2, 3, 4, 6, 9, 13, 21, 24, 28, 34, 40, 46, 52, 58, 64. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_TheFourPatienceBase" Abstract="True">
+    <lane>The Four</lane>
+    <series>CoM_TheFour_Patience</series>
+    <requiresSettingTheFour>true</requiresSettingTheFour>
+    <costMode>CIOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_FamiliarVoices</defName>
+    <label>familiar voices</label>
+    <description>The host stops flinching at the voices. Familiarity is not peace, but the four grow restless more slowly when they are being listened to.\n\nThe Four decays 2 points/day more slowly.</description>
+    <tier>1</tier>
+    <costCI>2</costCI>
+    <theFourDecayOffset>-2</theFourDecayOffset>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_FifthVoice</defName>
+    <label>fifth voice</label>
+    <description>Something in the host learns to answer back. The four are no longer speaking to a passenger, and they are willing to wait longer for a reply.\n\nThe Four decays 4 points/day more slowly, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costCI>3</costCI>
+    <theFourDecayOffset>-4</theFourDecayOffset>
+    <prerequisites><li>CoM_FamiliarVoices</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_SharedSilence</defName>
+    <label>shared silence</label>
+    <description>Long stretches pass with nothing said at all. The host has learned not to fill them.\n\nThe Four decays 6 points/day more slowly, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costCI>4</costCI>
+    <theFourDecayOffset>-6</theFourDecayOffset>
+    <prerequisites><li>CoM_FifthVoice</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_MeasuredHunger</defName>
+    <label>measured hunger</label>
+    <description>The wanting is still there. It has simply learned to keep time.\n\nThe Four decays 8 points/day more slowly, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costCI>6</costCI>
+    <theFourDecayOffset>-8</theFourDecayOffset>
+    <prerequisites><li>CoM_SharedSilence</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_PatientChorus</defName>
+    <label>patient chorus</label>
+    <description>Four voices, one tempo. They have stopped interrupting each other, which is the closest thing to calm they have ever managed.\n\nThe Four decays 10 points/day more slowly, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costCI>9</costCI>
+    <theFourDecayOffset>-10</theFourDecayOffset>
+    <prerequisites><li>CoM_MeasuredHunger</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_SlowAppetite</defName>
+    <label>slow appetite</label>
+    <description>They no longer count the days between. Something in the host is grateful for that, and something else is not.\n\nThe Four decays 12 points/day more slowly, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costCI>13</costCI>
+    <theFourDecayOffset>-12</theFourDecayOffset>
+    <prerequisites><li>CoM_PatientChorus</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_QuietedAppetite</defName>
+    <label>quieted appetite</label>
+    <description>The four have started sleeping, in whatever way four minds sharing one skull can be said to sleep.\n\nThe Four decays 14 points/day more slowly, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costCI>21</costCI>
+    <theFourDecayOffset>-14</theFourDecayOffset>
+    <prerequisites><li>CoM_SlowAppetite</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_LongPatience</defName>
+    <label>long patience</label>
+    <description>Weeks can pass now. The host has stopped counting them, which the four appear to consider an improvement.\n\nThe Four decays 16 points/day more slowly, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costCI>24</costCI>
+    <theFourDecayOffset>-16</theFourDecayOffset>
+    <prerequisites><li>CoM_QuietedAppetite</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_SettledMinds</defName>
+    <label>settled minds</label>
+    <description>Four consciousnesses have stopped negotiating and started agreeing. Nobody involved is certain that is better.\n\nThe Four decays 18 points/day more slowly, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costCI>28</costCI>
+    <theFourDecayOffset>-18</theFourDecayOffset>
+    <prerequisites><li>CoM_LongPatience</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_TheLongQuiet</defName>
+    <label>the long quiet</label>
+    <description>They will wait. That is not the same as being satisfied, and the host knows it.\n\nThe Four decays 20 points/day more slowly, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costCI>34</costCI>
+    <theFourDecayOffset>-20</theFourDecayOffset>
+    <prerequisites><li>CoM_SettledMinds</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_DeferredWanting</defName>
+    <label>deferred wanting</label>
+    <description>The demand has not shrunk. It has been filed, and the four have agreed on a date.\n\nThe Four decays 22 points/day more slowly, replacing the previous tier.</description>
+    <tier>11</tier>
+    <costCI>40</costCI>
+    <theFourDecayOffset>-22</theFourDecayOffset>
+    <prerequisites><li>CoM_TheLongQuiet</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_HollowCalm</defName>
+    <label>hollow calm</label>
+    <description>The host reports feeling nothing at all about it, and reports this in a tone that worries everyone else.\n\nThe Four decays 24 points/day more slowly, replacing the previous tier.</description>
+    <tier>12</tier>
+    <costCI>46</costCI>
+    <theFourDecayOffset>-24</theFourDecayOffset>
+    <prerequisites><li>CoM_DeferredWanting</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_FourAsleep</defName>
+    <label>four asleep</label>
+    <description>For the first time since installation, all four are quiet at once. The host has not slept well since it started.\n\nThe Four decays 26 points/day more slowly, replacing the previous tier.</description>
+    <tier>13</tier>
+    <costCI>52</costCI>
+    <theFourDecayOffset>-26</theFourDecayOffset>
+    <prerequisites><li>CoM_HollowCalm</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_PatienceOfStone</defName>
+    <label>patience of stone</label>
+    <description>They can outwait anything now, including the host.\n\nThe Four decays 28 points/day more slowly, replacing the previous tier.</description>
+    <tier>14</tier>
+    <costCI>58</costCI>
+    <theFourDecayOffset>-28</theFourDecayOffset>
+    <prerequisites><li>CoM_FourAsleep</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_TheFourPatienceBase">
+    <defName>CoM_TheFifthSilence</defName>
+    <label>the fifth silence</label>
+    <description>There is a fifth quiet in the skull now, and it belongs to none of them. The four defer to it.\n\nThe Four decays 30 points/day more slowly, replacing the previous tier.\n\nDecay never stops entirely - it floors at 0.5 points/day however far this lane goes.</description>
+    <tier>15</tier>
+    <costCI>64</costCI>
+    <theFourDecayOffset>-30</theFourDecayOffset>
+    <prerequisites><li>CoM_PatienceOfStone</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- The lane's passive. Additive on top of whichever tier is held, like every other
+       repeatable mastery - level 10 is exactly -10/day, never compounded. Unlocked by tier XV,
+       which is what check_perks.py requires of every repeatable node. -->
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_EndlessPatience</defName>
+    <label>endless patience</label>
+    <description>Each pass through the ritual buys a little more time before the next one.\n\nThe Four decays 1 point/day more slowly per level, on top of the lane's highest tier.\n\nCost rises by 4 CI with each level already held.</description>
+    <lane>The Four</lane>
+    <tier>16</tier>
+    <requiresSettingTheFour>true</requiresSettingTheFour>
+    <repeatable>true</repeatable>
+    <costMode>CIOnly</costMode>
+    <costBase>24</costBase>
+    <costPerLevel>4</costPerLevel>
+    <theFourDecayOffsetPerLevel>-1</theFourDecayOffsetPerLevel>
+    <prerequisites>
+      <li>CoM_TheFifthSilence</li>
+    </prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

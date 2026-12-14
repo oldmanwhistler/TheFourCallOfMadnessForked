@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- Combat Extended profile.
+
+       Everything CE-specific lives here rather than in C#. The main assembly has no
+       compile-time reference to CE and no reflection into it: these patches add CE StatDefs
+       to the perk Defs, and PerkAggregates then aggregates whatever StatDefs a Def happens
+       to carry, with no knowledge that CE exists. That is what retires risk R8.
+
+       PatchOperationFindMod does nothing at all when CE is absent, so no CE StatDef name is
+       ever referenced in a def the game has to resolve without CE loaded. Both the display
+       name and the packageId are listed, since a local or renamed copy of CE may only match
+       one of them. -->
+
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Combat Extended</li>
+      <li>CETeam.CombatExtended</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+
+        <!-- ================= Reinforced Tissue I-X =================
+             RESCALE THE VALUES, KEEP THE STAT NAMES.
+
+             This block used to swap the stat names to CE's BodyPartSharpArmor /
+             BodyPartBluntArmor. That was the bug that made the whole lane do nothing under CE
+             (reported 2026-08-08 as "doesn't add any raw armor stat to naked pawn"):
+
+               <StatDef ParentName="BodyPartDensity">
+                 <defName>BodyPartSharpArmor</defName>
+                 <workerClass>CombatExtended.StatWorker_BodyPartSharpArmor</workerClass>
+
+             Those two derive from BodyPartDensity and carry a custom StatWorker - they are
+             stats ABOUT A BODY PART, computed from its material, not pawn stats. A hediff
+             statOffset on them has nothing to move. So the patch stripped the working vanilla
+             armour and replaced it with an offset that goes nowhere.
+
+             CE does not replace vanilla's armour stats at all. It REUSES ArmorRating_Sharp
+             and ArmorRating_Blunt and reinterprets the units: mm RHA and MPa instead of
+             vanilla's 0-1 fraction. CE's own composite vest is ArmorRating_Sharp 14 /
+             ArmorRating_Blunt 21, and its Tytan mech runs to 50 / 1200 - so the numbers below
+             were always correct for CE, they were just written to the wrong stat.
+
+             Tier X at 20mm / 45MPa therefore sits somewhat above a CE composite vest, which
+             is the intended "marine armour, permanently" reading of this lane.
+
+             The two removes use starts-with so one operation each strips the whole ten-tier
+             lane - PatchOperationRemove acts on every node the xpath matches. They now strip
+             the VANILLA-scale values and the adds put CE-scale ones back under the same
+             names; the adds stay per-tier because the values differ.
+
+             Descriptions are deliberately NOT rewritten: each tier's description already
+             states both profiles, so it stays accurate either way. -->
+
+        <li Class="PatchOperationRemove">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[starts-with(defName,"CoM_ReinforcedTissue")]/statOffsets/ArmorRating_Sharp</xpath>
+        </li>
+        <li Class="PatchOperationRemove">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[starts-with(defName,"CoM_ReinforcedTissue")]/statOffsets/ArmorRating_Blunt</xpath>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueI"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>0.92</ArmorRating_Sharp><ArmorRating_Blunt>3</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueII"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>2.46</ArmorRating_Sharp><ArmorRating_Blunt>7.2</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueIII"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>4.62</ArmorRating_Sharp><ArmorRating_Blunt>12</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueIV"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>7.69</ArmorRating_Sharp><ArmorRating_Blunt>21</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueV"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>11.69</ArmorRating_Sharp><ArmorRating_Blunt>30</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueVI"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>16.31</ArmorRating_Sharp><ArmorRating_Blunt>33</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueVII"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>17.23</ArmorRating_Sharp><ArmorRating_Blunt>36</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueVIII"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>18.15</ArmorRating_Sharp><ArmorRating_Blunt>39</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueIX"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>19.08</ArmorRating_Sharp><ArmorRating_Blunt>42</ArmorRating_Blunt></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_ReinforcedTissueX"]/statOffsets</xpath>
+          <value><ArmorRating_Sharp>20</ArmorRating_Sharp><ArmorRating_Blunt>45</ArmorRating_Blunt></value>
+        </li>
+
+        <!-- ============= Homicidal Precision I-XV, CE columns =============
+             ADD, do not replace. CE keeps vanilla's aiming time, ranged cooldown and
+             shooting accuracy working; AimingAccuracy and ReloadSpeed are additional CE-only
+             pawn stats that simply do not exist without it. Both are factors with a base of
+             1.0, and CE caps AimingAccuracy at 6.5 - tier XV's x4.00 stays under it. -->
+
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionI"]/statFactors</xpath>
+          <value><AimingAccuracy>1.10</AimingAccuracy><ReloadSpeed>1.20</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionII"]/statFactors</xpath>
+          <value><AimingAccuracy>1.20</AimingAccuracy><ReloadSpeed>1.40</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionIII"]/statFactors</xpath>
+          <value><AimingAccuracy>1.30</AimingAccuracy><ReloadSpeed>1.60</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionIV"]/statFactors</xpath>
+          <value><AimingAccuracy>1.45</AimingAccuracy><ReloadSpeed>1.90</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionV"]/statFactors</xpath>
+          <value><AimingAccuracy>1.60</AimingAccuracy><ReloadSpeed>2.20</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionVI"]/statFactors</xpath>
+          <value><AimingAccuracy>1.80</AimingAccuracy><ReloadSpeed>2.50</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionVII"]/statFactors</xpath>
+          <value><AimingAccuracy>2.00</AimingAccuracy><ReloadSpeed>2.80</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionVIII"]/statFactors</xpath>
+          <value><AimingAccuracy>2.25</AimingAccuracy><ReloadSpeed>3.20</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionIX"]/statFactors</xpath>
+          <value><AimingAccuracy>2.50</AimingAccuracy><ReloadSpeed>3.60</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionX"]/statFactors</xpath>
+          <value><AimingAccuracy>2.75</AimingAccuracy><ReloadSpeed>4.00</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionXI"]/statFactors</xpath>
+          <value><AimingAccuracy>3.00</AimingAccuracy><ReloadSpeed>4.30</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionXII"]/statFactors</xpath>
+          <value><AimingAccuracy>3.25</AimingAccuracy><ReloadSpeed>4.50</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionXIII"]/statFactors</xpath>
+          <value><AimingAccuracy>3.50</AimingAccuracy><ReloadSpeed>4.70</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionXIV"]/statFactors</xpath>
+          <value><AimingAccuracy>3.75</AimingAccuracy><ReloadSpeed>4.90</ReloadSpeed></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_HomicidalPrecisionXV"]/statFactors</xpath>
+          <value><AimingAccuracy>4.00</AimingAccuracy><ReloadSpeed>5.00</ReloadSpeed></value>
+        </li>
+
+        <!-- ========================= Dark Sight =========================
+             The vanilla effect - Pawn_GeneTracker.AffectedByDarkness forced false - applies
+             either way. CE additionally models night vision as a stat, so under CE the perk
+             also grants implant-grade night vision. statOffsets does not exist on this def
+             without CE, so it is created here rather than added to. -->
+
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_DarkSight"]</xpath>
+          <value>
+            <statOffsets>
+              <NightVisionEfficiency_Implant>0.8</NightVisionEfficiency_Implant>
+            </statOffsets>
+          </value>
+        </li>
+
+        <!-- ============ Through Heavy Armor: the granted fist ============
+             CE takes melee armour penetration from the attacking TOOL and nowhere else.
+             It does not read DamageInfo.armorPenetrationInt (zero references in
+             CombatExtended.dll), and its MeleeArmorPenetration StatDef has a custom
+             StatWorker, so it is computed for display rather than read as an input.
+
+             So the tool itself is retargeted to CombatExtended.ToolCE and given CE-scale
+             figures. Vanilla's <armorPenetration>1.0</armorPenetration> stays in the def and
+             is simply ignored by CE, which reads the two fields added here instead.
+
+             REPLACING THE WHOLE <tools> NODE, not setting the Class attribute on the existing
+             <li>. This is the shape CE itself uses everywhere it converts another mod's
+             hediff-granted tool - see CE's own Bionics.xml, which does exactly this for A Dog
+             Said's prosthetic limbs. An earlier attempt here used PatchOperationAttributeSet
+             plus PatchOperationAdd and the perk still did nothing in game; copying CE's own
+             proven form removes that as a variable.
+
+             SCALE: CE natural weapons run 0.016-16 MPa blunt (a human fist is about 1).
+             Marine armour is 18mm sharp / 41 MPa blunt and power armour 20 / 45; vanilla
+             plate armour was never converted by CE and sits at 0.70, which is why bare hands
+             already beat plate and bounced off marine.
+
+             120 MPa is far above the 41 it needs to beat, deliberately. Penetration in CE is
+             a curve rather than a threshold, so 45 against 41 would have shaved damage rather
+             than ignoring the armour - and "bare hands stop caring what is in the way" should
+             not be a near-run thing. implant-buff-toggle uses 81 for its archotech tier.
+
+             power 18 against a natural fist's 8.2, so melee verb selection reliably prefers
+             this. A tool that never gets chosen is indistinguishable from a broken perk. -->
+
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/HediffDef[defName="CoM_ArmorPiercingFists"]/comps/li[@Class="HediffCompProperties_VerbGiver"]/tools</xpath>
+          <value>
+            <tools>
+              <li Class="CombatExtended.ToolCE">
+                <label>reinforced fist</label>
+                <capacities>
+                  <li>Blunt</li>
+                </capacities>
+                <power>18</power>
+                <cooldownTime>2</cooldownTime>
+                <armorPenetrationBlunt>120</armorPenetrationBlunt>
+                <armorPenetrationSharp>60</armorPenetrationSharp>
+              </li>
+            </tools>
+          </value>
+        </li>
+
+        <!-- ==================== Load-Bearing Frame ====================
+             ADD, do not replace. Vanilla CarryingCapacity still governs hauling under CE, so
+             the CE carry stats sit alongside it rather than instead of it. -->
+
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameI"]/statOffsets</xpath>
+          <value><CarryWeight>10</CarryWeight><CarryBulk>10</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameII"]/statOffsets</xpath>
+          <value><CarryWeight>20</CarryWeight><CarryBulk>20</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameIII"]/statOffsets</xpath>
+          <value><CarryWeight>30</CarryWeight><CarryBulk>30</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameIV"]/statOffsets</xpath>
+          <value><CarryWeight>40</CarryWeight><CarryBulk>40</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameV"]/statOffsets</xpath>
+          <value><CarryWeight>50</CarryWeight><CarryBulk>50</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameVI"]/statOffsets</xpath>
+          <value><CarryWeight>60</CarryWeight><CarryBulk>60</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameVII"]/statOffsets</xpath>
+          <value><CarryWeight>70</CarryWeight><CarryBulk>70</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameVIII"]/statOffsets</xpath>
+          <value><CarryWeight>80</CarryWeight><CarryBulk>80</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameIX"]/statOffsets</xpath>
+          <value><CarryWeight>90</CarryWeight><CarryBulk>90</CarryBulk></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingFrameX"]/statOffsets</xpath>
+          <value><CarryWeight>100</CarryWeight><CarryBulk>100</CarryBulk></value>
+        </li>
+
+        <!-- The lane's passive rides statOffsetsPerLevel, a different list, so it needs its
+             own operation rather than falling under the ten above. -->
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_EndlessBurden"]/statOffsetsPerLevel</xpath>
+          <value><CarryWeight>5</CarryWeight><CarryBulk>5</CarryBulk></value>
+        </li>
+
+        <!-- ==================== Load-Bearing Bulk (special) ====================
+             Same treatment as the lane: ADD the CE carry stats, keep vanilla's. -->
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_LoadBearingBulk"]/statOffsets</xpath>
+          <value><CarryWeight>75</CarryWeight><CarryBulk>75</CarryBulk></value>
+        </li>
+
+        <!-- ============ I'm used to sharp objects (special) ============
+             RESCALE, same as Reinforced Tissue. CE reuses ArmorRating_Sharp but reads it as
+             mm RHA rather than a 0-1 fraction, so the vanilla 0.50 becomes readme.txt's
+             stated "+10 (CE)". For scale, CE's composite vest is 14mm. -->
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/CallOfMadness.CallOfMadnessPerkDef[defName="CoM_UsedToSharpObjects"]/statOffsets/ArmorRating_Sharp</xpath>
+          <value><ArmorRating_Sharp>10</ArmorRating_Sharp></value>
+        </li>
+
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

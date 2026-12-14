@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- LOAD-BEARING FRAME I-X, plus a passive.
+
+       Values from readme.txt: carrying mass and bulk +10 through +100, and +5 per passive
+       level. Replaces the single tier I that used to live in Perks_Foundation.xml.
+
+       VANILLA HALF ONLY in these defs. Patches/CombatExtended/ adds CarryWeight and CarryBulk
+       on top when CE is loaded - ADDS, not replaces, because vanilla CarryingCapacity still
+       governs hauling under CE. Keeping the CE stats out of here is what lets the lane load
+       without CE at all. -->
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_FrameBase" Abstract="True">
+    <lane>Expedition</lane>
+    <series>CoM_Expedition_Frame</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>40</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameI</defName>
+    <label>load-bearing frame I</label>
+    <description>Connective tissue is reinforced along the spine and shoulders until the host's own frame becomes cargo equipment.\n\nCarrying capacity +10.\n\nWith Combat Extended installed, this also raises carry weight and bulk by the same amount.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statOffsets><CarryingCapacity>10</CarryingCapacity></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameII</defName>
+    <label>load-bearing frame II</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +20 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +20.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statOffsets><CarryingCapacity>20</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameIII</defName>
+    <label>load-bearing frame III</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +30 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +30.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statOffsets><CarryingCapacity>30</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameIV</defName>
+    <label>load-bearing frame IV</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +40 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +40.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statOffsets><CarryingCapacity>40</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameV</defName>
+    <label>load-bearing frame V</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +50 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +50.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statOffsets><CarryingCapacity>50</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameVI</defName>
+    <label>load-bearing frame VI</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +60 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +60.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statOffsets><CarryingCapacity>60</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameVII</defName>
+    <label>load-bearing frame VII</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +70 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +70.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statOffsets><CarryingCapacity>70</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameVIII</defName>
+    <label>load-bearing frame VIII</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +80 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +80.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statOffsets><CarryingCapacity>80</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameIX</defName>
+    <label>load-bearing frame IX</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +90 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +90.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statOffsets><CarryingCapacity>90</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_FrameBase">
+    <defName>CoM_LoadBearingFrameX</defName>
+    <label>load-bearing frame X</label>
+    <description>The frame is rebuilt again. Load stops being a question the host has to think about.\n\nCarrying capacity +100 total, replacing the previous tier.\n\nWith Combat Extended: carry weight and bulk +100.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statOffsets><CarryingCapacity>100</CarryingCapacity></statOffsets>
+    <prerequisites><li>CoM_LoadBearingFrameIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- The lane's passive. Additive on top of the highest tier held, never compounded. -->
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_EndlessBurden</defName>
+    <label>endless burden</label>
+    <description>There is no longer a weight the host will refuse to pick up.\n\nCarrying capacity +5 per level, on top of the lane's highest tier.\n\nCost rises by 32 AD with each level already held.</description>
+    <lane>Expedition</lane>
+    <tier>11</tier>
+    <uiOrder>41</uiOrder>
+    <repeatable>true</repeatable>
+    <costMode>ADOnly</costMode>
+    <costBase>192</costBase>
+    <costPerLevel>32</costPerLevel>
+    <statOffsetsPerLevel><CarryingCapacity>5</CarryingCapacity></statOffsetsPerLevel>
+    <prerequisites><li>CoM_LoadBearingFrameX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

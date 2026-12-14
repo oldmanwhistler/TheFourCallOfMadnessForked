@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- A mod-private weapon tag so the knife-bearers can be armed with knives and nothing else.
+
+       PawnKindDef has no "forced weapon" field - equipment is chosen by tag - and the vanilla
+       knife carries only MedievalMeleeBasic and NeolithicMeleeBasic. Both of those are shared
+       with clubs, spears, ikwas and the rest of the neolithic melee set, so listing either one
+       would arm the faction with a random assortment and quietly lose the identity the whole
+       design rests on: one weapon, no variety, threat from numbers alone.
+
+       PatchOperationAdd rather than PatchOperationReplace, deliberately. The knife keeps every
+       tag it had, so it still generates for tribes and outlanders exactly as before; this only
+       adds a name that nothing else in the game answers to.
+
+       Paired with weaponStuffOverride on the PawnKindDef, which pins the material to steel -
+       the tag alone would let a plasteel or gold knife through on a rich raid. -->
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="MeleeWeapon_Knife"]/weaponTags</xpath>
+    <value>
+      <li>CoM_KnifeOnly</li>
+    </value>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The cortical imprinting lane's repeatable mastery.
+
+       THE PLACEHOLDERS ARE GONE. CoM_CorticalTierIX and CoM_CorticalCapstone existed only so
+       the mastery unlock chain was real while Efficient Imprinting had two tiers; v3 phase E
+       gave that lane a genuine ten, so the mastery now hangs off tier X exactly as the melee
+       lane's does. This is the same cleanup S4 did for Combat Musculature.
+
+       A save holding a record for a deleted perk is not orphaned: PerkAggregates.Rebuild
+       calls ReconcileMissingPerks on load, which refunds the recorded cost and drops the
+       record. Anyone who bought a placeholder gets their imprints back. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_UnboundedImprinting</defName>
+    <label>unbounded imprinting</label>
+    <description>The four stop taking only what a mind offers, and start taking what it is.\n\n+0.1 cortical imprints per humanlike kill per level. At level 10 every kill is worth double.\n\nCost rises by 4 CI with each level already held.</description>
+    <lane>Cortical imprinting</lane>
+    <!-- Tier 5, not 11: v4 cut Efficient Imprinting to four tiers, so this sits directly on
+         top of tier IV rather than on a tier X that no longer exists. -->
+    <tier>5</tier>
+    <repeatable>true</repeatable>
+    <costMode>CIOnly</costMode>
+    <costBase>24</costBase>
+    <costPerLevel>4</costPerLevel>
+    <!-- T4, resolved in v3 phase A. This used to be ciYieldCeilingPerLevel: +10 to a ceiling
+         that started at 50. A ceiling cannot bind once every humanlike kill pays a flat 1, so
+         the node would have become a node that does nothing at all.
+
+         It now adds to the yield directly, which is the same intent against the new economy.
+         0.1 per level is deliberately fractional - the accumulator on FourfoldImplantState
+         banks the remainders, so ten levels is exactly +1 CI per kill (a doubling) rather
+         than a rounding casualty. -->
+    <ciBonusPerKillPerLevel>0.1</ciBonusPerKillPerLevel>
+    <prerequisites>
+      <li>CoM_EfficientImprintingIV</li>
+    </prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

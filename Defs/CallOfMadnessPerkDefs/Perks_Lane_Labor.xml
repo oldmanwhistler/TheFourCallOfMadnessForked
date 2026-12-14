@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- SURVIVOR I-X. Values from readme.txt (the name is flagged there as provisional -
+       "survivor (or better name)").
+
+       Construction and plant work move together at every tier. Tier X jumps to x2.50 rather
+       than continuing the +0.10 step, which is the readme's own curve. -->
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_SurvivorBase" Abstract="True">
+    <lane>Labor</lane>
+    <series>CoM_Labor_Survivor</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>0</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorI</defName>
+    <label>survivor I</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.05.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statFactors><ConstructionSpeed>1.05</ConstructionSpeed><PlantWorkSpeed>1.05</PlantWorkSpeed></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorII</defName>
+    <label>survivor II</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.15 total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statFactors><ConstructionSpeed>1.15</ConstructionSpeed><PlantWorkSpeed>1.15</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorIII</defName>
+    <label>survivor III</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.25 total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statFactors><ConstructionSpeed>1.25</ConstructionSpeed><PlantWorkSpeed>1.25</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorIV</defName>
+    <label>survivor IV</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.35 total, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statFactors><ConstructionSpeed>1.35</ConstructionSpeed><PlantWorkSpeed>1.35</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorV</defName>
+    <label>survivor V</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.45 total, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statFactors><ConstructionSpeed>1.45</ConstructionSpeed><PlantWorkSpeed>1.45</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorVI</defName>
+    <label>survivor VI</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.55 total, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statFactors><ConstructionSpeed>1.55</ConstructionSpeed><PlantWorkSpeed>1.55</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorVII</defName>
+    <label>survivor VII</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.65 total, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statFactors><ConstructionSpeed>1.65</ConstructionSpeed><PlantWorkSpeed>1.65</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorVIII</defName>
+    <label>survivor VIII</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.75 total, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statFactors><ConstructionSpeed>1.75</ConstructionSpeed><PlantWorkSpeed>1.75</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorIX</defName>
+    <label>survivor IX</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x1.85 total, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statFactors><ConstructionSpeed>1.85</ConstructionSpeed><PlantWorkSpeed>1.85</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_SurvivorBase">
+    <defName>CoM_SurvivorX</defName>
+    <label>survivor X</label>
+    <description>Hands that have learned what to do without being told.\n\nConstruction and plant work speed x2.50 total, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statFactors><ConstructionSpeed>2.50</ConstructionSpeed><PlantWorkSpeed>2.50</PlantWorkSpeed></statFactors>
+    <prerequisites><li>CoM_SurvivorIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

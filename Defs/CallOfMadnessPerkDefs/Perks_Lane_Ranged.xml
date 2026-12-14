@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- HOMICIDAL PRECISION I-XV. Values from PERK_SPEC.md section 10.
+
+       FIFTEEN tiers, where every other lane has ten. Built as specified (S3); nothing in the
+       purchase engine or the UI cares about lane length, and this lane has no passive point,
+       so the longer chain costs nothing structurally.
+
+       FIVE OF THE SEVEN SOURCE COLUMNS ARE BUILT. The other two are not, and were not
+       invented - see PERK_SPEC section 10:
+         - "aim-time bonus" restates "aim time factor" with the same numbers inverted. One
+           effect, one stat.
+         - "weapon handling" has no matching StatDef in vanilla or in Combat Extended.
+
+       THE DESCRIPTIONS NOW LIST ALL FIVE, in readme.txt's own wording and numbers. They used
+       to name only the three vanilla stats, so a player under CE was getting aiming accuracy
+       and reload speed with nothing telling them so - which read as "the perk did not change",
+       and was asked about (2026-08-10). The VALUES were correct the whole time and all fifteen
+       tiers still match the source table exactly; only the text was short. If a column is ever
+       added or rescaled, the descriptions are generated straight from that table and must be
+       regenerated with it.
+
+       Vanilla columns (always active):
+         AimingDelayFactor     factor, base 1.0, lower is faster
+         RangedCooldownFactor  factor, base 1.0, lower is faster
+         ShootingAccuracyPawn  offset, base 0
+
+       Combat Extended columns are added by Patches/CombatExtended/, so this file stays valid
+       without CE:
+         AimingAccuracy        factor, base 1.0, capped at 6.5 by CE
+         ReloadSpeed           factor, base 1.0
+
+       Costs extend the shared curve past tier X. XI fits Deep Archive exactly; XII onward
+       need Unbound. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_PrecisionBase" Abstract="True">
+    <lane>Ranged</lane>
+    <series>CoM_Ranged_Precision</series>
+    <costMode>CIOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionI</defName>
+    <label>homicidal precision I</label>
+    <description>Four sets of eyes settle on the same target, and disagree less than they used to.\n\nAiming time x95%, ranged cooldown -2%, shooting accuracy +10%.\n\nWith Combat Extended installed, also: aiming accuracy x110% and reload speed +20%.</description>
+    <tier>1</tier>
+    <costCI>2</costCI>
+    <statFactors><AimingDelayFactor>0.95</AimingDelayFactor><RangedCooldownFactor>0.98</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>0.10</ShootingAccuracyPawn></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionII</defName>
+    <label>homicidal precision II</label>
+    <description>Aiming time x90%, ranged cooldown -4%, shooting accuracy +20%.\n\nWith Combat Extended installed, also: aiming accuracy x120% and reload speed +40%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costCI>3</costCI>
+    <statFactors><AimingDelayFactor>0.90</AimingDelayFactor><RangedCooldownFactor>0.96</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>0.20</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionIII</defName>
+    <label>homicidal precision III</label>
+    <description>Aiming time x85%, ranged cooldown -6%, shooting accuracy +30%.\n\nWith Combat Extended installed, also: aiming accuracy x130% and reload speed +60%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costCI>4</costCI>
+    <statFactors><AimingDelayFactor>0.85</AimingDelayFactor><RangedCooldownFactor>0.94</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>0.30</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionIV</defName>
+    <label>homicidal precision IV</label>
+    <description>Aiming time x78%, ranged cooldown -8%, shooting accuracy +45%.\n\nWith Combat Extended installed, also: aiming accuracy x145% and reload speed +90%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costCI>6</costCI>
+    <statFactors><AimingDelayFactor>0.78</AimingDelayFactor><RangedCooldownFactor>0.92</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>0.45</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionV</defName>
+    <label>homicidal precision V</label>
+    <description>Aiming time x70%, ranged cooldown -10%, shooting accuracy +60%.\n\nWith Combat Extended installed, also: aiming accuracy x160% and reload speed +120%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costCI>9</costCI>
+    <statFactors><AimingDelayFactor>0.70</AimingDelayFactor><RangedCooldownFactor>0.90</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>0.60</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionVI</defName>
+    <label>homicidal precision VI</label>
+    <description>Aiming time x60%, ranged cooldown -12%, shooting accuracy +75%.\n\nWith Combat Extended installed, also: aiming accuracy x180% and reload speed +150%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costCI>13</costCI>
+    <statFactors><AimingDelayFactor>0.60</AimingDelayFactor><RangedCooldownFactor>0.88</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>0.75</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionVII</defName>
+    <label>homicidal precision VII</label>
+    <description>Aiming time x50%, ranged cooldown -14%, shooting accuracy +90%.\n\nWith Combat Extended installed, also: aiming accuracy x200% and reload speed +180%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costCI>21</costCI>
+    <statFactors><AimingDelayFactor>0.50</AimingDelayFactor><RangedCooldownFactor>0.86</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>0.90</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionVIII</defName>
+    <label>homicidal precision VIII</label>
+    <description>Aiming time x40%, ranged cooldown -16%, shooting accuracy +110%.\n\nWith Combat Extended installed, also: aiming accuracy x225% and reload speed +220%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costCI>24</costCI>
+    <statFactors><AimingDelayFactor>0.40</AimingDelayFactor><RangedCooldownFactor>0.84</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>1.10</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionIX</defName>
+    <label>homicidal precision IX</label>
+    <description>Aiming time x32%, ranged cooldown -18%, shooting accuracy +130%.\n\nWith Combat Extended installed, also: aiming accuracy x250% and reload speed +260%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costCI>28</costCI>
+    <statFactors><AimingDelayFactor>0.32</AimingDelayFactor><RangedCooldownFactor>0.82</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>1.30</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionX</defName>
+    <label>homicidal precision X</label>
+    <description>Aiming time x25%, ranged cooldown -20%, shooting accuracy +150%.\n\nWith Combat Extended installed, also: aiming accuracy x275% and reload speed +300%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costCI>34</costCI>
+    <statFactors><AimingDelayFactor>0.25</AimingDelayFactor><RangedCooldownFactor>0.80</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>1.50</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionXI</defName>
+    <label>homicidal precision XI</label>
+    <description>Aiming time x18%, ranged cooldown -22%, shooting accuracy +165%.\n\nWith Combat Extended installed, also: aiming accuracy x300% and reload speed +330%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>11</tier>
+    <costCI>40</costCI>
+    <statFactors><AimingDelayFactor>0.18</AimingDelayFactor><RangedCooldownFactor>0.78</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>1.65</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionXII</defName>
+    <label>homicidal precision XII</label>
+    <description>Aiming time x12%, ranged cooldown -24%, shooting accuracy +175%.\n\nWith Combat Extended installed, also: aiming accuracy x325% and reload speed +350%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>12</tier>
+    <costCI>46</costCI>
+    <statFactors><AimingDelayFactor>0.12</AimingDelayFactor><RangedCooldownFactor>0.76</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>1.75</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionXI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionXIII</defName>
+    <label>homicidal precision XIII</label>
+    <description>Aiming time x7%, ranged cooldown -26%, shooting accuracy +185%.\n\nWith Combat Extended installed, also: aiming accuracy x350% and reload speed +370%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>13</tier>
+    <costCI>52</costCI>
+    <statFactors><AimingDelayFactor>0.07</AimingDelayFactor><RangedCooldownFactor>0.74</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>1.85</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionXII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionXIV</defName>
+    <label>homicidal precision XIV</label>
+    <description>Aiming time x3%, ranged cooldown -28%, shooting accuracy +195%.\n\nWith Combat Extended installed, also: aiming accuracy x375% and reload speed +390%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>14</tier>
+    <costCI>58</costCI>
+    <statFactors><AimingDelayFactor>0.03</AimingDelayFactor><RangedCooldownFactor>0.72</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>1.95</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionXIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PrecisionBase">
+    <defName>CoM_HomicidalPrecisionXV</defName>
+    <label>homicidal precision XV</label>
+    <description>The host stops aiming. The shot simply arrives where four minds already agreed it would.\n\nAiming time x1%, ranged cooldown -30%, shooting accuracy +200%.\n\nWith Combat Extended installed, also: aiming accuracy x400% and reload speed +400%.\n\nAll figures are totals, replacing the previous tier.</description>
+    <tier>15</tier>
+    <costCI>64</costCI>
+    <!-- AimingDelayFactor has a minValue of 0.01, so x1% is exactly the floor vanilla
+         allows - the lane bottoms out here rather than being clamped silently. -->
+    <statFactors><AimingDelayFactor>0.01</AimingDelayFactor><RangedCooldownFactor>0.70</RangedCooldownFactor></statFactors>
+    <statOffsets><ShootingAccuracyPawn>2.00</ShootingAccuracyPawn></statOffsets>
+    <prerequisites><li>CoM_HomicidalPrecisionXIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

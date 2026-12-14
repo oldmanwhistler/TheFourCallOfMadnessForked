@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- RITES: things the implant will do for you, once, for a price.
+
+       Not perks. A service is bought, takes effect immediately, and leaves no record - which
+       is what stops extraction refunding it (risk R11), and also why it can be bought again
+       the moment it finishes. readme.txt asked for these to be grouped separately under a
+       header that is not the word "service"; the lane below is what the window groups on.
+
+       ================== T6: THE PRICES, RE-DERIVED ==================
+
+       readme.txt marks four of these "Re calculate this", and they needed it - as written
+       they permitted free infinite arbitrage.
+
+       The anchor is the v3 exchange rate, 1 CI = 8 AD, and The Four's own reward table: a
+       humanlike kill pays +18 need AND 1 imprint, an animal pays +5 need and 3 adaptive data.
+       (The animal figures were +6 and 4 until the 2026-08-11 anti-farming retune. The service
+       prices below did NOT move with them - see the Offer AD note.)
+
+       OFFER CI, 1 CI for +18. Kept exactly as written, because it is already the natural
+       rate: a humanlike kill gives both, so this is spending the imprint to buy the calm a
+       second time. It is the most efficient calm in the mod, which is correct - The Four
+       wants human death and pays best for it.
+
+       OFFER AD, 8 AD for +8. The readme said 30 AD. At the natural rate an animal's 3 AD is
+       worth +5 need, so +8 would be about 4.8 AD; 8 AD is deliberately worse than that, and
+       still worse per point than Offer CI. Adaptive data is the wrong currency for this and
+       should feel like it.
+
+       The anti-farming retune only sharpened that: it cut what an animal pays on BOTH sides
+       (4 AD -> 3, +6 need -> +5), so the natural rate barely moved while AD itself got harder
+       to earn. Offer AD is therefore a worse deal in absolute terms than it was, which is the
+       right direction for a service that exists to be the expensive option.
+
+       THE CONVERSIONS, 1 CI -> 8 AD and 8 AD -> 1 CI. Settled 2026-08-10.
+
+       THIS IS NOW THE ECONOMY'S OWN EXCHANGE RATE, exactly. v3 phase A set 1 CI = 8 AD and
+       priced every AD perk at 8x its CI equivalent, so the conversion and the price list
+       finally agree: an imprint spent through Transcribe buys precisely as much as an imprint
+       kept. The rate went 1:50 for one day and the problem with it was never a loop - it was
+       that 50:1 against an 8:1 price list made converting CI into AD about six times more
+       efficient than holding it, so Transcribe was always right and Distil was always wrong.
+       At 1:8 neither is; the services move points between currencies and change nothing else,
+       which is what a converter should do.
+
+       For the record, since it was got wrong once here: EXACT INVERSES ARE NOT AN EXPLOIT. A
+       lossless round trip returns exactly what it took - 1 CI -> 8 AD -> 1 CI is 1 CI. Only a
+       rate that returns MORE than it took prints points, and no pair of inverses can. An
+       earlier version of this comment called that "a free infinite loop" and was wrong.
+
+       Both conversions now fit the FACTORY archive (3 CI / 24 AD), so both are available from
+       the first day. At 1:50 the Distil side needed Expanded Archive before it could be
+       processed at all.
+
+       Services still pay the capacity gate like everything except mastery, so the dearer ones
+       need Expanded Archive before the implant can process them at all. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_OfferImprints</defName>
+    <label>offer imprints</label>
+    <description>The host gives back a captured pattern rather than a body. It is not what the four asked for, and they take it anyway.\n\nSpends 1 cortical imprint. The Four +18.\n\nCan be used as often as you can pay for it.</description>
+    <lane>Rites</lane>
+    <tier>1</tier>
+    <uiOrder>0</uiOrder>
+    <isService>true</isService>
+    <requiresSettingTheFour>true</requiresSettingTheFour>
+    <costMode>CIOnly</costMode>
+    <costCI>1</costCI>
+    <serviceTheFourGain>18</serviceTheFourGain>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_OfferData</defName>
+    <label>offer data</label>
+    <description>Adaptive data is not a mind and the four know the difference. They accept it the way a creditor accepts small coins.\n\nSpends 8 adaptive data. The Four +8.\n\nCan be used as often as you can pay for it.</description>
+    <lane>Rites</lane>
+    <tier>1</tier>
+    <uiOrder>5</uiOrder>
+    <isService>true</isService>
+    <requiresSettingTheFour>true</requiresSettingTheFour>
+    <costMode>ADOnly</costMode>
+    <costAD>8</costAD>
+    <serviceTheFourGain>8</serviceTheFourGain>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_TranscribeToData</defName>
+    <label>transcribe to data</label>
+    <description>A captured pattern is broken down into something the implant can use on anything that is not a person. Most of what made it a person does not survive.\n\nSpends 1 cortical imprint. Returns 8 adaptive data.\n\nThis is the archive's own exchange rate - the same points, in the other currency. Nothing is lost and nothing is made.</description>
+    <lane>Rites</lane>
+    <tier>2</tier>
+    <uiOrder>10</uiOrder>
+    <isService>true</isService>
+    <costMode>CIOnly</costMode>
+    <costCI>1</costCI>
+    <serviceGrantAD>8</serviceGrantAD>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_DistilToImprints</defName>
+    <label>distil to imprints</label>
+    <description>Enough observation of enough dying things adds up to something almost like a mind. The four are not impressed by it.\n\nSpends 8 adaptive data. Returns 1 cortical imprint.\n\nThis is the archive's own exchange rate - the same points, in the other currency. Nothing is lost and nothing is made.</description>
+    <lane>Rites</lane>
+    <tier>2</tier>
+    <uiOrder>15</uiOrder>
+    <isService>true</isService>
+    <costMode>ADOnly</costMode>
+    <costAD>8</costAD>
+    <serviceGrantCI>1</serviceGrantCI>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_PurgeTheHost</defName>
+    <label>purge the host</label>
+    <description>The four go through the body the way someone goes through a room they have been told to tidy, and they are not gentle about what they decide does not belong.\n\nSpends 10 cortical imprints. Removes every disease and condition the host is carrying.\n\nInjuries and missing parts are left alone - the four do not consider those a problem.\n\nLeaves a mood penalty of -8 for 9 days, stacking up to five times.</description>
+    <lane>Rites</lane>
+    <tier>3</tier>
+    <uiOrder>20</uiOrder>
+    <isService>true</isService>
+    <costMode>CIOnly</costMode>
+    <costCI>10</costCI>
+    <serviceClearsBadHediffs>true</serviceClearsBadHediffs>
+    <serviceThought>CoM_PurgedByTheFour</serviceThought>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

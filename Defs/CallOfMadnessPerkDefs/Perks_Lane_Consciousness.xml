@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- CONSCIOUSNESS I-X. Values from readme.txt.
+
+       capMods, NOT statOffsets: Consciousness and Manipulation are PawnCapacityDefs and ride
+       a different pipeline entirely. Plumbed in v3 phase D.
+
+       SCALE: capacities are 0..1 fractions, so the readme's "consciousness +5" is 0.05 here.
+       Writing 5 would grant +500%.
+
+       T5: the readme lists manipulation at tier I and tier X but not in between. Built as
+       scaling together throughout, on the grounds that stating it at both ends reads as a
+       pair rather than as two separate bonuses. Cheap to split if that was wrong. -->
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_ConsciousnessBase" Abstract="True">
+    <lane>Mind</lane>
+    <series>CoM_Mind_Consciousness</series>
+    <costMode>CIOnly</costMode>
+    <uiOrder>10</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessI</defName>
+    <label>consciousness I</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +5%.</description>
+    <tier>1</tier>
+    <costCI>2</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.05</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.05</offset></li>
+    </capMods>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessII</defName>
+    <label>consciousness II</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +7% total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costCI>3</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.07</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.07</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessIII</defName>
+    <label>consciousness III</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +9% total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costCI>4</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.09</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.09</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessIV</defName>
+    <label>consciousness IV</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +11% total, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costCI>6</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.11</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.11</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessV</defName>
+    <label>consciousness V</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +15% total, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costCI>9</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.15</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.15</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessVI</defName>
+    <label>consciousness VI</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +17% total, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costCI>13</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.17</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.17</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessVII</defName>
+    <label>consciousness VII</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +20% total, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costCI>21</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.20</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.20</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessVIII</defName>
+    <label>consciousness VIII</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +25% total, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costCI>24</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.25</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.25</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessIX</defName>
+    <label>consciousness IX</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +30% total, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costCI>28</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.30</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.30</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ConsciousnessBase">
+    <defName>CoM_ConsciousnessX</defName>
+    <label>consciousness X</label>
+    <description>The four lend the host their attention, which is not the same as their goodwill.\n\nConsciousness and manipulation +40% total, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costCI>34</costCI>
+    <capMods>
+      <li><capacity>Consciousness</capacity><offset>0.40</offset></li>
+      <li><capacity>Manipulation</capacity><offset>0.40</offset></li>
+    </capMods>
+    <prerequisites><li>CoM_ConsciousnessIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

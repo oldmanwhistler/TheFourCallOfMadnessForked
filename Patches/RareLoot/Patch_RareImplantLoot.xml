@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- Attaches the 0.2% rare-implant roll to the qualifying ancient / high-tech MAP loot
+       tables (answering Appendix A / Q11 with the broad option).
+
+       Each operation only retargets the root's Class attribute to a subclass of whatever was
+       already there. The original table keeps its own class behaviour and all its data; the
+       roll is added after it. Nothing vanilla is copied, restated, or displaced.
+
+       Every operation is wrapped in PatchOperationConditional keyed on the def existing. That
+       self-guards against a DLC being absent without this file needing to know which DLC owns
+       which table - and stays correct if Ludeon moves one between DLCs.
+
+       QUEST REWARD TABLES ARE DELIBERATELY ABSENT. Reward_AncientSafe,
+       Reward_AncientSealedContainer, Reward_GrayBox and the Reward_AncientBox_* family are
+       ancient-themed but live in ThingSetMakers_Reward.xml and feed quest rewards, which
+       AT-23 forbids. Their names make them look like they belong here. They do not. -->
+
+  <!-- ===== ThingSetMaker_RandomOption roots ===== -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientComplexRoomLoot_Default"]/root</xpath>
+    <match Class="PatchOperationAttributeSet">
+      <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientComplexRoomLoot_Default"]/root</xpath>
+      <attribute>Class</attribute>
+      <value>CallOfMadness.ThingSetMaker_RandomOption_RareImplant</value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientComplexRoomLoot_Better"]/root</xpath>
+    <match Class="PatchOperationAttributeSet">
+      <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientComplexRoomLoot_Better"]/root</xpath>
+      <attribute>Class</attribute>
+      <value>CallOfMadness.ThingSetMaker_RandomOption_RareImplant</value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientComplex_SecurityCrate"]/root</xpath>
+    <match Class="PatchOperationAttributeSet">
+      <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientComplex_SecurityCrate"]/root</xpath>
+      <attribute>Class</attribute>
+      <value>CallOfMadness.ThingSetMaker_RandomOption_RareImplant</value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingSetMakerDef[defName="MapGen_HighValueCrate"]/root</xpath>
+    <match Class="PatchOperationAttributeSet">
+      <xpath>/Defs/ThingSetMakerDef[defName="MapGen_HighValueCrate"]/root</xpath>
+      <attribute>Class</attribute>
+      <value>CallOfMadness.ThingSetMaker_RandomOption_RareImplant</value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingSetMakerDef[defName="MapGen_ScarlandsHermeticCrate"]/root</xpath>
+    <match Class="PatchOperationAttributeSet">
+      <xpath>/Defs/ThingSetMakerDef[defName="MapGen_ScarlandsHermeticCrate"]/root</xpath>
+      <attribute>Class</attribute>
+      <value>CallOfMadness.ThingSetMaker_RandomOption_RareImplant</value>
+    </match>
+  </Operation>
+
+  <!-- ===== ThingSetMaker_Sum root ===== -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientTempleContents"]/root</xpath>
+    <match Class="PatchOperationAttributeSet">
+      <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientTempleContents"]/root</xpath>
+      <attribute>Class</attribute>
+      <value>CallOfMadness.ThingSetMaker_Sum_RareImplant</value>
+    </match>
+  </Operation>
+
+  <!-- ===== ThingSetMaker_MapGen_AncientPodContents roots ===== -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientPodContents"]/root</xpath>
+    <match Class="PatchOperationAttributeSet">
+      <xpath>/Defs/ThingSetMakerDef[defName="MapGen_AncientPodContents"]/root</xpath>
+      <attribute>Class</attribute>
+      <value>CallOfMadness.ThingSetMaker_AncientPod_RareImplant</value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingSetMakerDef[defName="MapGen_ScarlandsAncientPodContents"]/root</xpath>
+    <match Class="PatchOperationAttributeSet">
+      <xpath>/Defs/ThingSetMakerDef[defName="MapGen_ScarlandsAncientPodContents"]/root</xpath>
+      <attribute>Class</attribute>
+      <value>CallOfMadness.ThingSetMaker_AncientPod_RareImplant</value>
+    </match>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- MINER I-X. Values from readme.txt. Mining and deep drilling move together; tier X
+       jumps to x3.20 rather than continuing the +0.20 step. -->
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_MinerBase" Abstract="True">
+    <lane>Labor</lane>
+    <series>CoM_Labor_Miner</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>10</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerI</defName>
+    <label>miner I</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x1.20.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statFactors><MiningSpeed>1.20</MiningSpeed><DeepDrillingSpeed>1.20</DeepDrillingSpeed></statFactors>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerII</defName>
+    <label>miner II</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x1.40 total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statFactors><MiningSpeed>1.40</MiningSpeed><DeepDrillingSpeed>1.40</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerIII</defName>
+    <label>miner III</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x1.60 total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statFactors><MiningSpeed>1.60</MiningSpeed><DeepDrillingSpeed>1.60</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerIV</defName>
+    <label>miner IV</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x1.80 total, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statFactors><MiningSpeed>1.80</MiningSpeed><DeepDrillingSpeed>1.80</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerV</defName>
+    <label>miner V</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x2.00 total, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statFactors><MiningSpeed>2.00</MiningSpeed><DeepDrillingSpeed>2.00</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerVI</defName>
+    <label>miner VI</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x2.20 total, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statFactors><MiningSpeed>2.20</MiningSpeed><DeepDrillingSpeed>2.20</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerVII</defName>
+    <label>miner VII</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x2.40 total, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statFactors><MiningSpeed>2.40</MiningSpeed><DeepDrillingSpeed>2.40</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerVIII</defName>
+    <label>miner VIII</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x2.60 total, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statFactors><MiningSpeed>2.60</MiningSpeed><DeepDrillingSpeed>2.60</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerIX</defName>
+    <label>miner IX</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x2.80 total, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statFactors><MiningSpeed>2.80</MiningSpeed><DeepDrillingSpeed>2.80</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MinerBase">
+    <defName>CoM_MinerX</defName>
+    <label>miner X</label>
+    <description>Stone stops being an argument.\n\nMining and deep drilling speed x3.20 total, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statFactors><MiningSpeed>3.20</MiningSpeed><DeepDrillingSpeed>3.20</DeepDrillingSpeed></statFactors>
+    <prerequisites><li>CoM_MinerIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

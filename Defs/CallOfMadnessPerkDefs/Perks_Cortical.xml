@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- EFFICIENT IMPRINTING I-IV. Multiplies the cortical imprints from a humanlike kill.
+
+       FOUR TIERS, NOT TEN. T9, answered by the author 2026-08-10: "i only have tier 1-4 but
+       you still make it 1-10". v3 phase E had grown it from two tiers to ten to mirror the
+       adaptive imprinting lane; that mirroring was inferred, not asked for, and is now undone.
+       Perks_Lane_AdaptiveImprinting.xml was cut to four tiers to match.
+
+       TIER IV IS x2.00, NOT x3.00. Author, 2026-08-11 after playtest: "retune imprinting on
+       both point to tier 4 is only *2". Both imprinting lanes now END at double, and the
+       ladder was respaced to reach it evenly rather than keeping the old x1.50 opening and
+       stopping short:
+
+         I    2 CI   x1.25     the standard ladder's tier 1
+         II   3 CI   x1.50     the standard ladder's tier 2
+         III 40 CI   x1.75     thirteen times tier II
+         IV  75 CI   x2.00
+
+       WHY DOUBLE IS THE RIGHT CEILING, stated because x3 looked defensible too: this lane
+       multiplies INCOME, so its ceiling multiplies the value of every other perk in the mod at
+       once. At x3 a late host earns three kills' worth per kill and the whole cost curve -
+       1,590 CI for every tiered perk - is quietly divided by three. At x2 it is halved, which
+       is a large reward that still leaves the curve recognisable.
+
+       THE COSTS ARE NOT ON THE STANDARD LADDER, and that is the whole design of this lane.
+       Tiers I and II are pocket change and tiers III and IV are among the dearest purchases in
+       the mod. That is correct for a perk that multiplies income: the first two are a cheap
+       early boost, and the last two have to cost more than they can pay back quickly, or a
+       host buys them first and every price after that is meaningless. 75 CI is 75 humanlike
+       kills at x1 - and it only starts earning at kill 76.
+
+       TIER REPLACEMENT: tier IV is x2.00 TOTAL, not the product of the ladder below it.
+
+       The multiplier stays in float all the way to the accumulator on FourfoldImplantState.
+       Rounding it would turn +25% into +100% at a base of 1 - see LOCKED_VALUES 6.1. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_ImprintBase" Abstract="True">
+    <lane>Cortical imprinting</lane>
+    <series>CoM_Cortical_Imprinting</series>
+    <costMode>CIOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ImprintBase">
+    <defName>CoM_EfficientImprintingI</defName>
+    <label>efficient imprinting I</label>
+    <description>The four minds stop arguing over how to file a captured pattern, and less of it is lost in the disagreement.\n\nCortical imprints from humanlike kills x1.25.</description>
+    <tier>1</tier>
+    <costCI>2</costCI>
+    <ciRewardFactor>1.25</ciRewardFactor>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ImprintBase">
+    <defName>CoM_EfficientImprintingII</defName>
+    <label>efficient imprinting II</label>
+    <description>Capture is no longer opportunistic. The implant takes what it wants from a mind before the body has finished failing.\n\nCortical imprints from humanlike kills x1.50 total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costCI>3</costCI>
+    <ciRewardFactor>1.50</ciRewardFactor>
+    <prerequisites><li>CoM_EfficientImprintingI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ImprintBase">
+    <defName>CoM_EfficientImprintingIII</defName>
+    <label>efficient imprinting III</label>
+    <description>The pattern is read while the body is still deciding whether it has died.\n\nCortical imprints from humanlike kills x1.75 total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costCI>40</costCI>
+    <ciRewardFactor>1.75</ciRewardFactor>
+    <prerequisites><li>CoM_EfficientImprintingII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_ImprintBase">
+    <defName>CoM_EfficientImprintingIV</defName>
+    <label>efficient imprinting IV</label>
+    <description>Nothing is discarded any more. The four keep even the parts they cannot use.\n\nCortical imprints from humanlike kills x2.00 total, replacing the previous tier.\n\nThis is as far as imprinting goes. Two imprints from every person the host kills, and the four insist there is nothing left in a mind worth a third.</description>
+    <tier>4</tier>
+    <costCI>75</costCI>
+    <ciRewardFactor>2.00</ciRewardFactor>
+    <prerequisites><li>CoM_EfficientImprintingIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

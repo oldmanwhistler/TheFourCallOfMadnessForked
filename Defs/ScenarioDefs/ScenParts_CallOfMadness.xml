@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- canBeRandomlyAdded is false on purpose: this part must never turn up in a randomly
+       generated scenario. Acquisition is crafting, this scenario, and the rare loot roll -
+       nothing else. canBePlayerAddedRemoved is left true so the scenario editor can still
+       build variants deliberately. -->
+
+  <ScenPartDef>
+    <defName>CoM_FourfoldImplantStart</defName>
+    <label>start with fourfold cortical implant</label>
+    <scenPartClass>CallOfMadness.ScenPart_FourfoldImplant</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded>
+    <selectionWeight>0</selectionWeight>
+    <summaryPriority>50</summaryPriority>
+  </ScenPartDef>
+
+  <!-- v4 phase G. Same canBeRandomlyAdded rule: a scenario that silently strips and replaces
+       every starting colonist's clothes is not something to hand to the random generator. -->
+  <ScenPartDef>
+    <defName>CoM_StartingApparel</defName>
+    <label>start wearing specific apparel</label>
+    <scenPartClass>CallOfMadness.ScenPart_StartingApparel</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded>
+    <selectionWeight>0</selectionWeight>
+    <summaryPriority>60</summaryPriority>
+  </ScenPartDef>
+
+</Defs>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- METABOLIC SUPPRESSION I-X. Grown from a single node in v4 phase C1
+       ("metabolic suppression add to tier 10. tier 10 is *0.3").
+
+       hungerRateFactor is a HediffStage field, not a StatDef - there is no
+       HungerRateMultiplier stat, so don't go looking for one. It rides the dynamic stage
+       built by Hediff_FourfoldImplant.
+
+       TIER REPLACEMENT: tier X is x0.30 TOTAL, not the product of the ladder below it. All
+       ten share CoM_Survival_Metabolism, so only the highest owned tier contributes.
+
+       0.95, 0.90, 0.85, 0.78, 0.70, 0.62, 0.54, 0.46, 0.38, 0.30 - a steady walk down to the
+       stated floor. At x0.30 the host eats roughly one meal for every three a normal colonist
+       needs, which is close to what the Survival lane is for.
+
+       TIER I IS THE ODD ONE OUT ON PURPOSE. It keeps the dual-currency Either mode it has
+       carried since v2 as the design's test node for that mechanic (PERK_SPEC S6, still
+       open). Tiers II-X are ADOnly: section 6 gives biological and metabolic adaptation to
+       Adaptive Data, and making all ten dual-currency would double the pricing surface for
+       no design gain. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_MetabolismBase" Abstract="True">
+    <lane>Survival</lane>
+    <series>CoM_Survival_Metabolism</series>
+    <costMode>ADOnly</costMode>
+    <uiOrder>0</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionI</defName>
+    <label>metabolic suppression I</label>
+    <description>Digestion and idle metabolism are throttled to free capacity for whatever the implant considers more important.\n\nHunger rate x0.95.</description>
+    <tier>1</tier>
+    <!-- DUAL-CURRENCY TEST NODE, inherited from v2 and deliberately kept. Either lets the
+         player pick which currency to spend, at a separate price per currency - CI is dearer
+         because a metabolic change is an Adaptive Data concept and paying for it in imprints
+         is the inefficient route. -->
+    <costMode>Either</costMode>
+    <costAD>16</costAD>
+    <costCI>3</costCI>
+    <hungerRateFactor>0.95</hungerRateFactor>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionII</defName>
+    <label>metabolic suppression II</label>
+    <description>The four have started auditing what the body spends on simply existing.\n\nHunger rate x0.90 total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <hungerRateFactor>0.90</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionIII</defName>
+    <label>metabolic suppression III</label>
+    <description>Heat that used to be wasted is now spent on something. The host is not told what.\n\nHunger rate x0.85 total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <hungerRateFactor>0.85</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionIV</defName>
+    <label>metabolic suppression IV</label>
+    <description>Meals have become a formality the host observes out of habit.\n\nHunger rate x0.78 total, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <hungerRateFactor>0.78</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionV</defName>
+    <label>metabolic suppression V</label>
+    <description>The body has been persuaded to run cold and quiet between tasks.\n\nHunger rate x0.70 total, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <hungerRateFactor>0.70</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionVI</defName>
+    <label>metabolic suppression VI</label>
+    <description>Four minds have agreed that hunger is a scheduling problem, and they have taken over the schedule.\n\nHunger rate x0.62 total, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <hungerRateFactor>0.62</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionVII</defName>
+    <label>metabolic suppression VII</label>
+    <description>The host eats less than they should and looks better for it, which nobody finds reassuring.\n\nHunger rate x0.54 total, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <hungerRateFactor>0.54</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionVIII</defName>
+    <label>metabolic suppression VIII</label>
+    <description>Whatever the four are burning instead of food, they have not offered to explain it.\n\nHunger rate x0.46 total, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <hungerRateFactor>0.46</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionIX</defName>
+    <label>metabolic suppression IX</label>
+    <description>Starvation has become a slow rumour rather than a deadline.\n\nHunger rate x0.38 total, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <hungerRateFactor>0.38</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MetabolismBase">
+    <defName>CoM_MetabolicSuppressionX</defName>
+    <label>metabolic suppression X</label>
+    <description>The host eats once for every three meals anyone else needs, and the four consider even that an indulgence.\n\nHunger rate x0.30 total, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <hungerRateFactor>0.30</hungerRateFactor>
+    <prerequisites><li>CoM_MetabolicSuppressionIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- UNREMARKABLE PRESENCE I-IX. readme.txt: "reduce raid presence perks (expensive perk.
+       tier 1 start at 30 CI)", x0.8 down to x0 across nine tiers.
+
+       WHAT IT ACTUALLY DOES. Colony wealth drives raid points, and every player-faction pawn
+       contributes their full market value to it - WealthWatcher.ForceRecount sums
+       Thing.MarketValue over all of them, quest lodgers excepted. This multiplies the host's
+       own contribution. At tier IX the host is worth nothing to the storyteller's arithmetic.
+
+       IT IS A HARMONY POSTFIX, NOT A statFactors ENTRY, and that is not a style choice: for a
+       pawn, StatWorker_MarketValue rebuilds the StatRequest from the BuildableDef and drops
+       the Thing, so hediff modifiers on MarketValue are unreachable. The XML version would
+       load cleanly and do nothing. See Patch_MarketValue.cs, which carries the disassembly.
+
+       WHAT IT DOES NOT DO YET. StorytellerUtility.DefaultThreatPointsNow adds a SECOND,
+       separate per-colonist term (PointsPerColonistByWealthCurve) that is not wealth-derived.
+       This lane does not touch it - there is no per-pawn hook there, and a postfix would be
+       arithmetically wrong rather than merely brittle. So a fully invested host stops adding
+       WEALTH but still counts as a colonist. IMPLEMENTATION_PLAN_v4 T12 is the open question;
+       judge it from play before mirroring vanilla's loop into this assembly.
+
+       Side effect, stated because it is not obvious: market value is also the sale price. A
+       host at tier IX cannot be sold, and their organs are unaffected.
+
+       TIER REPLACEMENT: tier IX is x0 TOTAL. The ladder below it is a toll, as in every series.
+
+       COSTS: tier 1 = 30 CI is the author's. Tiers 2-9 are PROVISIONAL (T13) - a readable
+       escalation ending where only Boundless Archive can process it. 30/45/65/90/120/160/210/
+       270/340, 1,330 CI for the whole ladder, which at one imprint per kill is the largest
+       single commitment in the mod. Easy to retune: they are nine numbers in this file. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_PresenceBase" Abstract="True">
+    <lane>Presence</lane>
+    <series>CoM_Presence_MarketValue</series>
+    <costMode>CIOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceI</defName>
+    <label>unremarkable presence I</label>
+    <description>The four begin editing what the host looks like to anyone counting.\n\nThe host contributes x0.80 of their market value to colony wealth, so raids scale up more slowly.</description>
+    <tier>1</tier>
+    <costCI>30</costCI>
+    <marketValueFactor>0.80</marketValueFactor>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceII</defName>
+    <label>unremarkable presence II</label>
+    <description>Scouts write the host down and cannot later say why the number looks low.\n\nx0.70 of market value contributed, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costCI>45</costCI>
+    <marketValueFactor>0.70</marketValueFactor>
+    <prerequisites><li>CoM_UnremarkablePresenceI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceIII</defName>
+    <label>unremarkable presence III</label>
+    <description>Whatever survey the outside world is running, the host keeps coming back cheap.\n\nx0.60 of market value contributed, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costCI>65</costCI>
+    <marketValueFactor>0.60</marketValueFactor>
+    <prerequisites><li>CoM_UnremarkablePresenceII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceIV</defName>
+    <label>unremarkable presence IV</label>
+    <description>Half of what the host is worth has stopped being visible from outside.\n\nx0.50 of market value contributed, replacing the previous tier.</description>
+    <tier>4</tier>
+    <costCI>90</costCI>
+    <marketValueFactor>0.50</marketValueFactor>
+    <prerequisites><li>CoM_UnremarkablePresenceIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceV</defName>
+    <label>unremarkable presence V</label>
+    <description>Raiders pick targets by what a place seems to hold. The host has stopped seeming to hold anything.\n\nx0.40 of market value contributed, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costCI>120</costCI>
+    <marketValueFactor>0.40</marketValueFactor>
+    <prerequisites><li>CoM_UnremarkablePresenceIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceVI</defName>
+    <label>unremarkable presence VI</label>
+    <description>Slavers who look at the host quote a price and then look embarrassed by it.\n\nx0.30 of market value contributed, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costCI>160</costCI>
+    <marketValueFactor>0.30</marketValueFactor>
+    <prerequisites><li>CoM_UnremarkablePresenceV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceVII</defName>
+    <label>unremarkable presence VII</label>
+    <description>There is a person there. There is almost no figure attached to them.\n\nx0.20 of market value contributed, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costCI>210</costCI>
+    <marketValueFactor>0.20</marketValueFactor>
+    <prerequisites><li>CoM_UnremarkablePresenceVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceVIII</defName>
+    <label>unremarkable presence VIII</label>
+    <description>The four have nearly finished deleting the host from everyone else's accounting.\n\nx0.10 of market value contributed, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costCI>270</costCI>
+    <marketValueFactor>0.10</marketValueFactor>
+    <prerequisites><li>CoM_UnremarkablePresenceVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_PresenceBase">
+    <defName>CoM_UnremarkablePresenceIX</defName>
+    <label>unremarkable presence IX</label>
+    <description>Nothing that decides where raids go has any reason to know the host exists.\n\nThe host contributes nothing at all to colony wealth, replacing the previous tier.\n\nThey also cannot be sold; a price of zero is still a price.</description>
+    <tier>9</tier>
+    <costCI>340</costCI>
+    <marketValueFactor>0</marketValueFactor>
+    <prerequisites><li>CoM_UnremarkablePresenceVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

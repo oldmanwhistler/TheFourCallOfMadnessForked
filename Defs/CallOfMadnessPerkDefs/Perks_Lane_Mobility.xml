@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ACCELERATED GAIT I-X. Values from PERK_SPEC.md section 8.
+       Every tier shares the series CoM_Mobility_Gait, so the highest purchased tier REPLACES
+       the lower ones - a host owning I through X moves at +7.0, not the sum of the column.
+
+       Tiers I and II keep +0.2 and +0.5. The source table said "nothing change" for them,
+       read as "leave the existing values alone" (PERK_SPEC S1 - flag if that is wrong).
+
+       Costs are provisional and follow one curve shared by every reworked lane:
+         I 100  II 115  III 130   (fits the 150 factory archive)
+         IV 300  V 450  VI 650    (needs Expanded, 750)
+         VII 1050  VIII 1200  IX 1400  X 1700   (needs Deep, 2000)
+       Priced in AD: section 6 gives mobility adaptations to Adaptive Data. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_GaitBase" Abstract="True">
+    <lane>Mobility</lane>
+    <series>CoM_Mobility_Gait</series>
+    <costMode>ADOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitI</defName>
+    <label>accelerated gait I</label>
+    <description>The implant rewrites the host's gait and reflex timing. Movement becomes fractionally too smooth to look natural.\n\nMoving speed +0.2.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statOffsets><MoveSpeed>0.2</MoveSpeed></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitII</defName>
+    <label>accelerated gait II</label>
+    <description>The four minds take over locomotion entirely. The host stops deciding where to put their feet.\n\nMoving speed +0.5 total.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statOffsets><MoveSpeed>0.5</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitIII</defName>
+    <label>accelerated gait III</label>
+    <description>Stride length stops matching the host's build.\n\nMoving speed +0.7 total.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statOffsets><MoveSpeed>0.7</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitIV</defName>
+    <label>accelerated gait IV</label>
+    <description>The host no longer tires from moving, and no longer notices that they have not stopped.\n\nMoving speed +1.0 total.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statOffsets><MoveSpeed>1.0</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitV</defName>
+    <label>accelerated gait V</label>
+    <description>Onlookers report the host arriving before they appear to have set out.\n\nMoving speed +1.5 total.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statOffsets><MoveSpeed>1.5</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitVI</defName>
+    <label>accelerated gait VI</label>
+    <description>Four minds share the work of moving one body, and none of them rest.\n\nMoving speed +2.0 total.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statOffsets><MoveSpeed>2.0</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitVII</defName>
+    <label>accelerated gait VII</label>
+    <description>The host's top speed is now limited by the ground, not the body.\n\nMoving speed +3.0 total.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statOffsets><MoveSpeed>3.0</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitVIII</defName>
+    <label>accelerated gait VIII</label>
+    <description>Doubling the base speed of a human being was never the intended use of a cortical implant.\n\nMoving speed +4.0 total.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statOffsets><MoveSpeed>4.0</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitIX</defName>
+    <label>accelerated gait IX</label>
+    <description>Nothing on the map outruns the host any more.\n\nMoving speed +5.0 total.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statOffsets><MoveSpeed>5.0</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_GaitBase">
+    <defName>CoM_AcceleratedGaitX</defName>
+    <label>accelerated gait X</label>
+    <description>The body is a vehicle now, and the four are driving it far past what it was built for.\n\nMoving speed +7.0 total.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statOffsets><MoveSpeed>7.0</MoveSpeed></statOffsets>
+    <prerequisites><li>CoM_AcceleratedGaitIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

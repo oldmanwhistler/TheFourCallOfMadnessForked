@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- IMMORTALITY (v3 phase H).
+
+       WHY THE PAWN NEVER BECOMES A CORPSE. The obvious reading of readme.txt - die, lie
+       there, get up thirteen hours later - cannot be built. Verse.Corpse.ShouldTickContents
+       returns a hard false, so nothing inside a corpse ticks: a hediff on a dead pawn would
+       never count down and would never revive anything. Checked in the 1.6 assembly before
+       committing to this design.
+
+       So death is REFUSED rather than undone. Patch_Immortality postfixes
+       Pawn_HealthTracker.ShouldBeDead and returns false, which is the same gate vanilla's
+       Deathless gene works through. The host stays a living pawn - so their hediffs keep
+       ticking - and simply cannot get up for thirteen hours. That also matches readme.txt
+       more literally than resurrection does: "pawn never die".
+
+       WHAT STILL KILLS. readme.txt: "can be real dead if whole body was destroy". The refusal
+       does not apply once the core body part is gone, so annihilation, incineration to
+       nothing, and anything else that takes the torso is still fatal. Everything else,
+       including a destroyed brain, is survivable - which is strictly stronger than Deathless,
+       whose own description says "As long as the brain remains intact". -->
+
+  <!-- The marker. Granted by the perk through grantsHediff, removed by
+       ImplantTransfer.StripHostConfiguration on extraction like any other granted hediff. -->
+  <HediffDef>
+    <defName>CoM_Immortal</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>fourfold persistence</label>
+    <labelNoun>fourfold persistence</labelNoun>
+    <description>The four have stopped treating the host's death as an event that concerns them. Whatever happens to the body, they continue, and they drag the rest of it along behind.\n\nThe host cannot die unless the body itself is destroyed. Lethal damage instead begins a long reconstitution.</description>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+  </HediffDef>
+
+  <!-- Added the moment death is first refused, and removed thirteen hours later.
+       HediffComp_Reconstituting does the repair when it goes. -->
+  <HediffDef>
+    <defName>CoM_Reconstituting</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>reconstituting</label>
+    <labelNoun>reconstitution</labelNoun>
+    <description>The host should be dead. The four disagree, and are rebuilding the parts of the argument they need. It takes about half a day, and the host is not present for any of it.</description>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+
+    <stages>
+      <li>
+        <!-- Consciousness to nothing: the host is down and stays down for the duration. This
+             is what makes the thirteen hours cost something rather than being a formality.
+             setMax rather than an offset, so no amount of Consciousness bonus from the
+             cortical lane can shorten it. -->
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <setMax>0.05</setMax>
+          </li>
+        </capMods>
+        <!-- Wounds close over the recovery. 2,000/day across 13 hours is roughly 1,080 hit
+             points - far more than a humanlike body has - which is the point: the host must
+             stand up genuinely repaired rather than merely no longer dying. At the old 300
+             they recovered about 160, which on a body that had just been reduced to lethal
+             was not enough to stop them collapsing again immediately.
+             HediffComp_Reconstituting restores destroyed PARTS separately; this is the
+             wound half. -->
+        <regeneration>2000</regeneration>
+        <showRegenerationStat>true</showRegenerationStat>
+        <painFactor>0</painFactor>
+
+        <!-- Metabolism stops entirely for the duration. Thirteen hours is over half a day, and
+             a host who is not merely asleep but being rebuilt should not starve or accrue
+             sleep debt while it happens - dying of hunger midway through being saved from
+             dying would be an absurd way to lose the most expensive perk in the mod.
+             The bill for this arrives the moment it ends; see HediffComp_Reconstituting. -->
+        <hungerRateFactor>0</hungerRateFactor>
+        <restFallFactor>0</restFallFactor>
+      </li>
+    </stages>
+
+    <comps>
+      <!-- NO HediffComp_Disappears, deliberately. It removes the hediff the instant the
+           countdown expires, which leaves the host un-repaired AND unprotected for a tick -
+           long enough for Patch_Immortality to refuse death again on the body it was about to
+           rebuild. That produced three reconstitutions for one death, and a Fourfold
+           Persistence that was never consumed (2026-08-12).
+
+           HediffComp_Reconstituting owns the countdown instead, and the hediff is removed at
+           the END of the repair rather than before it starts. 32,500 ticks = 13 in-game hours
+           at 2,500 ticks per hour. Remaining time is shown through CompTipStringExtra. -->
+      <li Class="CallOfMadness.HediffCompProperties_Reconstituting">
+        <durationTicks>32500</durationTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

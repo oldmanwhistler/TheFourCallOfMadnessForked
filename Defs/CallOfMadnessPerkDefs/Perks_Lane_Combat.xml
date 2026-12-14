@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- OUTGOING DAMAGE I-X plus its passive point. Values from PERK_SPEC.md section 4.
+
+       This is the one lane in the spec that needs a Harmony patch: there is no
+       outgoing-damage StatDef in vanilla, because damage is assembled into DamageInfo before
+       any stat pipeline sees it. Patch_OutgoingDamage reads the aggregate of these values on
+       Thing.TakeDamage.
+
+       It applies to ALL damage the host deals, to anything - melee, ranged, explosions -
+       and so stacks multiplicatively with Combat Musculature for a melee build. Priced at
+       the top of the shared curve for that reason. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_OutgoingBase" Abstract="True">
+    <lane>Combat</lane>
+    <series>CoM_Combat_Outgoing</series>
+    <costMode>ADOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageI</defName>
+    <label>lethal intent I</label>
+    <description>The four agree, briefly, on where a blow should land.\n\nAll damage dealt x1.1.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <outgoingDamageFactor>1.1</outgoingDamageFactor>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageII</defName>
+    <label>lethal intent II</label>
+    <description>All damage dealt x1.2 total.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <outgoingDamageFactor>1.2</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageIII</defName>
+    <label>lethal intent III</label>
+    <description>All damage dealt x1.3 total.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <outgoingDamageFactor>1.3</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageIV</defName>
+    <label>lethal intent IV</label>
+    <description>All damage dealt x1.4 total.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <outgoingDamageFactor>1.4</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageV</defName>
+    <label>lethal intent V</label>
+    <description>All damage dealt x1.5 total.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <outgoingDamageFactor>1.5</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageVI</defName>
+    <label>lethal intent VI</label>
+    <description>All damage dealt x1.6 total.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <outgoingDamageFactor>1.6</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageVII</defName>
+    <label>lethal intent VII</label>
+    <description>All damage dealt x1.7 total.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <outgoingDamageFactor>1.7</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageVIII</defName>
+    <label>lethal intent VIII</label>
+    <description>All damage dealt x1.8 total.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <outgoingDamageFactor>1.8</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageIX</defName>
+    <label>lethal intent IX</label>
+    <description>All damage dealt x1.9 total.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <outgoingDamageFactor>1.9</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_OutgoingBase">
+    <defName>CoM_OutgoingDamageX</defName>
+    <label>lethal intent X</label>
+    <description>Nothing the host touches survives being touched twice.\n\nAll damage dealt x2.2 total.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <outgoingDamageFactor>2.2</outgoingDamageFactor>
+    <prerequisites><li>CoM_OutgoingDamageIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_EndlessIntent</defName>
+    <label>endless intent</label>
+    <description>+0.05 to the damage multiplier per level, added from the level count. At tier X, three levels take x2.2 to x2.35.\n\nCost rises by 32 AD with each level already held.</description>
+    <lane>Combat</lane>
+    <tier>11</tier>
+    <repeatable>true</repeatable>
+    <costMode>ADOnly</costMode>
+    <costBase>192</costBase>
+    <costPerLevel>32</costPerLevel>
+    <outgoingDamageFactorPerLevel>0.05</outgoingDamageFactorPerLevel>
+    <prerequisites><li>CoM_OutgoingDamageX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

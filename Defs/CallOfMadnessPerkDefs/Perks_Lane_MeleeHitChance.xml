@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- HOMICIDAL ACCURACY I-X. readme.txt: "add melee hit chance 10 tiers. tier 10 is +10".
+
+       MeleeHitChance is a vanilla pawn stat with a base of 0, and vanilla content moves it in
+       WHOLE NUMBERS - the Brawler trait is +4, Ideology's cast hediffs give +3 and +8. So the
+       readme's "+10" is literal, not a percentage and not a 0-1 fraction: tier X is two and a
+       half Brawlers. That check matters, because the stat displays as a percentage once
+       finalised and a 0-1 reading would have made the whole lane do nothing visible.
+
+       TIER REPLACEMENT: tier X is +10 TOTAL, not the sum of the ladder below it.
+
+       COSTS ARE PROVISIONAL - the standard CI ladder, 144 for the full lane, matching Melee
+       Dodge. readme.txt gave no prices for this lane. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_MeleeHitBase" Abstract="True">
+    <lane>Melee</lane>
+    <series>CoM_Melee_HitChance</series>
+    <costMode>CIOnly</costMode>
+    <uiOrder>30</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyI</defName>
+    <label>homicidal accuracy I</label>
+    <description>Four sets of reflexes agree on where the target will be, and one of them is usually right.\n\nMelee hit chance +1.</description>
+    <tier>1</tier>
+    <costCI>2</costCI>
+    <statOffsets><MeleeHitChance>1</MeleeHitChance></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyII</defName>
+    <label>homicidal accuracy II</label>
+    <description>The host stops swinging where the target was.\n\nMelee hit chance +2 total, replacing the previous tier.</description>
+    <tier>2</tier>
+    <costCI>3</costCI>
+    <statOffsets><MeleeHitChance>2</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyIII</defName>
+    <label>homicidal accuracy III</label>
+    <description>Something in the shoulder has been re-aimed.\n\nMelee hit chance +3 total, replacing the previous tier.</description>
+    <tier>3</tier>
+    <costCI>4</costCI>
+    <statOffsets><MeleeHitChance>3</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyIV</defName>
+    <label>homicidal accuracy IV</label>
+    <description>The four have stopped consulting the host about the swing.\n\nMelee hit chance +4 total, replacing the previous tier. This is a brawler's whole talent, bought outright.</description>
+    <tier>4</tier>
+    <costCI>6</costCI>
+    <statOffsets><MeleeHitChance>4</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyV</defName>
+    <label>homicidal accuracy V</label>
+    <description>Missing has become an unusual outcome.\n\nMelee hit chance +5 total, replacing the previous tier.</description>
+    <tier>5</tier>
+    <costCI>9</costCI>
+    <statOffsets><MeleeHitChance>5</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyVI</defName>
+    <label>homicidal accuracy VI</label>
+    <description>The four watch from four angles and none of them blink.\n\nMelee hit chance +6 total, replacing the previous tier.</description>
+    <tier>6</tier>
+    <costCI>13</costCI>
+    <statOffsets><MeleeHitChance>6</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyVII</defName>
+    <label>homicidal accuracy VII</label>
+    <description>A dodge is only a slower way of being where the blow lands.\n\nMelee hit chance +7 total, replacing the previous tier.</description>
+    <tier>7</tier>
+    <costCI>21</costCI>
+    <statOffsets><MeleeHitChance>7</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyVIII</defName>
+    <label>homicidal accuracy VIII</label>
+    <description>The host has stopped aiming at people and started aiming at where people go.\n\nMelee hit chance +8 total, replacing the previous tier.</description>
+    <tier>8</tier>
+    <costCI>24</costCI>
+    <statOffsets><MeleeHitChance>8</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyIX</defName>
+    <label>homicidal accuracy IX</label>
+    <description>Four minds have agreed on the outcome and are waiting for the body to catch up.\n\nMelee hit chance +9 total, replacing the previous tier.</description>
+    <tier>9</tier>
+    <costCI>28</costCI>
+    <statOffsets><MeleeHitChance>9</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MeleeHitBase">
+    <defName>CoM_HomicidalAccuracyX</defName>
+    <label>homicidal accuracy X</label>
+    <description>The swing does not need to be watched. It arrives.\n\nMelee hit chance +10 total, replacing the previous tier.</description>
+    <tier>10</tier>
+    <costCI>34</costCI>
+    <statOffsets><MeleeHitChance>10</MeleeHitChance></statOffsets>
+    <prerequisites><li>CoM_HomicidalAccuracyIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>

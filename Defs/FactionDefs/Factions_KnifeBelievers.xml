@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- THE KNIFE BELIEVERS ("the weakest killers").
+
+       A hostile human faction whose strength is population, not equipment, skill or
+       technology. Steel knives, plain cloth, bad combat skills, and no individual value as
+       fighters. Their value to the player is potential: many carry a major melee passion and
+       some carry Bloodlust, so a raid is both a large source of humanlike kills and a
+       recruiting pool for the next Fourfold host.
+
+       THE DEFNAME IS PERMANENT FROM RELEASE. RimWorld saves store a faction by defName, so
+       changing CoM_KnifeBelievers once this ships orphans the faction in every existing world.
+       It was renamed from CoM_KnifeBearers before anything was published, which is the only
+       time that is free. The label above it stays free to change forever.
+
+       See docs/IMPLEMENTATION_PLAN_WEAKEST_KILLERS.md phase B. Everything numeric here is
+       provisional until phase D measures a real raid. -->
+  <FactionDef ParentName="FactionBase">
+    <defName>CoM_KnifeBelievers</defName>
+    <label>the knife believers</label>
+    <description>A swarm culture that arms every member with the same thing: one steel knife.\n\nThey do not smith, they do not shoot, and they do not wear armour. What they have is people - far more than a settlement their size should be able to feed - and an unbothered willingness to spend them. They attack in numbers that make the individual irrelevant, and they appear to have decided that this is correct.\n\nThey are not a tribe and not a gang. They are a conviction with people attached. Most of them have never won a fight; a surprising number of them are desperate to.</description>
+    <pawnSingular>knife believer</pawnSingular>
+    <pawnsPlural>knife believers</pawnsPlural>
+    <listOrderPriority>15</listOrderPriority>
+    <settlementGenerationWeight>1</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <leaderTitle>the first knife</leaderTitle>
+
+    <!-- WITHOUT THESE TWO THE FACTION EXISTS AND IS UNREACHABLE. They are what put a faction in
+         the world-creation selector, and both default to 0 - so a def that omits them loads
+         cleanly, logs nothing, generates no settlements, and simply never appears. Every vanilla
+         faction offered at world creation sets 9999 here; the ones set to 1 are the hidden
+         special factions. Found by comparison after the faction failed to show up at all. -->
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>25</configurationListOrderPriority>
+
+    <!-- TWO DIFFERENT TEXTURES, AND THEY ARE NOT INTERCHANGEABLE. factionIconPath is the icon in
+         the faction list and the world-creation selector; settlementTexturePath is the marker
+         drawn on the planet. Shipping only the first left settlementTexturePath NULL, and
+         Settlement.get_Material passes it straight into MaterialPool.MatFrom - so world
+         generation threw ArgumentNullException ("Parameter name: key") once per settlement, on
+         every frame the map drew. The faction looked absent because none of it could be drawn.
+         The selector icon worked the whole time, which is what made it confusing.
+
+         The settlement marker is a vanilla texture on purpose: a neolithic knife culture lives
+         in tribal settlements, and inventing a marker adds an asset with no meaning. -->
+    <factionIconPath>World/WorldObjects/Expanding/CoM_KnifeBelievers</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/TribalSettlement</settlementTexturePath>
+
+    <factionNameMaker>NamerFactionPirate</factionNameMaker>
+    <settlementNameMaker>NamerSettlementPirate</settlementNameMaker>
+    <colorSpectrum>
+      <li>(0.55, 0.55, 0.58)</li>
+      <li>(0.80, 0.78, 0.72)</li>
+    </colorSpectrum>
+
+    <!-- REQUIRED, not optional: RimWorld rejects a humanlikeFaction with no backstory
+         categories outright ("Config error ... but has no backstory categories"). Omitting this
+         to let the game roll freely - which was the first attempt - does not widen the pool, it
+         breaks the def.
+
+         Pirate rather than Tribal despite the neolithic tech level: these are desperate killers,
+         not a culture. Starting skills are pinned by the PawnKindDef's own ranges regardless, so
+         the category chooses flavour and names, not competence. -->
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Pirate</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+
+    <!-- HOSTILE FROM THE FIRST DAY, AND PERMANENTLY. Author's call, 2026-08-14, reversing this
+         plan's own initial caution (risk R-KF3, which argued for starting neutral so the faction
+         would not be unavoidable before anyone knew whether it was fun).
+
+         FactionDef has no starting-goodwill field, so this is the only lever: permanentEnemy is
+         how pirates are always hostile. Accept what it also costs - there is no trading with
+         them, no peace talks, no alliance, ever. For a faction whose entire character is
+         attacking in numbers that make the individual irrelevant, having a diplomacy screen
+         would have been the stranger outcome.
+
+         It also makes the faction reliably testable, which nothing else here does: raids arrive
+         without waiting on a goodwill decay that might never come. -->
+    <permanentEnemy>true</permanentEnemy>
+
+    <!-- HALF AS OFTEN AS ANY ORDINARY ENEMY FACTION.
+         This is a relative selection weight, not a rate: FactionDef.RaidCommonalityFromPoints
+         returns 1 when the curve is absent, and every vanilla faction leaves it absent, so
+         pirates, rough outlanders and savage tribes all sit at 1. The Empire is the one that
+         writes it out explicitly, at a constant 1, purely to say so.
+
+         0.5 makes a knife believer raid a regular event rather than a common one - the author's
+         brief was "not as often as the pirates, but not rare either, so it stays a reliable way
+         to farm points". A faction that shows up constantly stops being an opportunity and
+         becomes the weather.
+
+         Flat on purpose. A curve that tapered at high points would make late raids rarer than
+         early ones, which is arguably right - 500 points is nine raiders and free imprints,
+         10,000 is a hundred and seventy and an afternoon - but it is a second variable to reason
+         about, and this number has never been watched over a real playthrough. One dial first. -->
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0.5)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+
+    <!-- Neolithic, which is what knives and cloth actually are. Higher tech levels also widen
+         what faction-wide apparel and weapon rules are allowed to hand out, and every one of
+         those is a way for better gear to leak in behind the design's back. -->
+    <techLevel>Neolithic</techLevel>
+
+    <!-- NO SIEGES. A siege is a ranged behaviour - mortars and entrenchment - and this faction
+         has no ranged units at all by design. Left true it would produce a camp that sits at
+         the map edge building nothing and shooting nothing. -->
+    <canSiege>false</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <allowedArrivalTemperatureRange>-40~45</allowedArrivalTemperatureRange>
+
+    <!-- THIS CURVE IS THE WHOLE OF SECTION 5, AND IT IS THE MOST IMPORTANT FIELD IN THIS FILE.
+         It caps what a single pawn in a raid may cost, against the raid's total points. Vanilla
+         factions ramp it hard - pirates run 35 at the bottom to 10,000 at the top - which is
+         precisely how a late raid stops being more bodies and starts being better units.
+
+         Flat forever means the ceiling never rises above one knife believer, so a bigger points
+         budget has nowhere to spend itself except headcount. Early, mid and late all scale the
+         same way, which is what the design's escalation table asks for.
+
+         THE VALUE MUST STAY ABOVE THE combatPower OF ANY KIND IT IS MEANT TO ALLOW, and this
+         is a silent landmine that has already fired once. The cap is what a single pawn may
+         cost; set it under a kind and the generator can never afford that kind, so the def
+         loads, validates, and simply never appears - or if it is the only kind, the raid
+         arrives EMPTY with no error at all.
+
+         IT RAMPS NOW, and the ramp is what enforces "no dusters in a small raid". The ceiling
+         stays under the sworn knife's 110 until 880 points, which at 55 a head is sixteen
+         ordinary believers - so a raid smaller than that is pure swarm and CANNOT contain a
+         veteran, whatever the group maker's weights say. That is a hard floor, not a low
+         probability: the option is unaffordable rather than unlikely.
+
+         Above it the ceiling steps to 120 and STOPS, forever - high enough for a sworn knife,
+         never high enough for anything better - so escalation past that point still buys bodies
+         rather than gear. The section 5 doctrine intact, with exactly one step in it.
+
+         The other half of that rule is that combatPower must stay HONEST (see the PawnKindDef).
+         Underpricing the pawn to force even bigger mobs would produce a raid that reads as
+         forty and hits like a hundred, which is the one thing section 5 forbids by name. -->
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0, 60)</li>
+        <li>(880, 109)</li>
+        <li>(900, 120)</li>
+        <li>(100000, 120)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+
+    <!-- The leader is named here rather than being flagged inside pawnGroupMakers, and that
+         separation is load-bearing: any group option carrying factionLeader is rejected for the
+         rest of the group once one has been picked, so flagging the only raid option caps every
+         raid at a single pawn. See the comment on CoM_KnifeBeliever_First. -->
+    <fixedLeaderKinds>
+      <li>CoM_KnifeBeliever_First</li>
+    </fixedLeaderKinds>
+
+    <!-- ONE IN SIXTEEN, and the weights are written as 15 and 1 so they say so.
+         These are SELECTION weights, not percentages of the raid: the generator picks by weight
+         among the options it can currently AFFORD, which is why the cost curve above is what
+         actually keeps veterans out of small raids. The weighting decides how often; the curve
+         decides from when.
+
+         Still no ranged caste, no grenadiers and no boss. The sworn knives are a reversal of
+         section 18's "no elite caste", taken deliberately (see their PawnKindDef); everything
+         else on that list stands. -->
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <CoM_KnifeBeliever>15</CoM_KnifeBeliever>
+          <CoM_KnifeBeliever_Veteran>1</CoM_KnifeBeliever_Veteran>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+</Defs>

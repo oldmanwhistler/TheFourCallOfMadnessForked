@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- MELEE: Combat Musculature I-X + its passive point, and Melee Dodge I-X.
+       Values from PERK_SPEC.md sections 3 and 7.
+
+       COMBAT MUSCULATURE USES OFFSETS, NOT FACTORS, AND THAT IS DELIBERATE.
+       MeleeDamageFactor has a base of 1.0, and RimWorld computes a stat as
+       (base + offsets) x factors. The spec's own worked example is "tier X is x3.2, and one
+       passive point makes it 3.3" - that only holds if both are offsets. As factors it would
+       be (1.0 + 0.1) x 3.2 = 3.52, which is not what was asked for. So each tier's offset is
+       (target - 1.0): tier X is +2.2, giving 1.0 + 2.2 = x3.2, and a passive point adds a
+       further +0.1 to reach x3.3 exactly. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_MuscleBase" Abstract="True">
+    <lane>Melee</lane>
+    <series>CoM_Melee_Musculature</series>
+    <costMode>ADOnly</costMode>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureI</defName>
+    <label>combat musculature I</label>
+    <description>Muscle recruitment is rebuilt around maximum output rather than the host's safety.\n\nMelee damage x1.1.</description>
+    <tier>1</tier>
+    <costAD>16</costAD>
+    <statOffsets><MeleeDamageFactor>0.1</MeleeDamageFactor></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureII</defName>
+    <label>combat musculature II</label>
+    <description>Melee damage x1.2 total.</description>
+    <tier>2</tier>
+    <costAD>24</costAD>
+    <statOffsets><MeleeDamageFactor>0.2</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureIII</defName>
+    <label>combat musculature III</label>
+    <description>Melee damage x1.3 total.</description>
+    <tier>3</tier>
+    <costAD>32</costAD>
+    <statOffsets><MeleeDamageFactor>0.3</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureIV</defName>
+    <label>combat musculature IV</label>
+    <description>Melee damage x1.5 total.</description>
+    <tier>4</tier>
+    <costAD>48</costAD>
+    <statOffsets><MeleeDamageFactor>0.5</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureV</defName>
+    <label>combat musculature V</label>
+    <description>Melee damage x1.7 total.</description>
+    <tier>5</tier>
+    <costAD>72</costAD>
+    <statOffsets><MeleeDamageFactor>0.7</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureVI</defName>
+    <label>combat musculature VI</label>
+    <description>Melee damage x2.0 total.</description>
+    <tier>6</tier>
+    <costAD>104</costAD>
+    <statOffsets><MeleeDamageFactor>1.0</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureVII</defName>
+    <label>combat musculature VII</label>
+    <description>Melee damage x2.4 total.</description>
+    <tier>7</tier>
+    <costAD>168</costAD>
+    <statOffsets><MeleeDamageFactor>1.4</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureVIII</defName>
+    <label>combat musculature VIII</label>
+    <description>Melee damage x2.7 total.</description>
+    <tier>8</tier>
+    <costAD>192</costAD>
+    <statOffsets><MeleeDamageFactor>1.7</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureIX</defName>
+    <label>combat musculature IX</label>
+    <description>Melee damage x2.9 total.</description>
+    <tier>9</tier>
+    <costAD>224</costAD>
+    <statOffsets><MeleeDamageFactor>1.9</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_MuscleBase">
+    <defName>CoM_CombatMusculatureX</defName>
+    <label>combat musculature X</label>
+    <description>Whatever the host used to be able to lift is no longer the relevant number.\n\nMelee damage x3.2 total.</description>
+    <tier>10</tier>
+    <costAD>272</costAD>
+    <statOffsets><MeleeDamageFactor>2.2</MeleeDamageFactor></statOffsets>
+    <prerequisites><li>CoM_CombatMusculatureIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- The melee passive point. This node used to hang off placeholder tier IX and capstone
+       nodes and grant +0.05 per level; both are gone. It is now the Combat Musculature
+       lane's single passive point at the +0.1 per level the spec asks for (PERK_SPEC S4,
+       resolved - there was one effect defined twice). -->
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_EndlessViolence</defName>
+    <label>endless violence</label>
+    <description>There is no longer a point at which the four are satisfied with how a body has been taken apart.\n\n+0.1 melee damage per level, added from the level count - not compounded. At tier X, one level takes x3.2 to x3.3.\n\nCost rises by 32 AD with each level already held.</description>
+    <lane>Melee</lane>
+    <tier>11</tier>
+    <repeatable>true</repeatable>
+    <costMode>ADOnly</costMode>
+    <costBase>192</costBase>
+    <costPerLevel>32</costPerLevel>
+    <statOffsetsPerLevel><MeleeDamageFactor>0.1</MeleeDamageFactor></statOffsetsPerLevel>
+    <prerequisites><li>CoM_CombatMusculatureX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <!-- MELEE DODGE I-X. MeleeDodgeChance has a base of 0 and displays as a percentage, so
+       these are plain offsets. -->
+
+  <CallOfMadness.CallOfMadnessPerkDef Name="CoM_DodgeBase" Abstract="True">
+    <lane>Melee</lane>
+    <series>CoM_Melee_Dodge</series>
+    <costMode>CIOnly</costMode>
+    <uiOrder>20</uiOrder>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeI</defName>
+    <label>anticipation I</label>
+    <description>Four sets of attention watch the same incoming blow.\n\nMelee dodge chance +2%.</description>
+    <tier>1</tier>
+    <costCI>2</costCI>
+    <statOffsets><MeleeDodgeChance>0.02</MeleeDodgeChance></statOffsets>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeII</defName>
+    <label>anticipation II</label>
+    <description>Melee dodge chance +4% total.</description>
+    <tier>2</tier>
+    <costCI>3</costCI>
+    <statOffsets><MeleeDodgeChance>0.04</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeIII</defName>
+    <label>anticipation III</label>
+    <description>Melee dodge chance +6% total.</description>
+    <tier>3</tier>
+    <costCI>4</costCI>
+    <statOffsets><MeleeDodgeChance>0.06</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeIV</defName>
+    <label>anticipation IV</label>
+    <description>Melee dodge chance +8% total.</description>
+    <tier>4</tier>
+    <costCI>6</costCI>
+    <statOffsets><MeleeDodgeChance>0.08</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeV</defName>
+    <label>anticipation V</label>
+    <description>Melee dodge chance +10% total.</description>
+    <tier>5</tier>
+    <costCI>9</costCI>
+    <statOffsets><MeleeDodgeChance>0.10</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeIV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeVI</defName>
+    <label>anticipation VI</label>
+    <description>Melee dodge chance +12% total.</description>
+    <tier>6</tier>
+    <costCI>13</costCI>
+    <statOffsets><MeleeDodgeChance>0.12</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeV</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeVII</defName>
+    <label>anticipation VII</label>
+    <description>Melee dodge chance +14% total.</description>
+    <tier>7</tier>
+    <costCI>21</costCI>
+    <statOffsets><MeleeDodgeChance>0.14</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeVI</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeVIII</defName>
+    <label>anticipation VIII</label>
+    <description>Melee dodge chance +16% total.</description>
+    <tier>8</tier>
+    <costCI>24</costCI>
+    <statOffsets><MeleeDodgeChance>0.16</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeVII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeIX</defName>
+    <label>anticipation IX</label>
+    <description>Melee dodge chance +18% total.</description>
+    <tier>9</tier>
+    <costCI>28</costCI>
+    <statOffsets><MeleeDodgeChance>0.18</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeVIII</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef ParentName="CoM_DodgeBase">
+    <defName>CoM_MeleeDodgeX</defName>
+    <label>anticipation X</label>
+    <description>The host stops being where the blow was aimed.\n\nMelee dodge chance +20% total.</description>
+    <tier>10</tier>
+    <costCI>34</costCI>
+    <statOffsets><MeleeDodgeChance>0.20</MeleeDodgeChance></statOffsets>
+    <prerequisites><li>CoM_MeleeDodgeIX</li></prerequisites>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+</Defs>
