@@ -17,7 +17,7 @@ public static class CoMDebugActions
 
 	private const int GenerationSampleSize = 300;
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(SpawnImplantItem), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void SpawnImplantItem()
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
@@ -31,7 +31,7 @@ public static class CoMDebugActions
 		}
 	}
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(DumpImplantState), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void DumpImplantState()
 	{
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
@@ -91,7 +91,7 @@ public static class CoMDebugActions
 		return text;
 	}
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(GrantPoints), actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void GrantPoints(Pawn pawn)
 	{
 		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
@@ -153,7 +153,7 @@ public static class CoMDebugActions
 		Report(comp, "stored " + comp.State.StoreReward(currency, amount, out var discarded) + ", discarded " + discarded);
 	}
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(SetTheFourLevel), actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void SetTheFourLevel(Pawn pawn)
 	{
 		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
@@ -178,7 +178,7 @@ public static class CoMDebugActions
 		Find.WindowStack.Add((Window)new Dialog_DebugOptionListLister((IEnumerable<DebugMenuOption>)list, "The Four level for " + ((Entity)pawn).LabelShort));
 	}
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(ToggleForceSurgeryFailure), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void ToggleForceSurgeryFailure()
 	{
 		ForceSurgeryFailure = !ForceSurgeryFailure;
@@ -187,7 +187,7 @@ public static class CoMDebugActions
 		Messages.Message("CoM force surgery failure: " + text, MessageTypeDefOf.NeutralEvent, false);
 	}
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(ToggleForceRareLoot), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void ToggleForceRareLoot()
 	{
 		RareImplantLoot.ChanceOverride = ((RareImplantLoot.ChanceOverride >= 0f) ? (-1f) : 1f);
@@ -196,7 +196,7 @@ public static class CoMDebugActions
 		Messages.Message("CoM force rare implant loot: " + text, MessageTypeDefOf.NeutralEvent, false);
 	}
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(ResetDiscoveryFlag), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void ResetDiscoveryFlag()
 	{
 		GameComponent_CallOfMadness current = GameComponent_CallOfMadness.Current;
@@ -210,7 +210,7 @@ public static class CoMDebugActions
 		Messages.Message("CoM: The Four discovery flag reset.", MessageTypeDefOf.NeutralEvent, false);
 	}
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(SampleKnifeBelievers), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void SampleKnifeBelievers()
 	{
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
@@ -306,7 +306,7 @@ public static class CoMDebugActions
 		Messages.Message(text, MessageTypeDefOf.NeutralEvent, false);
 	}
 
-	[DebugAction(/*Could not decode attribute arguments.*/)]
+	[DebugAction(Category, nameof(DumpMeleeTools), actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void DumpMeleeTools(Pawn pawn)
 	{
 		if (pawn == null)

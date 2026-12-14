@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Runtime.CompilerServices;
 using RimWorld;
 using Verse;
 
@@ -153,7 +151,7 @@ public class CallOfMadnessPerkDef : Def
 
 	public override IEnumerable<string> ConfigErrors()
 	{
-		foreach (string item in _003C_003En__0())
+		foreach (string item in base.ConfigErrors())
 		{
 			yield return item;
 		}
@@ -240,10 +238,4 @@ public class CallOfMadnessPerkDef : Def
 		}
 	}
 
-	[CompilerGenerated]
-	[DebuggerHidden]
-	private IEnumerable<string> _003C_003En__0()
-	{
-		return ((Def)this).ConfigErrors();
-	}
 }

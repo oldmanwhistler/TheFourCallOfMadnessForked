@@ -8,7 +8,7 @@ public class CallOfMadnessSettings : ModSettings
 
 	public override void ExposeData()
 	{
-		((ModSettings)this).ExposeData();
+		base.ExposeData();
 		Scribe_Values.Look<bool>(ref enableTheFour, "enableTheFour", true, false);
 	}
 }

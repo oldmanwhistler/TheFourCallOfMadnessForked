@@ -51,6 +51,14 @@ public class Window_CallOfMadnessPerks : Window
 	{
 		this.pawn = pawn;
 		this.comp = comp;
+		CollapsedLanes.Clear();
+		foreach (CallOfMadnessPerkDef perk in PerkPurchaseEngine.AllPerks())
+		{
+			if (perk.lane != null)
+			{
+				CollapsedLanes.Add(perk.lane);
+			}
+		}
 		base.doCloseX = true;
 		base.forcePause = true;
 		base.absorbInputAroundWindow = true;

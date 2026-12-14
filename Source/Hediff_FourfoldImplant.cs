@@ -30,7 +30,7 @@ public class Hediff_FourfoldImplant : Hediff_Implant
 
 	private HediffStage BuildStage()
 	{
-		HediffStage curStage = ((Hediff)this).CurStage;
+		HediffStage curStage = base.CurStage;
 		HediffStage val = CloneStage(curStage);
 		HediffComp_FourfoldImplant hediffComp_FourfoldImplant = HediffUtility.TryGetComp<HediffComp_FourfoldImplant>((Hediff)(object)this);
 		if (hediffComp_FourfoldImplant == null)

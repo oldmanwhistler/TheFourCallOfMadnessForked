@@ -71,7 +71,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 
 	public override void CompPostMake()
 	{
-		((HediffComp)this).CompPostMake();
+		base.CompPostMake();
 		if (state == null)
 		{
 			state = FourfoldImplantState.NewFactoryState();
@@ -81,7 +81,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 
 	public override void Notify_KilledPawn(Pawn victim, DamageInfo? dinfo)
 	{
-		((HediffComp)this).Notify_KilledPawn(victim, dinfo);
+		base.Notify_KilledPawn(victim, dinfo);
 		if (victim == null || victim == ((HediffComp)this).Pawn)
 		{
 			return;
@@ -149,7 +149,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 	{
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Invalid comparison between Unknown and I4
-		((HediffComp)this).CompExposeData();
+		base.CompExposeData();
 		Scribe_Deep.Look<FourfoldImplantState>(ref state, "comState", Array.Empty<object>());
 		if ((int)Scribe.mode == 4 && state == null)
 		{
@@ -168,7 +168,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 		{
 			defaultLabel = "Fourfold implant",
 			defaultDesc = "Review the implant's archive and purchase adaptations.\n\n" + State.SummaryLine(),
-			icon = (Texture)(object)ContentFinder<Texture2D>.Get("UI/Commands/DesirePower", false),
+			icon = (Texture)(object)ContentFinder<Texture2D>.Get("UI/TheFour/PurchasePerks", false),
 			action = () =>
 			{
 				Find.WindowStack.Add((Window)(object)new Window_CallOfMadnessPerks(pawn, this));

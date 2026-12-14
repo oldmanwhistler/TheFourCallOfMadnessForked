@@ -26,7 +26,7 @@ public class CompFourfoldImplantState : ThingComp
 
 	public override void PostPostMake()
 	{
-		((ThingComp)this).PostPostMake();
+		base.PostPostMake();
 		if (state == null)
 		{
 			state = FourfoldImplantState.NewFactoryState();
@@ -37,7 +37,7 @@ public class CompFourfoldImplantState : ThingComp
 	{
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Invalid comparison between Unknown and I4
-		((ThingComp)this).PostExposeData();
+		base.PostExposeData();
 		Scribe_Deep.Look<FourfoldImplantState>(ref state, "comState", Array.Empty<object>());
 		if ((int)Scribe.mode == 4 && state == null)
 		{

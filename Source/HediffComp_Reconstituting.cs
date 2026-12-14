@@ -38,7 +38,7 @@ public class HediffComp_Reconstituting : HediffComp
 
 	public override void CompPostTick(ref float severityAdjustment)
 	{
-		((HediffComp)this).CompPostTick(ref severityAdjustment);
+		base.CompPostTick(ref severityAdjustment);
 		Pawn pawn = ((HediffComp)this).Pawn;
 		if (pawn == null || pawn.Dead || pawn.health == null || pawn.health.hediffSet == null)
 		{
@@ -103,7 +103,7 @@ public class HediffComp_Reconstituting : HediffComp
 
 	public override void CompExposeData()
 	{
-		((HediffComp)this).CompExposeData();
+		base.CompExposeData();
 		Scribe_Values.Look<float>(ref heldFoodLevel, "heldFoodLevel", -1f, false);
 		Scribe_Values.Look<int>(ref ticksRemaining, "ticksRemaining", -1, false);
 		Scribe_Values.Look<bool>(ref finishQueued, "finishQueued", false, false);

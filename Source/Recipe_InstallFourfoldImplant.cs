@@ -31,7 +31,7 @@ public class Recipe_InstallFourfoldImplant : Recipe_InstallImplant
 			return;
 		}
 		FourfoldImplantState fourfoldImplantState = ImplantTransfer.FindImplantIngredient(ingredients)?.State;
-		((Recipe_InstallImplant)this).ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
+		base.ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
 		HediffComp_FourfoldImplant hediffComp_FourfoldImplant = ImplantTransfer.FindImplantComp(pawn);
 		if (hediffComp_FourfoldImplant == null)
 		{

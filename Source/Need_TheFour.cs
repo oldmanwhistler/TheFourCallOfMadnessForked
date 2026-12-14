@@ -161,7 +161,7 @@ public class Need_TheFour(Pawn pawn) : Need(pawn)
 
 	public override void ExposeData()
 	{
-		((Need)this).ExposeData();
+		base.ExposeData();
 		Scribe_Values.Look<int>(ref lastDecayTick, "lastDecayTick", -1, false);
 	}
 }
