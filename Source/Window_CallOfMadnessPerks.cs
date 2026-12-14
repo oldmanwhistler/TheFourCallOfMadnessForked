@@ -250,6 +250,7 @@ public class Window_CallOfMadnessPerks : Window
 		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
 		List<CallOfMadnessPerkDef> list = new List<CallOfMadnessPerkDef>(PerkPurchaseEngine.AllPerks());
+		list.RemoveAll(perk => HasMissingPrerequisite(perk, state));
 		list.Sort(ComparePerks);
 		if (list.Count == 0)
 		{
@@ -291,6 +292,23 @@ public class Window_CallOfMadnessPerks : Window
 			}
 		}
 		Widgets.EndScrollView();
+	}
+
+	private static bool HasMissingPrerequisite(CallOfMadnessPerkDef perk, FourfoldImplantState state)
+	{
+		if (perk.prerequisites == null)
+		{
+			return false;
+		}
+		for (int i = 0; i < perk.prerequisites.Count; i++)
+		{
+			CallOfMadnessPerkDef prerequisite = perk.prerequisites[i];
+			if (prerequisite != null && state.FindPerkRecord(((Def)prerequisite).defName) == null)
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static int ComparePerks(CallOfMadnessPerkDef a, CallOfMadnessPerkDef b)
