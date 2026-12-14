@@ -13,7 +13,7 @@
        the top of the shared curve for that reason. -->
 
   <CallOfMadness.CallOfMadnessPerkDef Name="CoM_OutgoingBase" Abstract="True">
-    <lane>Combat</lane>
+    <lane>Attack</lane>
     <series>CoM_Combat_Outgoing</series>
     <costMode>ADOnly</costMode>
   </CallOfMadness.CallOfMadnessPerkDef>
@@ -121,7 +121,7 @@
     <defName>CoM_EndlessIntent</defName>
     <label>endless intent</label>
     <description>+0.05 to the damage multiplier per level, added from the level count. At tier X, three levels take x2.2 to x2.35.\n\nCost rises by 32 AD with each level already held.</description>
-    <lane>Combat</lane>
+    <lane>Attack</lane>
     <tier>11</tier>
     <repeatable>true</repeatable>
     <costMode>ADOnly</costMode>
