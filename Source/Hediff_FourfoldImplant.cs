@@ -54,8 +54,6 @@ public class Hediff_FourfoldImplant : Hediff_Implant
 
 	private static HediffStage CloneStage(HediffStage source)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Expected Obj, but got Unknown
 		HediffStage val = new HediffStage();
 		if (source == null)
 		{

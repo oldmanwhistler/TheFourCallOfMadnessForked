@@ -11,7 +11,6 @@ public static class Patch_Thing_TakeDamage_OutgoingDamage
 
 	public static void Prefix(Thing __instance, ref DamageInfo dinfo)
 	{
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		if (!(__instance is Pawn))
 		{
 			return;
@@ -48,9 +47,6 @@ public static class Patch_Thing_TakeDamage_OutgoingDamage
 
 	private static void ApplyArmorPenetration(ref DamageInfo dinfo, float bonus)
 	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		if (!(ArmorPenetrationField == null))
 		{
 			object obj = dinfo;

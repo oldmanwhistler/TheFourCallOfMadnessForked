@@ -35,8 +35,6 @@ public class CompFourfoldImplantState : ThingComp
 
 	public override void PostExposeData()
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Invalid comparison between Unknown and I4
 		base.PostExposeData();
 		Scribe_Deep.Look<FourfoldImplantState>(ref state, "comState", Array.Empty<object>());
 		if ((int)Scribe.mode == 4 && state == null)

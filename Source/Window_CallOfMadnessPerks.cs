@@ -41,7 +41,6 @@ public class Window_CallOfMadnessPerks : Window
 	{
 		get
 		{
-			//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 			return new Vector2(920f, 740f);
 		}
 	}
@@ -67,16 +66,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	public override void DoWindowContents(Rect inRect)
 	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
 		if (comp == null)
 		{
 			((Window)this).Close(true);
@@ -109,13 +98,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawTabs(Rect rect)
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
 		float num = (rect.width - 6f) / 2f;
 		GUI.color = (showingSummary ? Color.gray : Color.white);
 		if (Widgets.ButtonText(new Rect(rect.x, rect.y, num, rect.height), "Perks", true, true, true, null))
@@ -132,24 +114,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawSummary(Rect outRect)
 	{
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0205: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0274: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0399: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
 		PerkAggregates aggregates = comp.Aggregates;
 		List<string> list = new List<string>();
 		AddScalar(list, "Cortical imprints per kill", aggregates.CiRewardFactor);
@@ -222,9 +186,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawBalances(Rect rect, FourfoldImplantState state)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		Widgets.Label(rect, "Cortical imprints " + FormatBalance(state.corticalImprints, state.ciCapacity) + "        Adaptive data " + FormatBalance(state.adaptiveData, state.adCapacity));
 		if (state.corticalImprints > state.ciCapacity || state.adaptiveData > state.adCapacity)
 		{
@@ -243,12 +204,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawPerkList(Rect outRect, FourfoldImplantState state, bool canTransact)
 	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
 		List<CallOfMadnessPerkDef> list = new List<CallOfMadnessPerkDef>(PerkPurchaseEngine.AllPerks());
 		list.RemoveAll(perk => HasMissingPrerequisite(perk, state));
 		list.Sort(ComparePerks);
@@ -336,13 +291,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawLaneHeader(Rect rect, string lane, List<CallOfMadnessPerkDef> perks, FourfoldImplantState state)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = IsCollapsed(lane);
 		Widgets.DrawMenuSection(rect);
 		if (Mouse.IsOver(rect))
@@ -382,27 +330,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawPerkRow(Rect rect, CallOfMadnessPerkDef perk, FourfoldImplantState state, bool canTransact)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
 		if (perk.repeatable)
 		{
 			DrawMasteryRow(rect, perk, state, canTransact);
@@ -458,11 +385,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawRemoveBlock(Rect rect, CallOfMadnessPerkDef perk)
 	{
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = PerkRemoval.CanRemove(pawn, comp, perk, out var fee, out var currency, out var why);
 		Rect val = new Rect(rect.xMax - 66f - 8f, rect.y + 12f, 66f, 32f);
 		string text = (flag ? ("-" + fee + ((currency == ImplantCurrency.CorticalImprints) ? " CI" : " AD")) : "Remove");
@@ -481,13 +403,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawBuyBlock(Rect rect, CallOfMadnessPerkDef perk, bool inherent)
 	{
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
 		float num = rect.y + 12f;
 		float num2 = rect.xMax - 8f;
 		Text.Font = (GameFont)0;
@@ -520,12 +435,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawCurrencyButton(Rect rect, CallOfMadnessPerkDef perk, ImplantCurrency payWith, string label)
 	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 		PerkPurchaseCheck perkPurchaseCheck = PerkPurchaseEngine.CanPurchase(pawn, comp, perk, payWith);
 		if (!perkPurchaseCheck.allowed)
 		{
@@ -545,25 +454,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawMasteryRow(Rect rect, CallOfMadnessPerkDef mastery, FourfoldImplantState state, bool canTransact)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0201: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0232: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023b: Unknown result type (might be due to invalid IL or missing references)
 		if (Mouse.IsOver(rect))
 		{
 			Widgets.DrawHighlight(rect);
@@ -606,8 +496,6 @@ public class Window_CallOfMadnessPerks : Window
 
 	private static Color BlockColor(PerkBlockReason reason)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		if (reason != PerkBlockReason.ArchiveCapacityCI && reason != PerkBlockReason.ArchiveCapacityAD && reason != PerkBlockReason.CombatLock)
 		{
 			return ColorLibrary.Grey;

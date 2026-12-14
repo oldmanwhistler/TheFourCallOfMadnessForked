@@ -19,8 +19,6 @@ public static class PerkRemoval
 
 	public static bool CanRemove(Pawn pawn, HediffComp_FourfoldImplant comp, CallOfMadnessPerkDef perk, out int fee, out ImplantCurrency currency, out string why)
 	{
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		fee = 0;
 		currency = ImplantCurrency.CorticalImprints;
 		why = null;
@@ -84,8 +82,6 @@ public static class PerkRemoval
 
 	public static bool TryRemove(Pawn pawn, HediffComp_FourfoldImplant comp, CallOfMadnessPerkDef perk)
 	{
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
 		if (!CanRemove(pawn, comp, perk, out var fee, out var currency, out var why))
 		{
 			Messages.Message(why, (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.RejectInput, false);

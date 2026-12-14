@@ -20,9 +20,6 @@ public static class CoMDebugActions
 	[DebugAction(Category, nameof(SpawnImplantItem), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void SpawnImplantItem()
 	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		Map currentMap = Find.CurrentMap;
 		if (currentMap != null)
 		{
@@ -34,7 +31,6 @@ public static class CoMDebugActions
 	[DebugAction(Category, nameof(DumpImplantState), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void DumpImplantState()
 	{
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		Map currentMap = Find.CurrentMap;
 		if (currentMap == null)
 		{
@@ -94,12 +90,6 @@ public static class CoMDebugActions
 	[DebugAction(Category, nameof(GrantPoints), actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void GrantPoints(Pawn pawn)
 	{
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Expected Obj, but got Unknown
 		HediffComp_FourfoldImplant comp = RequireImplant(pawn);
 		if (comp == null)
 		{
@@ -156,9 +146,6 @@ public static class CoMDebugActions
 	[DebugAction(Category, nameof(SetTheFourLevel), actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void SetTheFourLevel(Pawn pawn)
 	{
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Expected Obj, but got Unknown
 		HediffComp_FourfoldImplant comp = RequireImplant(pawn);
 		if (comp == null)
 		{
@@ -213,11 +200,6 @@ public static class CoMDebugActions
 	[DebugAction(Category, nameof(SampleKnifeBelievers), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void SampleKnifeBelievers()
 	{
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Invalid comparison between Unknown and I4
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
 		PawnKindDef coM_KnifeBeliever = CoM_PawnKindDefOf.CoM_KnifeBeliever;
 		Faction val = ((Find.FactionManager == null) ? null : Find.FactionManager.FirstFactionOfDef(CoM_FactionDefOf.CoM_KnifeBelievers));
 		int num = 0;

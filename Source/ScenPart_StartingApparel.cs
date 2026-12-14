@@ -17,8 +17,6 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 
 	public override void ExposeData()
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Invalid comparison between Unknown and I4
 		base.ExposeData();
 		Scribe_Collections.Look<ThingDef>(ref apparel, "apparel", (LookMode)4, Array.Empty<object>());
 		Scribe_Defs.Look<ThingDef>(ref stuff, "stuff");
@@ -49,10 +47,6 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 
 	private Apparel MakeOne(ThingDef def)
 	{
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Expected I4, but got Unknown
-		//IL_0063: Expected I4, but got Unknown
 		if (def == null)
 		{
 			return null;
@@ -96,6 +90,5 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 
 	public ScenPart_StartingApparel()
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

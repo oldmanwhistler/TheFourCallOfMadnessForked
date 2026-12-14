@@ -19,7 +19,6 @@ public static class Patch_Caravan_CostToMove_SureFooting
 {
 	public static void Postfix(Caravan caravan, PlanetTile end, int? ticksAbs, ref int __result)
 	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
 		if (caravan != null && __result > 1 && AnyMemberIgnoresTerrain(caravan))
 		{
 			float num = WorldPathGrid.CalculatedMovementDifficultyAt(end, false, ticksAbs, (StringBuilder)null);

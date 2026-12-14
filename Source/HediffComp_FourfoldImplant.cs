@@ -147,8 +147,6 @@ public class HediffComp_FourfoldImplant : HediffComp
 
 	public override void CompExposeData()
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Invalid comparison between Unknown and I4
 		base.CompExposeData();
 		Scribe_Deep.Look<FourfoldImplantState>(ref state, "comState", Array.Empty<object>());
 		if ((int)Scribe.mode == 4 && state == null)

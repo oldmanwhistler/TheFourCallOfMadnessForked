@@ -35,8 +35,6 @@ public static class Patch_PawnGenerator_KnifeBeliever
 
 	private static void ApplyBodyType(Pawn pawn)
 	{
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Invalid comparison between Unknown and I4
 		if (pawn.story != null)
 		{
 			BodyTypeDef bodyType = pawn.story.bodyType;
@@ -49,7 +47,6 @@ public static class Patch_PawnGenerator_KnifeBeliever
 
 	private static void ApplyMeleePassion(Pawn pawn)
 	{
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		if (pawn.skills != null && Rand.Chance(0.65f))
 		{
 			SkillRecord skill = pawn.skills.GetSkill(SkillDefOf.Melee);
@@ -62,7 +59,6 @@ public static class Patch_PawnGenerator_KnifeBeliever
 
 	private static void ForceMajorMeleePassion(Pawn pawn)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		if (pawn.skills != null)
 		{
 			SkillRecord skill = pawn.skills.GetSkill(SkillDefOf.Melee);
@@ -112,8 +108,6 @@ public static class Patch_PawnGenerator_KnifeBeliever
 
 	private static bool TryGrantTrait(Pawn pawn, TraitDef def, int degree)
 	{
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Expected Obj, but got Unknown
 		if (def == null || pawn.story.traits.HasTrait(def, degree))
 		{
 			return false;

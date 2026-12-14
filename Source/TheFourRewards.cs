@@ -7,10 +7,6 @@ public static class TheFourRewards
 {
 	public static bool IsCloseRange(Pawn host, Pawn victim)
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		if (host == null || victim == null)
 		{
 			return false;

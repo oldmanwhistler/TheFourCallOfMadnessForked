@@ -77,8 +77,6 @@ public static class ImplantTransfer
 
 	private static void RemoveGrantedTraits(Pawn pawn, FourfoldImplantState state)
 	{
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Expected Obj, but got Unknown
 		if (state.grantedTraitDefNames == null || state.grantedTraitDefNames.Count == 0)
 		{
 			return;
@@ -135,7 +133,6 @@ public static class ImplantTransfer
 
 	public static bool TryPlaceImplantNear(Pawn pawn, Thing implant)
 	{
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		Map mapHeld = ((Thing)pawn).MapHeld;
 		if (mapHeld != null)
 		{

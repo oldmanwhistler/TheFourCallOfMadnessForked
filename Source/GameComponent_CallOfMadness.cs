@@ -102,8 +102,6 @@ public class GameComponent_CallOfMadness(Game game) : GameComponent
 
 	public override void ExposeData()
 	{
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Invalid comparison between Unknown and I4
 		base.ExposeData();
 		Scribe_Collections.Look<int, int>(ref creditedDeaths, "creditedDeaths", (LookMode)1, (LookMode)1);
 		Scribe_Values.Look<bool>(ref theFourDiscovered, "theFourDiscovered", false, false);

@@ -74,8 +74,6 @@ public class PerkAggregates
 
 	public List<PawnCapacityModifier> BuildCapModList()
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Expected Obj, but got Unknown
 		List<PawnCapacityModifier> list = new List<PawnCapacityModifier>(capacityOffsets.Count);
 		foreach (KeyValuePair<PawnCapacityDef, float> capacityOffset in capacityOffsets)
 		{
@@ -101,8 +99,6 @@ public class PerkAggregates
 
 	private static List<StatModifier> ToModifierList(Dictionary<StatDef, float> source)
 	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Expected Obj, but got Unknown
 		List<StatModifier> list = new List<StatModifier>(source.Count);
 		foreach (KeyValuePair<StatDef, float> item in source)
 		{

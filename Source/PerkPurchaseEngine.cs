@@ -92,8 +92,6 @@ public static class PerkPurchaseEngine
 
 	public static PerkPurchaseCheck CanPurchase(Pawn pawn, HediffComp_FourfoldImplant comp, CallOfMadnessPerkDef perk, ImplantCurrency payWith)
 	{
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
 		if (comp == null || perk == null)
 		{
 			return PerkPurchaseCheck.Blocked(PerkBlockReason.NoImplant, null);
@@ -171,8 +169,6 @@ public static class PerkPurchaseEngine
 
 	public static bool TryPurchase(Pawn pawn, HediffComp_FourfoldImplant comp, CallOfMadnessPerkDef perk, ImplantCurrency payWith)
 	{
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e1: Expected Obj, but got Unknown
 		PerkPurchaseCheck perkPurchaseCheck = CanPurchase(pawn, comp, perk, payWith);
 		if (!perkPurchaseCheck.allowed)
 		{
@@ -366,7 +362,6 @@ public static class PerkPurchaseEngine
 
 	public static PerkPurchaseCheck CanPurchaseMasteryLevel(Pawn pawn, HediffComp_FourfoldImplant comp, CallOfMadnessPerkDef mastery)
 	{
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		if (comp == null || mastery == null || !mastery.repeatable)
 		{
 			return PerkPurchaseCheck.Blocked(PerkBlockReason.NoImplant, null);

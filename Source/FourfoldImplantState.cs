@@ -320,8 +320,6 @@ public class FourfoldImplantState : IExposable
 
 	public void ExposeData()
 	{
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0143: Invalid comparison between Unknown and I4
 		Scribe_Values.Look<int>(ref dataVersion, "dataVersion", 4, false);
 		Scribe_Values.Look<int>(ref implantId, "implantId", 0, false);
 		Scribe_Values.Look<int>(ref corticalImprints, "corticalImprints", 0, false);

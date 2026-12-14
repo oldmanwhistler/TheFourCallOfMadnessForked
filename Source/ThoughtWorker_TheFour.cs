@@ -7,11 +7,6 @@ public class ThoughtWorker_TheFour : ThoughtWorker
 {
 	protected override ThoughtState CurrentStateInternal(Pawn p)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		if (!CallOfMadnessMod.TheFourEnabled)
 		{
 			return ThoughtState.Inactive;

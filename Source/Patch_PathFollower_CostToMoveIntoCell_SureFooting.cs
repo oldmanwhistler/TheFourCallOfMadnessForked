@@ -14,10 +14,6 @@ public static class Patch_PathFollower_CostToMoveIntoCell_SureFooting
 {
 	public static void Postfix(Pawn pawn, IntVec3 c, ref float __result)
 	{
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		if (pawn == null || ((Thing)pawn).Map == null)
 		{
 			return;

@@ -16,8 +16,6 @@ public static class CoMHarmony
 
 	static CoMHarmony()
 	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		Harmony val = new Harmony("taokanong.callofmadness");
 		val.PatchAll(Assembly.GetExecutingAssembly());
 		int num = 0;
