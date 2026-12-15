@@ -5,10 +5,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.1.0] - FIXME
 
-- Updated to RimWorld 1.7
-- Added custom icons
-- Reorganized perk purchase menu
+- Updated to RimWorld 1.7.
+- Added custom icons.
+- Reorganized perk purchase menu.
+- Disable perk purchase icon while drafted.
 
 ## [1.0.0] - 2026/08/11
 
-- Initial version for 1.6
+- 1.6 versions.

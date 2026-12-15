@@ -162,16 +162,24 @@ public class HediffComp_FourfoldImplant : HediffComp
 		{
 			yield break;
 		}
-		yield return new Command_Action
+		Command_Action purchaseGizmo = new Command_Action
         {
             defaultLabel = "Fourfold implant",
             defaultDesc = "Review the implant's archive and purchase adaptations.\n\n" + State.SummaryLine(),
             icon = (Texture)(object)ContentFinder<Texture2D>.Get("UI/TheFour/PurchasePerks", false),
             action = () =>
             {
-                Find.WindowStack.Add((Window)(object)new Window_CallOfMadnessPerks(pawn, this));
+                if (!pawn.Drafted)
+                {
+                    Find.WindowStack.Add((Window)(object)new Window_CallOfMadnessPerks(pawn, this));
+                }
             }
         };
+        if (pawn.Drafted)
+        {
+            purchaseGizmo.Disable("Cannot purchase perks while drafted.");
+        }
+        yield return purchaseGizmo;
 		if (DebugSettings.ShowDevGizmos)
 		{
 			yield return new Command_Action
