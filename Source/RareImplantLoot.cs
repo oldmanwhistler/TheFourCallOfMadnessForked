@@ -25,7 +25,7 @@ public static class RareImplantLoot
 	{
 		if (Rand.Chance(CurrentChance))
 		{
-			outThings.Add(ThingMaker.MakeThing(CoM_ThingDefOf.CoM_FourfoldCorticalImplant, (ThingDef)null));
+			outThings.Add(ThingMaker.MakeThing(CoM_ThingDefOf.CoM_FourfoldCorticalImplant, null));
 			CoMLog.Msg("Rare loot roll succeeded: a fourfold cortical implant was generated.");
 		}
 	}

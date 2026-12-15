@@ -20,7 +20,7 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 		base.ExposeData();
 		Scribe_Collections.Look<ThingDef>(ref apparel, "apparel", (LookMode)4, Array.Empty<object>());
 		Scribe_Defs.Look<ThingDef>(ref stuff, "stuff");
-		Scribe_Values.Look<QualityCategory>(ref minQuality, "minQuality", (QualityCategory)0, false);
+		Scribe_Values.Look<QualityCategory>(ref minQuality, "minQuality", 0, false);
 		Scribe_Values.Look<QualityCategory>(ref maxQuality, "maxQuality", (QualityCategory)1, false);
 		if ((int)Scribe.mode == 4 && apparel == null)
 		{
@@ -34,7 +34,7 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 		{
 			return;
 		}
-		pawn.apparel.DestroyAll((DestroyMode)0);
+		pawn.apparel.DestroyAll(0);
 		for (int i = 0; i < apparel.Count; i++)
 		{
 			Apparel val = MakeOne(apparel[i]);
@@ -51,12 +51,12 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 		{
 			return null;
 		}
-		ThingDef val = (((BuildableDef)def).MadeFromStuff ? (stuff ?? GenStuff.DefaultStuffFor((BuildableDef)(object)def)) : null);
+		ThingDef val = (def.MadeFromStuff ? (stuff ?? GenStuff.DefaultStuffFor((BuildableDef)(object)def)) : null);
 		Thing val2 = ThingMaker.MakeThing(def, val);
 		Apparel val3 = (Apparel)(object)((val2 is Apparel) ? val2 : null);
 		if (val3 == null)
 		{
-			CoMLog.Warn(((Def)def).defName + " is listed as scenario apparel but is not Apparel.");
+			CoMLog.Warn(def.defName + " is listed as scenario apparel but is not Apparel.");
 			return null;
 		}
 		CompQuality val4 = ThingCompUtility.TryGetComp<CompQuality>((Thing)(object)val3);
@@ -70,7 +70,7 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 
 	public override string Summary(Scenario scen)
 	{
-		return "Starting colonists wear only what the four left them: " + ((stuff != null) ? (((Def)stuff).label + " ") : "") + GenText.ToCommaList(ApparelLabels(), true, false) + ", of poor quality at best.";
+		return "Starting colonists wear only what the four left them: " + ((stuff != null) ? (stuff.label + " ") : "") + GenText.ToCommaList(ApparelLabels(), true, false) + ", of poor quality at best.";
 	}
 
 	private IEnumerable<string> ApparelLabels()
@@ -83,7 +83,7 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 		{
 			if (apparel[i] != null)
 			{
-				yield return ((Def)apparel[i]).label;
+				yield return apparel[i].label;
 			}
 		}
 	}

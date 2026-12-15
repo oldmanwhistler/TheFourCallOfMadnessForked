@@ -166,7 +166,7 @@ public class PerkAggregates
 				list.Add(namedSilentFail);
 				list2.Add(new PerkEffectKey
 				{
-					defName = ((Def)namedSilentFail).defName,
+					defName = namedSilentFail.defName,
 					series = namedSilentFail.series,
 					tier = namedSilentFail.tier,
 					additive = namedSilentFail.additive

@@ -14,14 +14,14 @@ public static class Patch_PathFollower_CostToMoveIntoCell_SureFooting
 {
 	public static void Postfix(Pawn pawn, IntVec3 c, ref float __result)
 	{
-		if (pawn == null || ((Thing)pawn).Map == null)
+		if (pawn == null || pawn.Map == null)
 		{
 			return;
 		}
 		PerkAggregates perkAggregates = ImplantTransfer.AggregatesFor(pawn);
 		if (perkAggregates != null && perkAggregates.IgnoresTerrainPenalty)
 		{
-			float num = ((c.x != ((Thing)pawn).Position.x && c.z != ((Thing)pawn).Position.z) ? pawn.TicksPerMoveDiagonal : pawn.TicksPerMoveCardinal);
+			float num = ((c.x != pawn.Position.x && c.z != pawn.Position.z) ? pawn.TicksPerMoveDiagonal : pawn.TicksPerMoveCardinal);
 			if (__result > num)
 			{
 				__result = num;

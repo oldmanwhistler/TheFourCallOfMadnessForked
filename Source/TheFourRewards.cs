@@ -11,13 +11,13 @@ public static class TheFourRewards
 		{
 			return false;
 		}
-		Map mapHeld = ((Thing)host).MapHeld;
-		Map mapHeld2 = ((Thing)victim).MapHeld;
+		Map mapHeld = host.MapHeld;
+		Map mapHeld2 = victim.MapHeld;
 		if (mapHeld == null || mapHeld2 == null || mapHeld != mapHeld2)
 		{
 			return false;
 		}
-		IntVec3 val = ((Thing)host).PositionHeld - ((Thing)victim).PositionHeld;
+		IntVec3 val = host.PositionHeld - victim.PositionHeld;
 		return val.LengthHorizontalSquared <= 25;
 	}
 

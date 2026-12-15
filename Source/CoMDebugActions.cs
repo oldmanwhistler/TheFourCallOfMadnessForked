@@ -23,8 +23,8 @@ public static class CoMDebugActions
 		Map currentMap = Find.CurrentMap;
 		if (currentMap != null)
 		{
-			GenSpawn.Spawn(ThingMaker.MakeThing(CoM_ThingDefOf.CoM_FourfoldCorticalImplant, (ThingDef)null), UI.MouseCell(), currentMap, (WipeMode)0);
-			CoMLog.Msg("Spawned a factory-new implant at " + ((object)UI.MouseCell()/*cast due to constrained. prefix*/).ToString() + ".");
+			GenSpawn.Spawn(ThingMaker.MakeThing(CoM_ThingDefOf.CoM_FourfoldCorticalImplant, null), UI.MouseCell(), currentMap, 0);
+			CoMLog.Msg("Spawned a factory-new implant at " + UI.MouseCell()/*cast due to constrained. prefix*/.ToString() + ".");
 		}
 	}
 
@@ -47,7 +47,7 @@ public static class CoMDebugActions
 				HediffComp_FourfoldImplant hediffComp_FourfoldImplant = ImplantTransfer.FindImplantComp(val2);
 				if (hediffComp_FourfoldImplant != null)
 				{
-					CoMLog.Msg("INSTALLED in " + ((Entity)val2).LabelShort + "\n" + Describe(hediffComp_FourfoldImplant.State));
+					CoMLog.Msg("INSTALLED in " + val2.LabelShort + "\n" + Describe(hediffComp_FourfoldImplant.State));
 					num++;
 				}
 			}
@@ -56,7 +56,7 @@ public static class CoMDebugActions
 				CompFourfoldImplantState compFourfoldImplantState = ThingCompUtility.TryGetComp<CompFourfoldImplantState>(thingList[i]);
 				if (compFourfoldImplantState != null)
 				{
-					CoMLog.Msg("ITEM " + ((Entity)thingList[i]).LabelCap + "\n" + Describe(compFourfoldImplantState.State));
+					CoMLog.Msg("ITEM " + thingList[i].LabelCap + "\n" + Describe(compFourfoldImplantState.State));
 					num++;
 				}
 			}
@@ -100,26 +100,26 @@ public static class CoMDebugActions
 		for (int i = 0; i < array.Length; i++)
 		{
 			int amount = array[i];
-			list.Add(new DebugMenuOption("+" + amount + " CI (capacity-limited)", (DebugMenuOptionMode)0, (Action)(() =>
-			{
-				GrantThrough(comp, ImplantCurrency.CorticalImprints, amount);
-			})));
-			list.Add(new DebugMenuOption("+" + amount + " AD (capacity-limited)", (DebugMenuOptionMode)0, (Action)(() =>
-			{
-				GrantThrough(comp, ImplantCurrency.AdaptiveData, amount);
-			})));
+			list.Add(new DebugMenuOption("+" + amount + " CI (capacity-limited)", 0, () =>
+            {
+                GrantThrough(comp, ImplantCurrency.CorticalImprints, amount);
+            }));
+			list.Add(new DebugMenuOption("+" + amount + " AD (capacity-limited)", 0, () =>
+            {
+                GrantThrough(comp, ImplantCurrency.AdaptiveData, amount);
+            }));
 		}
-		list.Add(new DebugMenuOption("+28 CI as a REFUND (ignores capacity -> overflow)", (DebugMenuOptionMode)0, (Action)(() =>
-		{
-			comp.State.RefundIgnoringCapacity(28, 0);
-			Report(comp, "refunded 28 CI ignoring capacity");
-		})));
-		list.Add(new DebugMenuOption("set CI and AD to 0", (DebugMenuOptionMode)0, (Action)(() =>
-		{
-			comp.State.Spend(comp.State.corticalImprints, comp.State.adaptiveData);
-			Report(comp, "cleared balances");
-		})));
-		Find.WindowStack.Add((Window)new Dialog_DebugOptionListLister((IEnumerable<DebugMenuOption>)list, "Grant points to " + ((Entity)pawn).LabelShort));
+		list.Add(new DebugMenuOption("+28 CI as a REFUND (ignores capacity -> overflow)", 0, () =>
+        {
+            comp.State.RefundIgnoringCapacity(28, 0);
+            Report(comp, "refunded 28 CI ignoring capacity");
+        }));
+		list.Add(new DebugMenuOption("set CI and AD to 0", 0, () =>
+        {
+            comp.State.Spend(comp.State.corticalImprints, comp.State.adaptiveData);
+            Report(comp, "cleared balances");
+        }));
+		Find.WindowStack.Add(new Dialog_DebugOptionListLister(list, "Grant points to " + pawn.LabelShort));
 	}
 
 	public static void DevGrantBothCurrencies(HediffComp_FourfoldImplant comp, int amount)
@@ -134,7 +134,7 @@ public static class CoMDebugActions
 				text += "\n\nOver capacity. These points are spendable, but a perk still needs capacity at least equal to its cost - buy Expanded Archive to raise it.";
 			}
 			CoMLog.Msg(text);
-			Messages.Message(text, (LookTargets)(Thing)(object)((HediffComp)comp).Pawn, MessageTypeDefOf.NeutralEvent, false);
+			Messages.Message(text, (LookTargets)(Thing)(object)comp.Pawn, MessageTypeDefOf.NeutralEvent, false);
 		}
 	}
 
@@ -156,13 +156,13 @@ public static class CoMDebugActions
 		for (int i = 0; i < array.Length; i++)
 		{
 			int displayLevel = array[i];
-			list.Add(new DebugMenuOption(displayLevel + " / 100   (stage " + TheFour.StageIndexFor((float)displayLevel / 100f) + ")", (DebugMenuOptionMode)0, (Action)(() =>
-			{
-				comp.State.theFourLevel = (float)displayLevel / 100f;
-				Report(comp, "The Four set to " + displayLevel);
-			})));
+			list.Add(new DebugMenuOption(displayLevel + " / 100   (stage " + TheFour.StageIndexFor(displayLevel / 100f) + ")", 0, () =>
+            {
+                comp.State.theFourLevel = displayLevel / 100f;
+                Report(comp, "The Four set to " + displayLevel);
+            }));
 		}
-		Find.WindowStack.Add((Window)new Dialog_DebugOptionListLister((IEnumerable<DebugMenuOption>)list, "The Four level for " + ((Entity)pawn).LabelShort));
+		Find.WindowStack.Add(new Dialog_DebugOptionListLister(list, "The Four level for " + pawn.LabelShort));
 	}
 
 	[DebugAction(Category, nameof(ToggleForceSurgeryFailure), actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
@@ -212,7 +212,7 @@ public static class CoMDebugActions
 		int num8 = 0;
 		for (int i = 0; i < 300; i++)
 		{
-			Pawn val2 = PawnGenerator.GeneratePawn(new PawnGenerationRequest(coM_KnifeBeliever, val, (PawnGenerationContext)2, (PlanetTile?)PlanetTile.Invalid, true, false, false, true, false, 1f, false, true, false, true, true, false, false, false, false, 0f, 0f, (Pawn)null, 1f, (Predicate<Pawn>)null, (Predicate<Pawn>)null, (IEnumerable<TraitDef>)null, (IEnumerable<TraitDef>)null, (float?)null, (float?)null, (float?)null, (Gender?)null, (string)null, (string)null, (RoyalTitleDef)null, (Ideo)null, false, false, false, false, (List<GeneDef>)null, (List<GeneDef>)null, (XenotypeDef)null, (CustomXenotype)null, (List<XenotypeDef>)null, 0f, (DevelopmentalStage)8, (Func<XenotypeDef, PawnKindDef>)null, (FloatRange?)null, (FloatRange?)null, false, false, false, -1, 0, false));
+			Pawn val2 = PawnGenerator.GeneratePawn(new PawnGenerationRequest(coM_KnifeBeliever, val, (PawnGenerationContext)2, (PlanetTile?)PlanetTile.Invalid, true, false, false, true, false, 1f, false, true, false, true, true, false, false, false, false, 0f, 0f, null, 1f, (Predicate<Pawn>)null, (Predicate<Pawn>)null, (IEnumerable<TraitDef>)null, (IEnumerable<TraitDef>)null, null, null, null, null, null, null, null, null, false, false, false, false, (List<GeneDef>)null, (List<GeneDef>)null, null, null, (List<XenotypeDef>)null, 0f, (DevelopmentalStage)8, (Func<XenotypeDef, PawnKindDef>)null, null, null, false, false, false, -1, 0, false));
 			if (val2 == null)
 			{
 				continue;
@@ -254,20 +254,20 @@ public static class CoMDebugActions
 				}
 			}
 			ThingWithComps val3 = ((val2.equipment == null) ? null : val2.equipment.Primary);
-			if (val3 != null && ((Thing)val3).def == ThingDef.Named("MeleeWeapon_Knife") && ((Thing)val3).Stuff == ThingDefOf.Steel)
+			if (val3 != null && val3.def == ThingDef.Named("MeleeWeapon_Knife") && val3.Stuff == ThingDefOf.Steel)
 			{
 				num5++;
 			}
-			((Thing)val2).Destroy((DestroyMode)0);
+            val2.Destroy(0);
 		}
 		float num9 = 300f;
-		CoMLog.Msg("Knife believer sample of " + 300 + ":\n  major melee passion  " + Pct(num, num9) + "   (target " + GenText.ToStringPercent(0.65f) + ", FK-06)\n  any melee passion    " + Pct(num2, num9) + "\n  bloodlust            " + Pct(num3, num9) + "   (target " + GenText.ToStringPercent(0.25f) + ", FK-07)\n  hulk/fat body        " + Pct(num4, num9) + "   (must be 0%, FK-04)\n  steel knife equipped " + Pct(num5, num9) + "   (must be 100%, FK-03)\n  mean melee level     " + ((float)num6 / num9).ToString("0.00") + ", max " + num8 + "   (range is 1-6, FK-05)\n  mean shooting level  " + ((float)num7 / num9).ToString("0.00"));
+		CoMLog.Msg("Knife believer sample of " + 300 + ":\n  major melee passion  " + Pct(num, num9) + "   (target " + GenText.ToStringPercent(0.65f) + ", FK-06)\n  any melee passion    " + Pct(num2, num9) + "\n  bloodlust            " + Pct(num3, num9) + "   (target " + GenText.ToStringPercent(0.25f) + ", FK-07)\n  hulk/fat body        " + Pct(num4, num9) + "   (must be 0%, FK-04)\n  steel knife equipped " + Pct(num5, num9) + "   (must be 100%, FK-03)\n  mean melee level     " + (num6 / num9).ToString("0.00") + ", max " + num8 + "   (range is 1-6, FK-05)\n  mean shooting level  " + (num7 / num9).ToString("0.00"));
 		Messages.Message("CoM: sampled " + 300 + " knife believers - see the log.", MessageTypeDefOf.NeutralEvent, false);
 	}
 
 	private static string Pct(int count, float of)
 	{
-		return count + "/" + (int)of + "  " + ((float)count / of * 100f).ToString("0.0") + "%";
+		return count + "/" + (int)of + "  " + (count / of * 100f).ToString("0.0") + "%";
 	}
 
 	private static HediffComp_FourfoldImplant RequireImplant(Pawn pawn)
@@ -275,7 +275,7 @@ public static class CoMDebugActions
 		HediffComp_FourfoldImplant obj = ((pawn == null) ? null : ImplantTransfer.FindImplantComp(pawn));
 		if (obj == null)
 		{
-			Messages.Message(((pawn == null) ? "That" : ((Entity)pawn).LabelShortCap) + " has no fourfold cortical implant.", MessageTypeDefOf.RejectInput, false);
+			Messages.Message(((pawn == null) ? "That" : pawn.LabelShortCap) + " has no fourfold cortical implant.", MessageTypeDefOf.RejectInput, false);
 		}
 		return obj;
 	}
@@ -296,13 +296,13 @@ public static class CoMDebugActions
 			return;
 		}
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.Append("Melee tools on ").Append(((Entity)pawn).LabelShort).Append("   (CE profile: ")
+		stringBuilder.Append("Melee tools on ").Append(pawn.LabelShort).Append("   (CE profile: ")
 			.Append(CEBridge.ProfileLabel)
 			.Append(")\n");
 		stringBuilder.Append("  CoM_ArmorPiercingFists hediff present: ").Append(pawn.health != null && pawn.health.hediffSet != null && pawn.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamedSilentFail("CoM_ArmorPiercingFists"), false)).Append('\n');
 		PerkAggregates perkAggregates = ImplantTransfer.AggregatesFor(pawn);
 		stringBuilder.Append("  aggregate MeleeArmorPenetration: ").Append((perkAggregates == null) ? "no implant" : perkAggregates.MeleeArmorPenetration.ToString()).Append('\n');
-		AppendTools(stringBuilder, "race", (((Thing)pawn).def == null) ? null : ((Thing)pawn).def.tools);
+		AppendTools(stringBuilder, "race", (pawn.def == null) ? null : pawn.def.tools);
 		if (pawn.health != null && pawn.health.hediffSet != null)
 		{
 			List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
@@ -320,11 +320,11 @@ public static class CoMDebugActions
 					HediffComp_VerbGiver val4 = (HediffComp_VerbGiver)(object)((val3 is HediffComp_VerbGiver) ? val3 : null);
 					if (val4 != null)
 					{
-						HediffCompProperties props = ((HediffComp)val4).props;
+						HediffCompProperties props = val4.props;
 						HediffCompProperties_VerbGiver val5 = (HediffCompProperties_VerbGiver)(object)((props is HediffCompProperties_VerbGiver) ? props : null);
 						if (val5 != null)
 						{
-							AppendTools(stringBuilder, "hediff " + ((Def)hediffs[i].def).defName, val5.tools);
+							AppendTools(stringBuilder, "hediff " + hediffs[i].def.defName, val5.tools);
 						}
 					}
 				}
@@ -348,7 +348,7 @@ public static class CoMDebugActions
 				sb.Append("  [").Append(source).Append("] ")
 					.Append(val.label)
 					.Append("  type=")
-					.Append(((object)val).GetType().Name)
+					.Append(val.GetType().Name)
 					.Append("  power=")
 					.Append(val.power)
 					.Append("  cooldown=")

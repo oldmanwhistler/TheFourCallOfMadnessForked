@@ -74,7 +74,7 @@ public class GameComponent_CallOfMadness(Game game) : GameComponent
 		{
 			return -1;
 		}
-		int thingIDNumber = ((Thing)victim).thingIDNumber;
+		int thingIDNumber = victim.thingIDNumber;
 		int num = ((Find.TickManager != null) ? Find.TickManager.TicksGame : 0);
 		if (num != duplicateGuardTick)
 		{
@@ -93,7 +93,7 @@ public class GameComponent_CallOfMadness(Game game) : GameComponent
 
 	public int CreditedDeathCount(Pawn victim)
 	{
-		if (victim == null || !creditedDeaths.TryGetValue(((Thing)victim).thingIDNumber, out var value))
+		if (victim == null || !creditedDeaths.TryGetValue(victim.thingIDNumber, out var value))
 		{
 			return 0;
 		}

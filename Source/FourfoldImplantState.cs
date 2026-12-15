@@ -146,7 +146,7 @@ public class FourfoldImplantState : IExposable
 			num = 100000f;
 		}
 		int num2 = (int)num;
-		float num3 = num - (float)num2;
+		float num3 = num - num2;
 		if (currency == ImplantCurrency.CorticalImprints)
 		{
 			ciFraction = num3;
@@ -175,13 +175,13 @@ public class FourfoldImplantState : IExposable
 		discarded = amount - num2;
 		if (currency == ImplantCurrency.CorticalImprints)
 		{
-			corticalImprints = ClampToSafetyLimit((long)corticalImprints + (long)num2);
-			lifetimeCorticalImprints = ClampToSafetyLimit((long)lifetimeCorticalImprints + (long)num2);
+			corticalImprints = ClampToSafetyLimit(corticalImprints + (long)num2);
+			lifetimeCorticalImprints = ClampToSafetyLimit(lifetimeCorticalImprints + (long)num2);
 		}
 		else
 		{
-			adaptiveData = ClampToSafetyLimit((long)adaptiveData + (long)num2);
-			lifetimeAdaptiveData = ClampToSafetyLimit((long)lifetimeAdaptiveData + (long)num2);
+			adaptiveData = ClampToSafetyLimit(adaptiveData + (long)num2);
+			lifetimeAdaptiveData = ClampToSafetyLimit(lifetimeAdaptiveData + (long)num2);
 		}
 		return num2;
 	}
@@ -240,11 +240,11 @@ public class FourfoldImplantState : IExposable
 	{
 		if (ci > 0)
 		{
-			corticalImprints = ClampToSafetyLimit((long)corticalImprints + (long)ci);
+			corticalImprints = ClampToSafetyLimit(corticalImprints + (long)ci);
 		}
 		if (ad > 0)
 		{
-			adaptiveData = ClampToSafetyLimit((long)adaptiveData + (long)ad);
+			adaptiveData = ClampToSafetyLimit(adaptiveData + (long)ad);
 		}
 	}
 
@@ -434,7 +434,7 @@ public class FourfoldImplantState : IExposable
 		{
 			return 0;
 		}
-		int num = (int)Math.Round((double)v1Amount / 50.0);
+		int num = (int)Math.Round(v1Amount / 50.0);
 		if (num >= 1)
 		{
 			return num;
@@ -448,7 +448,7 @@ public class FourfoldImplantState : IExposable
 		{
 			return 0;
 		}
-		int num = (int)Math.Round((double)v1Amount * 0.1599999964237213);
+		int num = (int)Math.Round(v1Amount * 0.1599999964237213);
 		if (num >= 1)
 		{
 			return num;

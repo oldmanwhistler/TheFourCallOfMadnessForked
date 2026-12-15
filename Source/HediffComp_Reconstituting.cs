@@ -39,7 +39,7 @@ public class HediffComp_Reconstituting : HediffComp
 	public override void CompPostTick(ref float severityAdjustment)
 	{
 		base.CompPostTick(ref severityAdjustment);
-		Pawn pawn = ((HediffComp)this).Pawn;
+		Pawn pawn = this.Pawn;
 		if (pawn == null || pawn.Dead || pawn.health == null || pawn.health.hediffSet == null)
 		{
 			return;
@@ -87,11 +87,11 @@ public class HediffComp_Reconstituting : HediffComp
 		{
 			if (heldFoodLevel < 0f)
 			{
-				heldFoodLevel = ((Need)val).CurLevel;
+				heldFoodLevel = val.CurLevel;
 			}
-			else if (((Need)val).CurLevel < heldFoodLevel)
+			else if (val.CurLevel < heldFoodLevel)
 			{
-				((Need)val).CurLevel = heldFoodLevel;
+                val.CurLevel = heldFoodLevel;
 			}
 		}
 		Hediff firstHediffOfDef = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Malnutrition, false);
@@ -129,11 +129,11 @@ public class HediffComp_Reconstituting : HediffComp
 			{
 				pawn.health.RemoveHediff(firstHediffOfDef);
 			}
-			CoMLog.Msg(((Entity)pawn).LabelShort + " finished reconstituting" + ((num > 0) ? ("; rebuilt " + num + " destroyed body part(s)") : "") + ((num2 > 0) ? ("; cleared " + num2 + " disease(s)") : "") + (flag ? "; replaced the blood it had lost" : "") + (flag2 ? "; it cost most of what the body had left" : "") + (flag3 ? ". The persistence is spent and must be bought again." : "."));
+			CoMLog.Msg(pawn.LabelShort + " finished reconstituting" + ((num > 0) ? ("; rebuilt " + num + " destroyed body part(s)") : "") + ((num2 > 0) ? ("; cleared " + num2 + " disease(s)") : "") + (flag ? "; replaced the blood it had lost" : "") + (flag2 ? "; it cost most of what the body had left" : "") + (flag3 ? ". The persistence is spent and must be bought again." : "."));
 			if (!flag3)
 			{
 				HediffComp_FourfoldImplant hediffComp_FourfoldImplant = ImplantTransfer.FindImplantComp(pawn);
-				CoMLog.Error("Reconstitution finished for " + ((Entity)pawn).LabelShort + " WITHOUT consuming a triggered perk. implant=" + ((hediffComp_FourfoldImplant == null) ? "NOT FOUND" : "found") + ", records=" + ((hediffComp_FourfoldImplant == null) ? "n/a" : hediffComp_FourfoldImplant.State.purchasedPerks.Count.ToString()) + ". Fourfold Persistence should have been spent here.");
+				CoMLog.Error("Reconstitution finished for " + pawn.LabelShort + " WITHOUT consuming a triggered perk. implant=" + ((hediffComp_FourfoldImplant == null) ? "NOT FOUND" : "found") + ", records=" + ((hediffComp_FourfoldImplant == null) ? "n/a" : hediffComp_FourfoldImplant.State.purchasedPerks.Count.ToString()) + ". Fourfold Persistence should have been spent here.");
 			}
 		}
 	}
@@ -190,10 +190,10 @@ public class HediffComp_Reconstituting : HediffComp
 		{
 			return false;
 		}
-		float curLevel = ((Need)val).CurLevel;
+		float curLevel = val.CurLevel;
 		float num = Mathf.Min(curLevel, 0.05f);
-		((Need)val).CurLevel = Mathf.Max(num, curLevel - 0.8f);
-		return curLevel - ((Need)val).CurLevel > 0.01f;
+        val.CurLevel = Mathf.Max(num, curLevel - 0.8f);
+		return curLevel - val.CurLevel > 0.01f;
 	}
 
 	private static int RestoreMissingParts(Pawn pawn)
@@ -204,9 +204,9 @@ public class HediffComp_Reconstituting : HediffComp
 		{
 			Hediff val = hediffs[i];
 			Hediff_MissingPart val2 = (Hediff_MissingPart)(object)((val is Hediff_MissingPart) ? val : null);
-			if (val2 != null && ((Hediff)val2).Part != null)
+			if (val2 != null && val2.Part != null)
 			{
-				list.Add(((Hediff)val2).Part);
+				list.Add(val2.Part);
 			}
 		}
 		int num = 0;
@@ -214,7 +214,7 @@ public class HediffComp_Reconstituting : HediffComp
 		{
 			if (pawn.health.hediffSet.PartIsMissing(list[j]))
 			{
-				pawn.health.RestorePart(list[j], (Hediff)null, false);
+				pawn.health.RestorePart(list[j], null, false);
 				num++;
 			}
 		}

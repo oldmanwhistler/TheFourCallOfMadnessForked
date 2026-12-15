@@ -97,7 +97,7 @@ public static class PerkPurchaseEngine
 			return PerkPurchaseCheck.Blocked(PerkBlockReason.NoImplant, null);
 		}
 		FourfoldImplantState state = comp.State;
-		if (!perk.isService && state.FindPerkRecord(((Def)perk).defName) != null)
+		if (!perk.isService && state.FindPerkRecord(perk.defName) != null)
 		{
 			return PerkPurchaseCheck.Blocked(PerkBlockReason.AlreadyOwned, null);
 		}
@@ -114,9 +114,9 @@ public static class PerkPurchaseEngine
 			for (int i = 0; i < perk.prerequisites.Count; i++)
 			{
 				CallOfMadnessPerkDef callOfMadnessPerkDef = perk.prerequisites[i];
-				if (callOfMadnessPerkDef != null && state.FindPerkRecord(((Def)callOfMadnessPerkDef).defName) == null)
+				if (callOfMadnessPerkDef != null && state.FindPerkRecord(callOfMadnessPerkDef.defName) == null)
 				{
-					return PerkPurchaseCheck.Blocked(PerkBlockReason.MissingPrerequisite, ((Def)callOfMadnessPerkDef).LabelCap);
+					return PerkPurchaseCheck.Blocked(PerkBlockReason.MissingPrerequisite, callOfMadnessPerkDef.LabelCap);
 				}
 			}
 		}
@@ -133,7 +133,7 @@ public static class PerkPurchaseEngine
 			TraitDef val = FindConflictingTrait(pawn, perk.grantsTrait, perk.grantsTraitDegree);
 			if (val != null)
 			{
-				return PerkPurchaseCheck.Blocked(PerkBlockReason.ConflictingTrait, ((Def)val).LabelCap);
+				return PerkPurchaseCheck.Blocked(PerkBlockReason.ConflictingTrait, val.LabelCap);
 			}
 		}
 		CostFor(perk, payWith, out var ci, out var ad);
@@ -195,11 +195,11 @@ public static class PerkPurchaseEngine
 			Trait val = FindReplaceableTrait(pawn, perk.grantsTrait, perk.grantsTraitDegree);
 			if (val != null)
 			{
-				state.MarkTraitReplaced(((Def)perk.grantsTrait).defName, val.Degree);
+				state.MarkTraitReplaced(perk.grantsTrait.defName, val.Degree);
 				pawn.story.traits.RemoveTrait(val, false);
 			}
 			pawn.story.traits.GainTrait(new Trait(perk.grantsTrait, perk.grantsTraitDegree, false), false);
-			state.MarkTraitGranted(((Def)perk.grantsTrait).defName);
+			state.MarkTraitGranted(perk.grantsTrait.defName);
 		}
 		if (perk.grantsHediff != null && !pawn.health.hediffSet.HasHediff(perk.grantsHediff, false))
 		{
@@ -207,7 +207,7 @@ public static class PerkPurchaseEngine
 		}
 		state.purchasedPerks.Add(new PerkPurchaseRecord
 		{
-			perkDefName = ((Def)perk).defName,
+			perkDefName = perk.defName,
 			paidCI = ci,
 			paidAD = ad,
 			grantedTrait = (perk.grantsTrait != null && !flag),
@@ -215,7 +215,7 @@ public static class PerkPurchaseEngine
 		});
 		ApplyDerivedState(state);
 		comp.InvalidateAggregates();
-		CoMLog.Msg(((Entity)pawn).LabelShort + " purchased " + ((Def)perk).defName + " for " + ci + " CI / " + ad + " AD.");
+		CoMLog.Msg(pawn.LabelShort + " purchased " + perk.defName + " for " + ci + " CI / " + ad + " AD.");
 		return true;
 	}
 
@@ -261,9 +261,9 @@ public static class PerkPurchaseEngine
 		}
 		if (service.serviceThought != null && pawn.needs != null && pawn.needs.mood != null && pawn.needs.mood.thoughts != null && pawn.needs.mood.thoughts.memories != null)
 		{
-			pawn.needs.mood.thoughts.memories.TryGainMemory(service.serviceThought, (Pawn)null, (Precept)null);
+			pawn.needs.mood.thoughts.memories.TryGainMemory(service.serviceThought, null, null);
 		}
-		CoMLog.Msg(((Entity)pawn).LabelShort + " used " + ((Def)service).defName + ((num > 0) ? (" and lost " + num + " hediff(s)") : "") + ".");
+		CoMLog.Msg(pawn.LabelShort + " used " + service.defName + ((num > 0) ? (" and lost " + num + " hediff(s)") : "") + ".");
 	}
 
 	public static void ReconcileMissingPerks(FourfoldImplantState state)
@@ -372,9 +372,9 @@ public static class PerkPurchaseEngine
 			for (int i = 0; i < mastery.prerequisites.Count; i++)
 			{
 				CallOfMadnessPerkDef callOfMadnessPerkDef = mastery.prerequisites[i];
-				if (callOfMadnessPerkDef != null && state.FindPerkRecord(((Def)callOfMadnessPerkDef).defName) == null)
+				if (callOfMadnessPerkDef != null && state.FindPerkRecord(callOfMadnessPerkDef.defName) == null)
 				{
-					return PerkPurchaseCheck.Blocked(PerkBlockReason.MissingPrerequisite, ((Def)callOfMadnessPerkDef).LabelCap);
+					return PerkPurchaseCheck.Blocked(PerkBlockReason.MissingPrerequisite, callOfMadnessPerkDef.LabelCap);
 				}
 			}
 		}
@@ -382,7 +382,7 @@ public static class PerkPurchaseEngine
 		{
 			return PerkPurchaseCheck.Blocked(PerkBlockReason.TheFourDisabled, null);
 		}
-		int currentLevel = state.MasteryLevel(((Def)mastery).defName);
+		int currentLevel = state.MasteryLevel(mastery.defName);
 		if (!MasteryCosts.CanGainLevel(currentLevel))
 		{
 			return PerkPurchaseCheck.Blocked(PerkBlockReason.MasteryGuard, null);
@@ -410,15 +410,15 @@ public static class PerkPurchaseEngine
 			return false;
 		}
 		FourfoldImplantState state = comp.State;
-		int currentLevel = state.MasteryLevel(((Def)mastery).defName);
+		int currentLevel = state.MasteryLevel(mastery.defName);
 		int num = MasteryCosts.CostForNextLevel(mastery.costBase, mastery.costPerLevel, currentLevel);
 		bool flag = mastery.costMode == PerkCostMode.ADOnly;
 		state.Spend((!flag) ? num : 0, flag ? num : 0);
-		MasteryRecord masteryRecord = state.FindMasteryRecord(((Def)mastery).defName);
+		MasteryRecord masteryRecord = state.FindMasteryRecord(mastery.defName);
 		if (masteryRecord == null)
 		{
 			masteryRecord = new MasteryRecord();
-			masteryRecord.masteryDefName = ((Def)mastery).defName;
+			masteryRecord.masteryDefName = mastery.defName;
 			state.masteryRecords.Add(masteryRecord);
 		}
 		masteryRecord.level++;
@@ -432,7 +432,7 @@ public static class PerkPurchaseEngine
 		}
 		ApplyDerivedState(state);
 		comp.InvalidateAggregates();
-		CoMLog.Msg(((Entity)pawn).LabelShort + " raised " + ((Def)mastery).defName + " to level " + masteryRecord.level + " for " + num + (flag ? " AD." : " CI."));
+		CoMLog.Msg(pawn.LabelShort + " raised " + mastery.defName + " to level " + masteryRecord.level + " for " + num + (flag ? " AD." : " CI."));
 		return true;
 	}
 

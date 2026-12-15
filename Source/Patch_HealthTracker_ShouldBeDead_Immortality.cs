@@ -44,8 +44,8 @@ public static class Patch_HealthTracker_ShouldBeDead_Immortality
 	{
 		if (!pawn.health.hediffSet.HasHediff(CoM_HediffDefOf.CoM_Reconstituting, false))
 		{
-			pawn.health.AddHediff(CoM_HediffDefOf.CoM_Reconstituting, null, (DamageInfo?)null, null);
-			CoMLog.Msg(((Entity)pawn).LabelShort + " should have died; the four refused and began reconstituting. Thirteen hours.");
+			pawn.health.AddHediff(CoM_HediffDefOf.CoM_Reconstituting, null, null, null);
+			CoMLog.Msg(pawn.LabelShort + " should have died; the four refused and began reconstituting. Thirteen hours.");
 		}
 	}
 }

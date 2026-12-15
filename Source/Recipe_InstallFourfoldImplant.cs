@@ -22,12 +22,12 @@ public class Recipe_InstallFourfoldImplant : Recipe_InstallImplant
 	{
 		if (ImplantTransfer.FindImplantHediff(pawn) != null)
 		{
-			CoMLog.Warn("Refused to install a second fourfold cortical implant on " + ((Entity)pawn).LabelShort + ".");
+			CoMLog.Warn("Refused to install a second fourfold cortical implant on " + pawn.LabelShort + ".");
 			return;
 		}
 		if (CoMDebugActions.ForceSurgeryFailure)
 		{
-			CoMLog.Msg("Forcing installation failure on " + ((Entity)pawn).LabelShort + " (dev override).");
+			CoMLog.Msg("Forcing installation failure on " + pawn.LabelShort + " (dev override).");
 			return;
 		}
 		FourfoldImplantState fourfoldImplantState = ImplantTransfer.FindImplantIngredient(ingredients)?.State;
@@ -39,7 +39,7 @@ public class Recipe_InstallFourfoldImplant : Recipe_InstallImplant
 		}
 		if (fourfoldImplantState == null)
 		{
-			CoMLog.Warn("Installed on " + ((Entity)pawn).LabelShort + " without an implant item ingredient; the new implant is factory-new.");
+			CoMLog.Warn("Installed on " + pawn.LabelShort + " without an implant item ingredient; the new implant is factory-new.");
 			return;
 		}
 		if (fourfoldImplantState.purchasedPerks.Count > 0 || fourfoldImplantState.masteryRecords.Count > 0)

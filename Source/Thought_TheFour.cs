@@ -9,11 +9,11 @@ public class Thought_TheFour : Thought_Situational
 	{
 		get
 		{
-			if (((Thought)this).CurStageIndex != 5 || ((Thought)this).pawn == null)
+			if (this.CurStageIndex != 5 || this.pawn == null)
 			{
 				return base.LabelCap;
 			}
-			return ((Entity)((Thought)this).pawn).LabelShortCap + " we really need this!! my soul is kinda killess";
+			return pawn.LabelShortCap + " we really need this!! my soul is kinda killess";
 		}
 	}
 }

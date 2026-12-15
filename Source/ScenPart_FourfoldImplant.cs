@@ -23,7 +23,7 @@ public class ScenPart_FourfoldImplant : ScenPart_PawnModifier
 			BodyPartRecord val = ((pawn.RaceProps != null && pawn.RaceProps.body != null) ? pawn.RaceProps.body.corePart : null);
 			if (val == null)
 			{
-				CoMLog.Warn("Scenario tried to implant " + ((Entity)pawn).LabelShort + ", who has no core body part to seat it in.");
+				CoMLog.Warn("Scenario tried to implant " + pawn.LabelShort + ", who has no core body part to seat it in.");
 			}
 			else
 			{

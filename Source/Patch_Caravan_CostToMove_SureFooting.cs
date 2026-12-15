@@ -21,10 +21,10 @@ public static class Patch_Caravan_CostToMove_SureFooting
 	{
 		if (caravan != null && __result > 1 && AnyMemberIgnoresTerrain(caravan))
 		{
-			float num = WorldPathGrid.CalculatedMovementDifficultyAt(end, false, ticksAbs, (StringBuilder)null);
+			float num = WorldPathGrid.CalculatedMovementDifficultyAt(end, false, ticksAbs, null);
 			if (num > 1f)
 			{
-				__result = Mathf.Max(1, Mathf.RoundToInt((float)__result / num));
+				__result = Mathf.Max(1, Mathf.RoundToInt(__result / num));
 			}
 		}
 	}

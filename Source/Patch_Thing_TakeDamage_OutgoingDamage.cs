@@ -17,7 +17,7 @@ public static class Patch_Thing_TakeDamage_OutgoingDamage
 		}
 		Thing instigator = dinfo.Instigator;
 		Pawn val = (Pawn)(object)((instigator is Pawn) ? instigator : null);
-		if (val == null || (object)val == __instance)
+		if (val == null || val == __instance)
 		{
 			return;
 		}

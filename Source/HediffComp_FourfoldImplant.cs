@@ -62,7 +62,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 		{
 			hediff_FourfoldImplant.InvalidateStage();
 		}
-		Pawn pawn = ((HediffComp)this).Pawn;
+		Pawn pawn = this.Pawn;
 		if (pawn != null && pawn.health != null)
 		{
 			pawn.health.Notify_HediffChanged((Hediff)(object)base.parent);
@@ -82,7 +82,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 	public override void Notify_KilledPawn(Pawn victim, DamageInfo? dinfo)
 	{
 		base.Notify_KilledPawn(victim, dinfo);
-		if (victim == null || victim == ((HediffComp)this).Pawn)
+		if (victim == null || victim == this.Pawn)
 		{
 			return;
 		}
@@ -97,7 +97,7 @@ public class HediffComp_FourfoldImplant : HediffComp
 			return;
 		}
 		VictimClass victimClass = KillRewardClassifier.Classify(victim);
-		TheFourRewards.Notify_CreditedKill(((HediffComp)this).Pawn, victim, victimClass);
+		TheFourRewards.Notify_CreditedKill(this.Pawn, victim, victimClass);
 		ImplantCurrency currency;
 		float reward;
 		if (victimClass == VictimClass.Humanlike)
@@ -137,11 +137,11 @@ public class HediffComp_FourfoldImplant : HediffComp
 
 	private void WarnArchiveFull(ImplantCurrency currency, int discarded)
 	{
-		Pawn pawn = ((HediffComp)this).Pawn;
+		Pawn pawn = this.Pawn;
 		if (pawn != null && PawnUtility.ShouldSendNotificationAbout(pawn))
 		{
 			string text = ((currency == ImplantCurrency.CorticalImprints) ? "cortical imprints" : "adaptive data");
-			Messages.Message(((Entity)pawn).LabelShortCap + "'s implant archive is full: " + discarded + " " + text + " could not be stored. Expand the archive to keep earning.", (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.NegativeEvent, false);
+			Messages.Message(pawn.LabelShortCap + "'s implant archive is full: " + discarded + " " + text + " could not be stored. Expand the archive to keep earning.", pawn, MessageTypeDefOf.NegativeEvent, false);
 		}
 	}
 
@@ -157,41 +157,41 @@ public class HediffComp_FourfoldImplant : HediffComp
 
 	public override IEnumerable<Gizmo> CompGetGizmos()
 	{
-		Pawn pawn = ((HediffComp)this).Pawn;
-		if (pawn == null || ((Thing)pawn).Faction != Faction.OfPlayer || !pawn.RaceProps.Humanlike)
+		Pawn pawn = this.Pawn;
+		if (pawn == null || pawn.Faction != Faction.OfPlayer || !pawn.RaceProps.Humanlike)
 		{
 			yield break;
 		}
-		yield return (Gizmo)new Command_Action
-		{
-			defaultLabel = "Fourfold implant",
-			defaultDesc = "Review the implant's archive and purchase adaptations.\n\n" + State.SummaryLine(),
-			icon = (Texture)(object)ContentFinder<Texture2D>.Get("UI/TheFour/PurchasePerks", false),
-			action = () =>
-			{
-				Find.WindowStack.Add((Window)(object)new Window_CallOfMadnessPerks(pawn, this));
-			}
-		};
+		yield return new Command_Action
+        {
+            defaultLabel = "Fourfold implant",
+            defaultDesc = "Review the implant's archive and purchase adaptations.\n\n" + State.SummaryLine(),
+            icon = (Texture)(object)ContentFinder<Texture2D>.Get("UI/TheFour/PurchasePerks", false),
+            action = () =>
+            {
+                Find.WindowStack.Add((Window)(object)new Window_CallOfMadnessPerks(pawn, this));
+            }
+        };
 		if (DebugSettings.ShowDevGizmos)
 		{
-			yield return (Gizmo)new Command_Action
-			{
-				defaultLabel = "DEV: +100 CI / AD",
-				defaultDesc = "Add 100 cortical imprints and 100 adaptive data, ignoring archive capacity.",
-				action = () =>
-				{
-					CoMDebugActions.DevGrantBothCurrencies(this, 100);
-				}
-			};
-			yield return (Gizmo)new Command_Action
-			{
-				defaultLabel = "DEV: +1000 CI / AD",
-				defaultDesc = "Add 1000 cortical imprints and 1000 adaptive data, ignoring archive capacity.\n\nNote that going over capacity does not raise what you can buy - capacity must still be at least the cost of the perk.",
-				action = () =>
-				{
-					CoMDebugActions.DevGrantBothCurrencies(this, 1000);
-				}
-			};
+			yield return new Command_Action
+            {
+                defaultLabel = "DEV: +100 CI / AD",
+                defaultDesc = "Add 100 cortical imprints and 100 adaptive data, ignoring archive capacity.",
+                action = () =>
+                {
+                    CoMDebugActions.DevGrantBothCurrencies(this, 100);
+                }
+            };
+			yield return new Command_Action
+            {
+                defaultLabel = "DEV: +1000 CI / AD",
+                defaultDesc = "Add 1000 cortical imprints and 1000 adaptive data, ignoring archive capacity.\n\nNote that going over capacity does not raise what you can buy - capacity must still be at least the cost of the perk.",
+                action = () =>
+                {
+                    CoMDebugActions.DevGrantBothCurrencies(this, 1000);
+                }
+            };
 		}
 	}
 }

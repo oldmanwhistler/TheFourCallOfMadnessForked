@@ -8,7 +8,7 @@ public static class MasteryCosts
 		{
 			currentLevel = 0;
 		}
-		long num = costBase + (long)costPerLevel * (long)currentLevel;
+		long num = costBase + costPerLevel * (long)currentLevel;
 		if (num < 0)
 		{
 			return 0;
@@ -38,7 +38,7 @@ public static class MasteryCosts
 	{
 		if (level > 0)
 		{
-			return perLevel * (float)level;
+			return perLevel * level;
 		}
 		return 0f;
 	}

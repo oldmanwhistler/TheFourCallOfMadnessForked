@@ -57,7 +57,7 @@ public class Need_TheFour(Pawn pawn) : Need(pawn)
 			HediffComp_FourfoldImplant implant = Implant;
 			if (implant != null)
 			{
-				implant.State.theFourLevel = Mathf.Clamp(value, 0f, ((Need)this).MaxLevel);
+				implant.State.theFourLevel = Mathf.Clamp(value, 0f, this.MaxLevel);
 			}
 		}
 	}
@@ -108,7 +108,7 @@ public class Need_TheFour(Pawn pawn) : Need(pawn)
 			{
 				num2 = 2500;
 			}
-			((Need)this).CurLevel = ((Need)this).CurLevel - DecayPerDay * (float)num2 / 60000f;
+            this.CurLevel = this.CurLevel - DecayPerDay * num2 / 60000f;
 		}
 	}
 
@@ -119,14 +119,14 @@ public class Need_TheFour(Pawn pawn) : Need(pawn)
 			float num = TheFour.RewardFor(victimClass);
 			if (num > 0f)
 			{
-				((Need)this).CurLevel = ((Need)this).CurLevel + num;
+                this.CurLevel = this.CurLevel + num;
 			}
 		}
 	}
 
 	public override string GetTipString()
 	{
-		string text = ((Need)this).LabelCap + ": " + Mathf.RoundToInt(((Need)this).CurLevel * 100f) + " / " + Mathf.RoundToInt(((Need)this).MaxLevel * 100f) + "\n\n";
+		string text = this.LabelCap + ": " + Mathf.RoundToInt(this.CurLevel * 100f) + " / " + Mathf.RoundToInt(this.MaxLevel * 100f) + "\n\n";
 		if (!CallOfMadnessMod.TheFourEnabled)
 		{
 			return text + "The four minds are dormant. Whatever they wanted, they are no longer asking.";

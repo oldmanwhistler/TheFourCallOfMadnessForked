@@ -233,7 +233,7 @@ public class CallOfMadnessPerkDef : Def
 			CallOfMadnessPerkDef callOfMadnessPerkDef = prerequisites[i];
 			if (callOfMadnessPerkDef != null && callOfMadnessPerkDef.archiveCiCapacity > 0 && (costCI > callOfMadnessPerkDef.archiveCiCapacity || costAD > callOfMadnessPerkDef.archiveAdCapacity))
 			{
-				yield return "costs " + costCI + " CI / " + costAD + " AD but its prerequisite " + ((Def)callOfMadnessPerkDef).defName + " only grants " + callOfMadnessPerkDef.archiveCiCapacity + " / " + callOfMadnessPerkDef.archiveAdCapacity + " capacity - this upgrade could never be bought";
+				yield return "costs " + costCI + " CI / " + costAD + " AD but its prerequisite " + callOfMadnessPerkDef.defName + " only grants " + callOfMadnessPerkDef.archiveCiCapacity + " / " + callOfMadnessPerkDef.archiveAdCapacity + " capacity - this upgrade could never be bought";
 			}
 		}
 	}

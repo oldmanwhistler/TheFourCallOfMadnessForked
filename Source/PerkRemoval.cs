@@ -33,7 +33,7 @@ public static class PerkRemoval
 			return false;
 		}
 		FourfoldImplantState state = comp.State;
-		PerkPurchaseRecord perkPurchaseRecord = state.FindPerkRecord(((Def)perk).defName);
+		PerkPurchaseRecord perkPurchaseRecord = state.FindPerkRecord(perk.defName);
 		if (perkPurchaseRecord == null)
 		{
 			why = "Not installed.";
@@ -51,7 +51,7 @@ public static class PerkRemoval
 		CallOfMadnessPerkDef callOfMadnessPerkDef = FindOwnedDependent(state, perk);
 		if (callOfMadnessPerkDef != null)
 		{
-			why = ((Def)callOfMadnessPerkDef).LabelCap + " requires this and is still installed.";
+			why = callOfMadnessPerkDef.LabelCap + " requires this and is still installed.";
 			return false;
 		}
 		currency = ((perkPurchaseRecord.paidCI <= 0) ? ImplantCurrency.AdaptiveData : ImplantCurrency.CorticalImprints);
@@ -72,7 +72,7 @@ public static class PerkRemoval
 		{
 			return 0;
 		}
-		int num2 = (int)Math.Ceiling((double)num * 0.5);
+		int num2 = (int)Math.Ceiling(num * 0.5);
 		if (num2 >= 1)
 		{
 			return num2;
@@ -88,14 +88,14 @@ public static class PerkRemoval
 			return false;
 		}
 		FourfoldImplantState state = comp.State;
-		PerkPurchaseRecord perkPurchaseRecord = state.FindPerkRecord(((Def)perk).defName);
+		PerkPurchaseRecord perkPurchaseRecord = state.FindPerkRecord(perk.defName);
 		state.Spend((currency == ImplantCurrency.CorticalImprints) ? fee : 0, (currency == ImplantCurrency.AdaptiveData) ? fee : 0);
 		StripGrants(pawn, state, perk, perkPurchaseRecord);
 		state.purchasedPerks.Remove(perkPurchaseRecord);
 		PerkPurchaseEngine.ApplyDerivedState(state);
 		comp.InvalidateAggregates();
-		CoMLog.Msg(((Entity)pawn).LabelShort + " had " + ((Def)perk).defName + " removed for " + fee + ((currency == ImplantCurrency.CorticalImprints) ? " CI." : " AD."));
-		Messages.Message(((Def)perk).LabelCap + " removed.", (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.NeutralEvent, false);
+		CoMLog.Msg(pawn.LabelShort + " had " + perk.defName + " removed for " + fee + ((currency == ImplantCurrency.CorticalImprints) ? " CI." : " AD."));
+		Messages.Message(perk.LabelCap + " removed.", (LookTargets)(Thing)(object)pawn, MessageTypeDefOf.NeutralEvent, false);
 		return true;
 	}
 
@@ -108,7 +108,7 @@ public static class PerkRemoval
 			{
 				pawn.story.traits.RemoveTrait(trait, false);
 			}
-			state.ClearGrantedTrait(((Def)perk.grantsTrait).defName);
+			state.ClearGrantedTrait(perk.grantsTrait.defName);
 		}
 		if (perk.grantsHediff != null && !AnotherOwnedPerkGrants(state, perk, perk.grantsHediff) && pawn.health != null && pawn.health.hediffSet != null)
 		{

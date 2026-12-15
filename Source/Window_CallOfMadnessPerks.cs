@@ -48,7 +48,7 @@ public class Window_CallOfMadnessPerks : Window
 	}
 
 	public Window_CallOfMadnessPerks(Pawn pawn, HediffComp_FourfoldImplant comp)
-		: base((IWindowDrawing)null)
+		: base(null)
 	{
 		this.pawn = pawn;
 		this.comp = comp;
@@ -63,12 +63,12 @@ public class Window_CallOfMadnessPerks : Window
 	{
 		if (comp == null)
 		{
-			((Window)this).Close(true);
+            this.Close(true);
 			return;
 		}
 		FourfoldImplantState state = comp.State;
 		Text.Font = (GameFont)2;
-		Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "Fourfold cortical implant - " + ((Entity)pawn).LabelShortCap);
+		Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "Fourfold cortical implant - " + pawn.LabelShortCap);
 		Text.Font = (GameFont)1;
 		DrawBalances(new Rect(0f, 36f, inRect.width, 24f), state);
 		bool flag = PerkPurchaseEngine.PawnCanTransact(pawn, out var why, out var reason);
@@ -140,15 +140,15 @@ public class Window_CallOfMadnessPerks : Window
 		}
 		foreach (KeyValuePair<PawnCapacityDef, float> capacityOffset in aggregates.CapacityOffsets)
 		{
-			list.Add(((Def)capacityOffset.Key).LabelCap + "  " + ((capacityOffset.Value >= 0f) ? "+" : "") + (capacityOffset.Value * 100f).ToString("0.#") + "%");
+			list.Add(capacityOffset.Key.LabelCap + "  " + ((capacityOffset.Value >= 0f) ? "+" : "") + (capacityOffset.Value * 100f).ToString("0.#") + "%");
 		}
 		foreach (KeyValuePair<StatDef, float> offset in aggregates.Offsets)
 		{
-			list.Add(((Def)offset.Key).LabelCap + "  " + ((offset.Value >= 0f) ? "+" : "") + offset.Value.ToString("0.###"));
+			list.Add(offset.Key.LabelCap + "  " + ((offset.Value >= 0f) ? "+" : "") + offset.Value.ToString("0.###"));
 		}
 		foreach (KeyValuePair<StatDef, float> factor in aggregates.Factors)
 		{
-			list.Add(((Def)factor.Key).LabelCap + "  x" + factor.Value.ToString("0.###"));
+			list.Add(factor.Key.LabelCap + "  x" + factor.Value.ToString("0.###"));
 		}
 		list.Sort(StringComparer.Ordinal);
 		if (list.Count == 0)
@@ -156,7 +156,7 @@ public class Window_CallOfMadnessPerks : Window
 			Widgets.Label(new Rect(outRect.x + 8f, outRect.y + 8f, outRect.width - 16f, 60f), "This implant has bought nothing yet, so it changes nothing about its host.");
 			return;
 		}
-		Rect val = new Rect(0f, 0f, outRect.width - 20f, (float)list.Count * 24f + 8f);
+		Rect val = new Rect(0f, 0f, outRect.width - 20f, list.Count * 24f + 8f);
 		Widgets.BeginScrollView(outRect, ref summaryScrollPosition, val, true);
 		float num = 4f;
 		for (int i = 0; i < list.Count; i++)
@@ -254,8 +254,8 @@ public class Window_CallOfMadnessPerks : Window
 					num2 += 8f;
 					Widgets.DrawMenuSection(new Rect(0f, num2, val.width, GroupHeaderHeight));
 					Text.Anchor = (TextAnchor)3;
-					Widgets.Label(new Rect(8f, num2, val.width - 16f, GroupHeaderHeight), ((Def)group).LabelCap);
-					Text.Anchor = (TextAnchor)0;
+					Widgets.Label(new Rect(8f, num2, val.width - 16f, GroupHeaderHeight), group.LabelCap);
+					Text.Anchor = 0;
 					num2 += GroupHeaderHeight;
 					currentDrawGroup = group;
 				}
@@ -282,7 +282,7 @@ public class Window_CallOfMadnessPerks : Window
 		foreach (CallOfMadnessPerkDef candidate in PerkPurchaseEngine.AllPerks())
 		{
 			if (candidate.series == perk.series && candidate.tier > perk.tier &&
-				state.FindPerkRecord(((Def)candidate).defName) != null)
+				state.FindPerkRecord(candidate.defName) != null)
 			{
 				return true;
 			}
@@ -299,7 +299,7 @@ public class Window_CallOfMadnessPerks : Window
 		for (int i = 0; i < perk.prerequisites.Count; i++)
 		{
 			CallOfMadnessPerkDef prerequisite = perk.prerequisites[i];
-			if (prerequisite != null && state.FindPerkRecord(((Def)prerequisite).defName) == null)
+			if (prerequisite != null && state.FindPerkRecord(prerequisite.defName) == null)
 			{
 				return true;
 			}
@@ -369,7 +369,7 @@ public class Window_CallOfMadnessPerks : Window
 			if (!(perks[i].lane != lane) && !perks[i].repeatable && !perks[i].isService)
 			{
 				num2++;
-				if (state.FindPerkRecord(((Def)perks[i]).defName) != null)
+				if (state.FindPerkRecord(perks[i].defName) != null)
 				{
 					num++;
 				}
@@ -377,7 +377,7 @@ public class Window_CallOfMadnessPerks : Window
 		}
 		Text.Anchor = (TextAnchor)3;
 		Widgets.Label(new Rect(rect.x + 8f, rect.y, rect.width - 16f, rect.height), (flag ? "[+]  " : "[-]  ") + lane + ((num2 > 0) ? ("        " + num + " / " + num2 + " installed") : ""));
-		Text.Anchor = (TextAnchor)0;
+		Text.Anchor = 0;
 		if (Widgets.ButtonInvisible(rect, true))
 		{
 			if (flag)
@@ -388,7 +388,7 @@ public class Window_CallOfMadnessPerks : Window
 			{
 				CollapsedLanes.Add(lane);
 			}
-			SoundStarter.PlayOneShotOnCamera(SoundDefOf.Click, (Map)null);
+			SoundStarter.PlayOneShotOnCamera(SoundDefOf.Click, null);
 		}
 		TooltipHandler.TipRegion(rect, (TipSignal)(flag ? "Click to expand this lane." : "Click to collapse this lane."));
 	}
@@ -404,15 +404,15 @@ public class Window_CallOfMadnessPerks : Window
 		{
 			Widgets.DrawHighlight(rect);
 		}
-		bool flag = state.FindPerkRecord(((Def)perk).defName) != null;
+		bool flag = state.FindPerkRecord(perk.defName) != null;
 		bool flag2 = PerkPurchaseEngine.IsInherentFor(pawn, perk);
 		Rect val = new Rect(rect.x + 8f, rect.y + 4f, rect.width - 202f - 16f, rect.height - 8f);
-		Widgets.Label(new Rect(val.x, val.y, val.width, 22f), ((Def)perk).LabelCap + ((perk.tier > 0) ? ("  (tier " + perk.tier + ")") : ""));
+		Widgets.Label(new Rect(val.x, val.y, val.width, 22f), perk.LabelCap + ((perk.tier > 0) ? ("  (tier " + perk.tier + ")") : ""));
 		string text;
 		Color color;
 		if (flag)
 		{
-			text = (state.FindPerkRecord(((Def)perk).defName).inherent ? "Inherent - the host already had this" : "Installed");
+			text = (state.FindPerkRecord(perk.defName).inherent ? "Inherent - the host already had this" : "Installed");
 			color = ColorLibrary.Green;
 		}
 		else if (flag2)
@@ -427,13 +427,13 @@ public class Window_CallOfMadnessPerks : Window
 			color = (perkPurchaseCheck.allowed ? Color.white : BlockColor(perkPurchaseCheck.reason));
 		}
 		GUI.color = color;
-		Text.Font = (GameFont)0;
+		Text.Font = 0;
 		Widgets.Label(new Rect(val.x, val.y + 23f, val.width, 28f), text);
 		Text.Font = (GameFont)1;
 		GUI.color = Color.white;
-		if (!GenText.NullOrEmpty(((Def)perk).description))
+		if (!GenText.NullOrEmpty(perk.description))
 		{
-			TooltipHandler.TipRegion(rect, ((Def)perk).description);
+			TooltipHandler.TipRegion(rect, perk.description);
 		}
 		if (flag)
 		{
@@ -470,10 +470,10 @@ public class Window_CallOfMadnessPerks : Window
 	{
 		float num = rect.y + 12f;
 		float num2 = rect.xMax - 8f;
-		Text.Font = (GameFont)0;
+		Text.Font = 0;
 		Text.Anchor = (TextAnchor)5;
 		Widgets.Label(new Rect(rect.xMax - 202f, num, 58f, 32f), "buy with");
-		Text.Anchor = (TextAnchor)0;
+		Text.Anchor = 0;
 		Text.Font = (GameFont)1;
 		if (inherent)
 		{
@@ -523,21 +523,21 @@ public class Window_CallOfMadnessPerks : Window
 		{
 			Widgets.DrawHighlight(rect);
 		}
-		int currentLevel = state.MasteryLevel(((Def)mastery).defName);
+		int currentLevel = state.MasteryLevel(mastery.defName);
 		int num = MasteryCosts.CostForNextLevel(mastery.costBase, mastery.costPerLevel, currentLevel);
 		string text = ((mastery.costMode == PerkCostMode.ADOnly) ? " AD" : " CI");
 		Rect val = new Rect(rect.x + 8f, rect.y + 4f, rect.width - 202f - 16f, rect.height - 8f);
-		Widgets.Label(new Rect(val.x, val.y, val.width, 22f), ((Def)mastery).LabelCap + "  (level " + currentLevel + ")");
+		Widgets.Label(new Rect(val.x, val.y, val.width, 22f), mastery.LabelCap + "  (level " + currentLevel + ")");
 		PerkPurchaseCheck perkPurchaseCheck = PerkPurchaseEngine.CanPurchaseMasteryLevel(pawn, comp, mastery);
 		string text2 = "Next level: " + num + text + (perkPurchaseCheck.allowed ? "" : ("  -  " + perkPurchaseCheck.ShortMessage));
 		GUI.color = (perkPurchaseCheck.allowed ? Color.white : BlockColor(perkPurchaseCheck.reason));
-		Text.Font = (GameFont)0;
+		Text.Font = 0;
 		Widgets.Label(new Rect(val.x, val.y + 23f, val.width, 28f), text2);
 		Text.Font = (GameFont)1;
 		GUI.color = Color.white;
-		if (!GenText.NullOrEmpty(((Def)mastery).description))
+		if (!GenText.NullOrEmpty(mastery.description))
 		{
-			TooltipHandler.TipRegion(rect, ((Def)mastery).description);
+			TooltipHandler.TipRegion(rect, mastery.description);
 		}
 		if (canTransact)
 		{

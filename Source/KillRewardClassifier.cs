@@ -41,11 +41,11 @@ public static class KillRewardClassifier
 	public static bool TryGetBossOverride(Pawn victim, out int adaptiveData)
 	{
 		adaptiveData = 0;
-		if (victim == null || ((Thing)victim).def == null)
+		if (victim == null || victim.def == null)
 		{
 			return false;
 		}
-		return BossOverrides.TryGetValue(((Def)((Thing)victim).def).defName, out adaptiveData);
+		return BossOverrides.TryGetValue(victim.def.defName, out adaptiveData);
 	}
 
 	public static float CombatPowerOf(Pawn victim)

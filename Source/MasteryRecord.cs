@@ -14,7 +14,7 @@ public class MasteryRecord : IExposable
 
 	public void ExposeData()
 	{
-		Scribe_Values.Look<string>(ref masteryDefName, "masteryDefName", (string)null, false);
+		Scribe_Values.Look<string>(ref masteryDefName, "masteryDefName", null, false);
 		Scribe_Values.Look<int>(ref level, "level", 0, false);
 		Scribe_Values.Look<int>(ref cumulativePaidCI, "cumulativePaidCI", 0, false);
 		Scribe_Values.Look<int>(ref cumulativePaidAD, "cumulativePaidAD", 0, false);

@@ -16,7 +16,7 @@ public class PerkPurchaseRecord : IExposable
 
 	public void ExposeData()
 	{
-		Scribe_Values.Look<string>(ref perkDefName, "perkDefName", (string)null, false);
+		Scribe_Values.Look<string>(ref perkDefName, "perkDefName", null, false);
 		Scribe_Values.Look<int>(ref paidCI, "paidCI", 0, false);
 		Scribe_Values.Look<int>(ref paidAD, "paidAD", 0, false);
 		Scribe_Values.Look<bool>(ref grantedTrait, "grantedTrait", false, false);

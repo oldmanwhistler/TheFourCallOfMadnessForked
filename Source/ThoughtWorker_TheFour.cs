@@ -24,6 +24,6 @@ public class ThoughtWorker_TheFour : ThoughtWorker
 		{
 			return ThoughtState.Inactive;
 		}
-		return ThoughtState.ActiveAtStage(TheFour.StageIndexFor(((Need)need_TheFour).CurLevel));
+		return ThoughtState.ActiveAtStage(TheFour.StageIndexFor(need_TheFour.CurLevel));
 	}
 }
