@@ -53,13 +53,6 @@ public class Window_CallOfMadnessPerks : Window
 		this.pawn = pawn;
 		this.comp = comp;
 		CollapsedLanes.Clear();
-		foreach (CallOfMadnessPerkDef perk in PerkPurchaseEngine.AllPerks())
-		{
-			if (perk.lane != null)
-			{
-				CollapsedLanes.Add(perk.lane);
-			}
-		}
 		base.doCloseX = true;
 		base.forcePause = true;
 		base.absorbInputAroundWindow = true;
@@ -188,19 +181,18 @@ public class Window_CallOfMadnessPerks : Window
 
 	private void DrawBalances(Rect rect, FourfoldImplantState state)
 	{
-		const float buttonWidth = 92f;
+		const float buttonWidth = 122f;
+		const float buttonHeight = 30f;
 		const float buttonGap = 6f;
-		float buttonsWidth = buttonWidth * 2f + buttonGap;
-		Rect balanceRect = new Rect(rect.x, rect.y, rect.width - buttonsWidth - 10f, rect.height);
+		float buttonX = rect.xMax - 260f;
+		Rect balanceRect = new Rect(rect.x, rect.y, rect.width - 270f, rect.height);
 		Widgets.Label(balanceRect, "Cortical imprints " + FormatBalance(state.corticalImprints, state.ciCapacity) + "        Adaptive data " + FormatBalance(state.adaptiveData, state.adCapacity));
-		float buttonY = rect.y - 3f;
-		float collapseX = rect.xMax - buttonWidth;
-		float expandX = collapseX - buttonWidth - buttonGap;
-		if (Widgets.ButtonText(new Rect(expandX, buttonY, buttonWidth, rect.height + 4f), "CoM_ExpandAllLanes".Translate()))
+		float buttonY = rect.y - 2f;
+		if (Widgets.ButtonText(new Rect(buttonX, buttonY, buttonWidth, buttonHeight), "CoM_ExpandAllLanes".Translate()))
 		{
 			CollapsedLanes.Clear();
 		}
-		if (Widgets.ButtonText(new Rect(collapseX, buttonY, buttonWidth, rect.height + 4f), "CoM_CollapseAllLanes".Translate()))
+		if (Widgets.ButtonText(new Rect(buttonX + buttonWidth + buttonGap, buttonY, buttonWidth, buttonHeight), "CoM_CollapseAllLanes".Translate()))
 		{
 			foreach (CallOfMadnessPerkDef perk in PerkPurchaseEngine.AllPerks())
 				if (!string.IsNullOrEmpty(perk.lane)) CollapsedLanes.Add(perk.lane);
@@ -223,7 +215,7 @@ public class Window_CallOfMadnessPerks : Window
 	private void DrawPerkList(Rect outRect, FourfoldImplantState state, bool canTransact)
 	{
 		List<CallOfMadnessPerkDef> list = new List<CallOfMadnessPerkDef>(PerkPurchaseEngine.AllPerks());
-		list.RemoveAll(perk => HasMissingPrerequisite(perk, state));
+		list.RemoveAll(perk => HasMissingPrerequisite(perk, state) || HasHigherTierOwned(perk, state));
 		list.Sort(ComparePerks);
 		if (list.Count == 0)
 		{
@@ -279,6 +271,23 @@ public class Window_CallOfMadnessPerks : Window
 			}
 		}
 		Widgets.EndScrollView();
+	}
+
+	private static bool HasHigherTierOwned(CallOfMadnessPerkDef perk, FourfoldImplantState state)
+	{
+		if (string.IsNullOrEmpty(perk.series))
+		{
+			return false;
+		}
+		foreach (CallOfMadnessPerkDef candidate in PerkPurchaseEngine.AllPerks())
+		{
+			if (candidate.series == perk.series && candidate.tier > perk.tier &&
+				state.FindPerkRecord(((Def)candidate).defName) != null)
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static bool HasMissingPrerequisite(CallOfMadnessPerkDef perk, FourfoldImplantState state)
