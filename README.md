@@ -47,26 +47,35 @@ Craft the Fourfold cortical implant and install it in a colonist. Killing humanl
 - The implant is transferable. Extract it and and give it to the next colonist without losing progression.
 - Have to be out of combat to buy perks.
 
-Use the implant's perk window to buy updates. The control is on the pawn's gizmo bar.
+Access the implant's perk window from the pawn's gizmo bar to buy updates.
 
-- Upgrade/Imprinting - multiply what every kill pays
-- Upgrade/Archive - the capacity that gates everything above
-Rites - repeatable services
-- Combat/Melee - damage, hit chance, dodge, armour penetration
-- Combat/Ranged - aim time, cooldown, shooting accuracy
-- Combat/Attack - raw outgoing damage
-- Combat/Defense - sharp and blunt armour, incoming damage
-Survival - regeneration, hunger, sleep, temperature, immunity
-Mobility - move speed and rough terrain
-Expedition - carrying capacity and caravan pace
-Labor - work speed, mining, learning
-Mind - consciousness and traits the implant writes into the host
-The Four - slow the need or raise its ceiling
-Presence - stop feeding the raid scaler with your pawn's value
-Specials - one-off upgrades, up to refusing to die
+- Upgrades
+  - Imprinting - multiply what every kill pays
+  - Archive - increase storage capacity for imprints
+  - Reforge - lossless conversion from CI to AD and AD to CI
+- Rituals
+  - Appease - satisfy the Four by sacrificing imprints
+  - Commune - slow the need or raise its ceiling
+  - Purge - remove disease
+- Body
+  - Labor - work speed, mining, learning
+  - Survival - regeneration, hunger, sleep, temperature, immunity
+  - Mobility - move speed and rough terrain
+  - Expedition - carrying capacity and caravan pace
+- Combat
+  - Attack - raw outgoing damage
+  - Defense - sharp and blunt armour, incoming damage
+  - Melee - damage, hit chance, dodge, armour penetration
+  - Ranged - aim time, cooldown, shooting accuracy
+- Mind and Presence
+  - Mind - consciousness and traits the implant writes into the host
+  - Presence - stop feeding the raid scaler with your pawn's value
+- Specials
+  - one-off upgrades, up to refusing to die
 
 ## Technical Details
 
+- Safe to upgrade from the 1.6 version of the mod -- all HediffDefs/PerkDefs remain the same.
 - Safe to add to a save in progress but the Knife Believers faction will not be added.
 - Mod settings has a "prepare for mod uninstall" button that will remove all implants and allow you to safely uninstall the mod.
 - Tested with [652 mods](FIXME).
