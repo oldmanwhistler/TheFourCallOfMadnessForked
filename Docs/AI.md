@@ -6,10 +6,13 @@ This is a free mod with an AI disclosure so you can easily avoid it if that is y
 
 - I believe AI was used for the original 1.6 version of The Four: Call of Madness based on the writing style.
 - [Atlas](https://github.com/lordfelixmotosr/atlas)
-  - scaffolding, publishing, reviewing, testing, machine translation
+  - scaffolding, testing, machine translation, publishing
 - GTP-6 Luna
   - Converting to 1.6
   - Icons
+  - Feature changes
+- VS Code + Github Copilot + MAI + Reshaper
+  - C#
 
 ## Anti-AI
 
