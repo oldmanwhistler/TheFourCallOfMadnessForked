@@ -6,6 +6,25 @@ namespace CallOfMadness;
 
 public class Recipe_RemoveFourfoldImplant : Recipe_RemoveImplant
 {
+	// This is called by ModSettings
+	public static bool RemoveForUninstall(Pawn pawn)
+	{
+		Hediff implant = ImplantTransfer.FindImplantHediff(pawn);
+		if (implant == null)
+		{
+			return false;
+		}
+		HediffComp_FourfoldImplant implantComp = ImplantTransfer.CompOf(implant);
+		if (implantComp == null)
+		{
+			CoMLog.Error(pawn.LabelShort + " has the implant hediff but no state comp; aborting uninstall cleanup.");
+			return false;
+		}
+		ImplantTransfer.StripHostConfiguration(pawn, implantComp.State);
+		pawn.health.RemoveHediff(implant);
+		return true;
+	}
+
 	public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
 	{
 		Hediff val = ImplantTransfer.FindImplantHediff(pawn);

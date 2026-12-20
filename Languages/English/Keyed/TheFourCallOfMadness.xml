@@ -2,4 +2,7 @@
 <LanguageData>
   <CoM_ExpandAllLanes>Expand all</CoM_ExpandAllLanes>
   <CoM_CollapseAllLanes>Collapse all</CoM_CollapseAllLanes>
+  <CoM_PrepareForUninstallButton>Prepare for mod uninstall</CoM_PrepareForUninstallButton>
+  <CoM_PrepareForUninstallConfirm>This will remove the Fourfold implant from every pawn currently in the game and remove its granted perks and traits. Implant contents will be destroyed and cannot be recovered. Continue?</CoM_PrepareForUninstallConfirm>
+  <CoM_PrepareForUninstallDone>Uninstall preparation complete. Implants removed: {0}.</CoM_PrepareForUninstallDone>
 </LanguageData>
