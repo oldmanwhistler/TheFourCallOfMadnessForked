@@ -28,7 +28,7 @@ public static class Patch_HealthTracker_ShouldBeDead_Immortality
 
 	private static bool CoreIsGone(Pawn pawn)
 	{
-		BodyPartRecord val = ((pawn.RaceProps != null && pawn.RaceProps.body != null) ? pawn.RaceProps.body.corePart : null);
+		BodyPartRecord? val = ((pawn.RaceProps != null && pawn.RaceProps.body != null) ? pawn.RaceProps.body.corePart : null);
 		if (val == null)
 		{
 			return false;
@@ -37,7 +37,7 @@ public static class Patch_HealthTracker_ShouldBeDead_Immortality
 		{
 			return true;
 		}
-		return PawnCapacityUtility.CalculatePartEfficiency(pawn.health.hediffSet, val, false, (List<PawnCapacityUtility.CapacityImpactor>)null) <= 0.0001f;
+		return PawnCapacityUtility.CalculatePartEfficiency(pawn.health.hediffSet, val, false, null) <= 0.0001f;
 	}
 
 	private static void BeginReconstituting(Pawn pawn)

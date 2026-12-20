@@ -51,9 +51,9 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 		{
 			return null;
 		}
-		ThingDef val = (def.MadeFromStuff ? (stuff ?? GenStuff.DefaultStuffFor((BuildableDef)(object)def)) : null);
+		ThingDef? val = (def.MadeFromStuff ? (stuff ?? GenStuff.DefaultStuffFor((BuildableDef)(object)def)) : null);
 		Thing val2 = ThingMaker.MakeThing(def, val);
-		Apparel val3 = (Apparel)(object)((val2 is Apparel) ? val2 : null);
+		Apparel? val3 = val2 as Apparel;
 		if (val3 == null)
 		{
 			CoMLog.Warn(def.defName + " is listed as scenario apparel but is not Apparel.");

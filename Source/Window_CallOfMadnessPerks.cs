@@ -224,8 +224,8 @@ public class Window_CallOfMadnessPerks : Window
 		}
 		List<CallOfMadnessPerkLaneGroupDef> groups = DefDatabase<CallOfMadnessPerkLaneGroupDef>.AllDefsListForReading;
 		float num = 0f;
-		string text = null;
-		CallOfMadnessPerkLaneGroupDef currentGroup = null;
+		string? text = null;
+		CallOfMadnessPerkLaneGroupDef? currentGroup = null;
 		for (int i = 0; i < list.Count; i++)
 		{
 			CallOfMadnessPerkLaneGroupDef group = GroupForLane(list[i].lane, groups);
@@ -241,8 +241,8 @@ public class Window_CallOfMadnessPerks : Window
 		Rect val = new Rect(0f, 0f, outRect.width - 20f, num);
 		Widgets.BeginScrollView(outRect, ref scrollPosition, val, true);
 		float num2 = 0f;
-		string text2 = null;
-		CallOfMadnessPerkLaneGroupDef currentDrawGroup = null;
+		string? text2 = null;
+		CallOfMadnessPerkLaneGroupDef? currentDrawGroup = null;
 		for (int j = 0; j < list.Count; j++)
 		{
 			CallOfMadnessPerkDef callOfMadnessPerkDef = list[j];

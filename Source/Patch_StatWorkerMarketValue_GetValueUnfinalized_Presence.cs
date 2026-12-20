@@ -14,7 +14,7 @@ public static class Patch_StatWorkerMarketValue_GetValueUnfinalized_Presence
 			return;
 		}
 		Thing thing = req.Thing;
-		Pawn val = (Pawn)(object)((thing is Pawn) ? thing : null);
+		Pawn? val = thing as Pawn;
 		if (val != null)
 		{
 			PerkAggregates perkAggregates = ImplantTransfer.AggregatesFor(val);

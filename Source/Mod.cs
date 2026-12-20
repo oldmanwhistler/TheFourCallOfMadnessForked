@@ -1,10 +1,10 @@
 using Verse;
 
-namespace TheFourCallOfMadnessUnofficialFork
+namespace TheFourCallOfMadnessOMWFork
 {
-    public class TheFourCallOfMadnessUnofficialForkMod : Mod
+    public class TheFourCallOfMadnessOMWForkMod : Mod
     {
-        public TheFourCallOfMadnessUnofficialForkMod(ModContentPack content) : base(content)
+        public TheFourCallOfMadnessOMWForkMod(ModContentPack content) : base(content)
         {
             Log.Message($"[{content.Name}] loaded.");
         }

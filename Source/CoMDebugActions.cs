@@ -41,7 +41,7 @@ public static class CoMDebugActions
 		for (int i = 0; i < thingList.Count; i++)
 		{
 			Thing val = thingList[i];
-			Pawn val2 = (Pawn)(object)((val is Pawn) ? val : null);
+			Pawn? val2 = val as Pawn;
 			if (val2 != null)
 			{
 				HediffComp_FourfoldImplant hediffComp_FourfoldImplant = ImplantTransfer.FindImplantComp(val2);
@@ -90,7 +90,7 @@ public static class CoMDebugActions
 	[DebugAction(Category, nameof(GrantPoints), actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void GrantPoints(Pawn pawn)
 	{
-		HediffComp_FourfoldImplant comp = RequireImplant(pawn);
+		HediffComp_FourfoldImplant? comp = RequireImplant(pawn);
 		if (comp == null)
 		{
 			return;
@@ -146,7 +146,7 @@ public static class CoMDebugActions
 	[DebugAction(Category, nameof(SetTheFourLevel), actionType = DebugActionType.ToolMapForPawns, allowedGameStates = AllowedGameStates.PlayingOnMap)]
 	private static void SetTheFourLevel(Pawn pawn)
 	{
-		HediffComp_FourfoldImplant comp = RequireImplant(pawn);
+		HediffComp_FourfoldImplant? comp = RequireImplant(pawn);
 		if (comp == null)
 		{
 			return;
@@ -201,7 +201,7 @@ public static class CoMDebugActions
 	private static void SampleKnifeBelievers()
 	{
 		PawnKindDef coM_KnifeBeliever = CoM_PawnKindDefOf.CoM_KnifeBeliever;
-		Faction val = ((Find.FactionManager == null) ? null : Find.FactionManager.FirstFactionOfDef(CoM_FactionDefOf.CoM_KnifeBelievers));
+		Faction? val = ((Find.FactionManager == null) ? null : Find.FactionManager.FirstFactionOfDef(CoM_FactionDefOf.CoM_KnifeBelievers));
 		int num = 0;
 		int num2 = 0;
 		int num3 = 0;
@@ -212,7 +212,7 @@ public static class CoMDebugActions
 		int num8 = 0;
 		for (int i = 0; i < 300; i++)
 		{
-			Pawn val2 = PawnGenerator.GeneratePawn(new PawnGenerationRequest(coM_KnifeBeliever, val, (PawnGenerationContext)2, (PlanetTile?)PlanetTile.Invalid, true, false, false, true, false, 1f, false, true, false, true, true, false, false, false, false, 0f, 0f, null, 1f, (Predicate<Pawn>)null, (Predicate<Pawn>)null, (IEnumerable<TraitDef>)null, (IEnumerable<TraitDef>)null, null, null, null, null, null, null, null, null, false, false, false, false, (List<GeneDef>)null, (List<GeneDef>)null, null, null, (List<XenotypeDef>)null, 0f, (DevelopmentalStage)8, (Func<XenotypeDef, PawnKindDef>)null, null, null, false, false, false, -1, 0, false));
+			Pawn? val2 = PawnGenerator.GeneratePawn(new PawnGenerationRequest(coM_KnifeBeliever, val, (PawnGenerationContext)2, (PlanetTile?)PlanetTile.Invalid, true, false, false, true, false, 1f, false, true, false, true, true, false, false, false, false, 0f, 0f, null, 1f, null, null, null, null, null, null, null, null, null, null, null, null, false, false, false, false, null, null, null, null, null, 0f, (DevelopmentalStage)8, null, null, null, false, false, false, -1, 0, false));
 			if (val2 == null)
 			{
 				continue;
@@ -253,7 +253,7 @@ public static class CoMDebugActions
 					num4++;
 				}
 			}
-			ThingWithComps val3 = ((val2.equipment == null) ? null : val2.equipment.Primary);
+			ThingWithComps? val3 = ((val2.equipment == null) ? null : val2.equipment.Primary);
 			if (val3 != null && val3.def == ThingDef.Named("MeleeWeapon_Knife") && val3.Stuff == ThingDefOf.Steel)
 			{
 				num5++;
@@ -270,9 +270,9 @@ public static class CoMDebugActions
 		return count + "/" + (int)of + "  " + (count / of * 100f).ToString("0.0") + "%";
 	}
 
-	private static HediffComp_FourfoldImplant RequireImplant(Pawn pawn)
+	private static HediffComp_FourfoldImplant? RequireImplant(Pawn pawn)
 	{
-		HediffComp_FourfoldImplant obj = ((pawn == null) ? null : ImplantTransfer.FindImplantComp(pawn));
+		HediffComp_FourfoldImplant? obj = ((pawn == null) ? null : ImplantTransfer.FindImplantComp(pawn));
 		if (obj == null)
 		{
 			Messages.Message(((pawn == null) ? "That" : pawn.LabelShortCap) + " has no fourfold cortical implant.", MessageTypeDefOf.RejectInput, false);
@@ -280,8 +280,12 @@ public static class CoMDebugActions
 		return obj;
 	}
 
-	private static void Report(HediffComp_FourfoldImplant comp, string what)
+	private static void Report(HediffComp_FourfoldImplant? comp, string what)
 	{
+		if (comp == null)
+		{
+			return;
+		}
 		FourfoldImplantState state = comp.State;
 		string text = what + " -> " + state.corticalImprints + "/" + state.ciCapacity + " CI, " + state.adaptiveData + "/" + state.adCapacity + " AD, The Four " + Mathf.RoundToInt(state.theFourLevel * 100f) + "/100";
 		CoMLog.Msg(text);
@@ -300,7 +304,7 @@ public static class CoMDebugActions
 			.Append(CEBridge.ProfileLabel)
 			.Append(")\n");
 		stringBuilder.Append("  CoM_ArmorPiercingFists hediff present: ").Append(pawn.health != null && pawn.health.hediffSet != null && pawn.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamedSilentFail("CoM_ArmorPiercingFists"), false)).Append('\n');
-		PerkAggregates perkAggregates = ImplantTransfer.AggregatesFor(pawn);
+		PerkAggregates? perkAggregates = ImplantTransfer.AggregatesFor(pawn);
 		stringBuilder.Append("  aggregate MeleeArmorPenetration: ").Append((perkAggregates == null) ? "no implant" : perkAggregates.MeleeArmorPenetration.ToString()).Append('\n');
 		AppendTools(stringBuilder, "race", (pawn.def == null) ? null : pawn.def.tools);
 		if (pawn.health != null && pawn.health.hediffSet != null)
@@ -309,7 +313,7 @@ public static class CoMDebugActions
 			for (int i = 0; i < hediffs.Count; i++)
 			{
 				Hediff val = hediffs[i];
-				HediffWithComps val2 = (HediffWithComps)(object)((val is HediffWithComps) ? val : null);
+				HediffWithComps? val2 = val as HediffWithComps;
 				if (val2 == null || val2.comps == null)
 				{
 					continue;
@@ -317,11 +321,11 @@ public static class CoMDebugActions
 				for (int j = 0; j < val2.comps.Count; j++)
 				{
 					HediffComp val3 = val2.comps[j];
-					HediffComp_VerbGiver val4 = (HediffComp_VerbGiver)(object)((val3 is HediffComp_VerbGiver) ? val3 : null);
+					HediffComp_VerbGiver? val4 = val3 as HediffComp_VerbGiver;
 					if (val4 != null)
 					{
 						HediffCompProperties props = val4.props;
-						HediffCompProperties_VerbGiver val5 = (HediffCompProperties_VerbGiver)(object)((props is HediffCompProperties_VerbGiver) ? props : null);
+						HediffCompProperties_VerbGiver? val5 = props as HediffCompProperties_VerbGiver;
 						if (val5 != null)
 						{
 							AppendTools(stringBuilder, "hediff " + hediffs[i].def.defName, val5.tools);
@@ -334,7 +338,7 @@ public static class CoMDebugActions
 		Messages.Message("Melee tools written to the log.", MessageTypeDefOf.NeutralEvent, false);
 	}
 
-	private static void AppendTools(StringBuilder sb, string source, List<Tool> tools)
+	private static void AppendTools(StringBuilder sb, string source, List<Tool>? tools)
 	{
 		if (tools == null || tools.Count == 0)
 		{

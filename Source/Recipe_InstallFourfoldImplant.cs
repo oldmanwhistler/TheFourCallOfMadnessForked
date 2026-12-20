@@ -30,7 +30,7 @@ public class Recipe_InstallFourfoldImplant : Recipe_InstallImplant
 			CoMLog.Msg("Forcing installation failure on " + pawn.LabelShort + " (dev override).");
 			return;
 		}
-		FourfoldImplantState fourfoldImplantState = ImplantTransfer.FindImplantIngredient(ingredients)?.State;
+		FourfoldImplantState? fourfoldImplantState = ImplantTransfer.FindImplantIngredient(ingredients)?.State;
 		base.ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
 		HediffComp_FourfoldImplant hediffComp_FourfoldImplant = ImplantTransfer.FindImplantComp(pawn);
 		if (hediffComp_FourfoldImplant == null)

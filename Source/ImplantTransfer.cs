@@ -37,7 +37,7 @@ public static class ImplantTransfer
 
 	public static HediffComp_FourfoldImplant CompOf(Hediff hediff)
 	{
-		HediffWithComps val = (HediffWithComps)(object)((hediff is HediffWithComps) ? hediff : null);
+		HediffWithComps? val = hediff as HediffWithComps;
 		if (val != null)
 		{
 			return HediffUtility.TryGetComp<HediffComp_FourfoldImplant>((Hediff)(object)val);
@@ -133,14 +133,14 @@ public static class ImplantTransfer
 
 	public static bool TryPlaceImplantNear(Pawn pawn, Thing implant)
 	{
-		Map mapHeld = pawn.MapHeld;
+		Map? mapHeld = pawn.MapHeld;
 		if (mapHeld != null)
 		{
-			return GenPlace.TryPlaceThing(implant, pawn.PositionHeld, mapHeld, (ThingPlaceMode)1, (Action<Thing, int>)null, null, null, 1);
+			return GenPlace.TryPlaceThing(implant, pawn.PositionHeld, mapHeld, ThingPlaceMode.Near, null, null, null, 1);
 		}
 		if (CaravanUtility.IsCaravanMember(pawn))
 		{
-			Caravan caravan = CaravanUtility.GetCaravan((Thing)(object)pawn);
+			Caravan? caravan = CaravanUtility.GetCaravan((Thing)(object)pawn);
 			if (caravan != null)
 			{
 				CaravanInventoryUtility.GiveThing(caravan, implant);

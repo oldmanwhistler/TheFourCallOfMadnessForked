@@ -27,7 +27,7 @@ public static class TheFourRewards
 		{
 			return;
 		}
-		Need_TheFour need_TheFour = ((host.needs == null) ? null : host.needs.TryGetNeed<Need_TheFour>());
+		Need_TheFour? need_TheFour = ((host.needs == null) ? null : host.needs.TryGetNeed<Need_TheFour>());
 		if (need_TheFour != null && !need_TheFour.IsDormant)
 		{
 			need_TheFour.Notify_CloseRangeDeath(victimClass);

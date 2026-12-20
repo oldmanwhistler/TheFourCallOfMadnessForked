@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AssemblyName>TheFourCallOfMadnessUnofficialFork</AssemblyName>
-    <RootNamespace>TheFourCallOfMadnessUnofficialFork</RootNamespace>
+    <AssemblyName>TheFourCallOfMadnessOMWFork</AssemblyName>
+    <RootNamespace>TheFourCallOfMadnessOMWFork</RootNamespace>
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

@@ -82,7 +82,7 @@ public class HediffComp_Reconstituting : HediffComp
 
 	private void HoldMetabolism(Pawn pawn)
 	{
-		Need_Food val = ((pawn.needs != null) ? pawn.needs.food : null);
+		Need_Food? val = ((pawn.needs != null) ? pawn.needs.food : null);
 		if (val != null)
 		{
 			if (heldFoodLevel < 0f)
@@ -185,7 +185,7 @@ public class HediffComp_Reconstituting : HediffComp
 
 	private static bool ChargeFoodCost(Pawn pawn)
 	{
-		Need_Food val = ((pawn.needs != null) ? pawn.needs.food : null);
+		Need_Food? val = ((pawn.needs != null) ? pawn.needs.food : null);
 		if (val == null)
 		{
 			return false;
@@ -203,7 +203,7 @@ public class HediffComp_Reconstituting : HediffComp
 		for (int i = 0; i < hediffs.Count; i++)
 		{
 			Hediff val = hediffs[i];
-			Hediff_MissingPart val2 = (Hediff_MissingPart)(object)((val is Hediff_MissingPart) ? val : null);
+			Hediff_MissingPart? val2 = val as Hediff_MissingPart;
 			if (val2 != null && val2.Part != null)
 			{
 				list.Add(val2.Part);

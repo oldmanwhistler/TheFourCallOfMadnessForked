@@ -20,7 +20,7 @@ public class ScenPart_FourfoldImplant : ScenPart_PawnModifier
 	{
 		if (pawn != null && pawn.health != null && pawn.health.hediffSet != null && pawn.RaceProps != null && pawn.RaceProps.Humanlike && (pawn.ageTracker == null || pawn.ageTracker.AgeBiologicalYears >= 13) && ImplantTransfer.FindImplantHediff(pawn) == null)
 		{
-			BodyPartRecord val = ((pawn.RaceProps != null && pawn.RaceProps.body != null) ? pawn.RaceProps.body.corePart : null);
+			BodyPartRecord? val = ((pawn.RaceProps != null && pawn.RaceProps.body != null) ? pawn.RaceProps.body.corePart : null);
 			if (val == null)
 			{
 				CoMLog.Warn("Scenario tried to implant " + pawn.LabelShort + ", who has no core body part to seat it in.");
