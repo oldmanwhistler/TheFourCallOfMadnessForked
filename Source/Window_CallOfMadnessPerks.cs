@@ -55,7 +55,8 @@ public class Window_CallOfMadnessPerks : Window
 	{
 		this.pawn = pawn;
 		this.comp = comp;
-		this.allPerkDefs = new List<CallOfMadnessPerkDef>(PerkPurchaseEngine.AllPerks());		
+		this.allPerkDefs = new List<CallOfMadnessPerkDef>(PerkPurchaseEngine.AllPerks());
+		LogUngroupedPerkLanes();
 		CollapsedLanes.Clear();
 		base.doCloseX = true;
 		base.forcePause = true;
@@ -340,6 +341,19 @@ public class Window_CallOfMadnessPerks : Window
 			return a.uiOrder.CompareTo(b.uiOrder);
 		}
 		return a.tier.CompareTo(b.tier);
+	}
+
+	private void LogUngroupedPerkLanes()
+	{
+		List<CallOfMadnessPerkLaneGroupDef> groups = DefDatabase<CallOfMadnessPerkLaneGroupDef>.AllDefsListForReading;
+		for (int i = 0; i < allPerkDefs.Count; i++)
+		{
+			CallOfMadnessPerkDef perk = allPerkDefs[i];
+			if (GroupForLane(perk.lane, groups) == null)
+			{
+				Log.Error(perk.defName + " lane is does not belong to any LaneGroups");
+			}
+		}
 	}
 
 	private static CallOfMadnessPerkLaneGroupDef GroupForLane(string lane, List<CallOfMadnessPerkLaneGroupDef> groups)
