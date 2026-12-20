@@ -16,7 +16,7 @@
 
 ## Inspiration
 
-Original mod for [RimWorld 1.6 by Fiery Turtle](https://steamcommunity.com/sharedfiles/filedetails/?id=3781846685). I've been playing it in every playthrough since it came out.
+The Four: Call of Madness is a mod for [RimWorld 1.6 by Fiery Turtle](https://steamcommunity.com/sharedfiles/filedetails/?id=3781846685) in Aug 2026. I'd been playing it in every playthrough since it came out. It seems like the original author no longer plays RimWorld so I decided to continue it for 1.7 and make some usability changes to make it less cumbersome to buy perks.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ Original mod for [RimWorld 1.6 by Fiery Turtle](https://steamcommunity.com/share
 These aren't required but they unlock additional content.
 
 - Anomaly DLC - required for regeneration perk.
-- Combat Extended is strongly recommended. The mod detects CE and switches to its armour, penetration, aiming and reload values, and several combat perks are tuned around CE's numbers. It runs correctly without CE.
+- Combat Extended - The mod detects CE and switches to its armour, penetration, aiming and reload values, and several combat perks are tuned around CE's numbers.
 
 ## What is the cortical implant?
 
@@ -87,4 +87,4 @@ FIXME
 
 ![Splash](FIXME)
 
-keywords: bloodthirst, progression, numberslop
+keywords: bloodthirst, progression fantasy, litrpg, isekai, numberslop
