@@ -6,7 +6,6 @@ namespace CallOfMadness;
 
 public static class PerkRemoval
 {
-	public const string RemovableLane = "Special";
 
 	public static bool IsRemovable(CallOfMadnessPerkDef perk)
 	{
