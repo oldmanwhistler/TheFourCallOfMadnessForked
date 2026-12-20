@@ -9,11 +9,23 @@ namespace CallOfMadness;
 
 public class Window_CallOfMadnessPerks : Window
 {
+	private const float RowHeight = 56f;
+
 	private const float LaneHeaderHeight = 32f;
+
+	private const float LaneGapAbove = 14f;
 
 	private const float GroupHeaderHeight = 30f;
 
 	private const float LaneGapBelow = 6f;
+
+	private const float HeaderBlockHeight = 78f;
+
+	private const float CurrencyButtonWidth = 66f;
+
+	private const float BuyWithLabelWidth = 58f;
+
+	private const float RightBlockWidth = 202f;
 
 	private static readonly HashSet<string> CollapsedLanes = new HashSet<string>();
 
@@ -30,12 +42,20 @@ public class Window_CallOfMadnessPerks : Window
 	// all the perk defs, cached for performance
 	private readonly List<CallOfMadnessPerkDef> allPerkDefs;
 
+	public override Vector2 InitialSize
+	{
+		get
+		{
+			return new Vector2(920f, 740f);
+		}
+	}
+
 	public Window_CallOfMadnessPerks(Pawn pawn, HediffComp_FourfoldImplant comp)
 		: base(null)
 	{
 		this.pawn = pawn;
 		this.comp = comp;
-		this.allPerkDefs = new List<CallOfMadnessPerkDef>(PerkPurchaseEngine.AllPerks());
+		this.allPerkDefs = new List<CallOfMadnessPerkDef>(PerkPurchaseEngine.AllPerks());		
 		CollapsedLanes.Clear();
 		base.doCloseX = true;
 		base.forcePause = true;
@@ -346,9 +366,10 @@ public class Window_CallOfMadnessPerks : Window
 		{
 			Widgets.DrawHighlight(rect);
 		}
+
+		// this draws the lane name and the installed/total count of perks in that lane
 		int num = 0;
 		int num2 = 0;
-		
 		for (int i = 0; i < allPerkDefs.Count; i++)
 		{
 			if (!(allPerkDefs[i].lane != lane) && !allPerkDefs[i].repeatable && !allPerkDefs[i].isService)
