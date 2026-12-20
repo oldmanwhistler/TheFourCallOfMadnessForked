@@ -387,7 +387,7 @@
        switched off these are hidden and inert, and NOT refunded. -->
 
   <CallOfMadness.CallOfMadnessPerkDef Name="CoM_DeeperWellBase" Abstract="True">
-    <lane>Special</lane>
+    <lane>Commune</lane>
     <series>CoM_TheFour_Ceiling</series>
     <requiresSettingTheFour>true</requiresSettingTheFour>
     <costMode>CIOnly</costMode>

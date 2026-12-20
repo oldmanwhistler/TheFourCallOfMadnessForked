@@ -4,8 +4,17 @@
     <defName>CoM_LaneGroup_Upgrades</defName>
     <label>Upgrades</label>
     <uiOrder>0</uiOrder>
-    <lanes><li>Cortical imprinting</li><li>Adaptive imprinting</li><li>Archive</li><li>Rites</li></lanes>
+    <lanes><li>Cortical imprinting</li><li>Adaptive imprinting</li><li>Archive</li><li>Reforge</li></lanes>
   </CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+
+  <CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+    <defName>CoM_LaneGroup_Rituals</defName>
+    <label>Rituals</label>
+    <uiOrder>50</uiOrder>
+    <lanes><li>Appease</li><li>Commune</li><li>Rites</li></lanes>
+  </CallOfMadness.CallOfMadnessPerkLaneGroupDef>
+
+
   <CallOfMadness.CallOfMadnessPerkLaneGroupDef>
     <defName>CoM_LaneGroup_Body</defName>
     <label>Body</label>

@@ -31,7 +31,7 @@
        a kill count: 2, 3, 4, 6, 9, 13, 21, 24, 28, 34, 40, 46, 52, 58, 64. -->
 
   <CallOfMadness.CallOfMadnessPerkDef Name="CoM_TheFourPatienceBase" Abstract="True">
-    <lane>The Four</lane>
+    <lane>Commune</lane>
     <series>CoM_TheFour_Patience</series>
     <requiresSettingTheFour>true</requiresSettingTheFour>
     <costMode>CIOnly</costMode>

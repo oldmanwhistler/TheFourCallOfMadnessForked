@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
+  <!-- Transmutation -->
+
   <!-- RITES: things the implant will do for you, once, for a price.
 
        Not perks. A service is bought, takes effect immediately, and leaves no record - which
@@ -57,12 +59,38 @@
        need Expanded Archive before the implant can process them at all. -->
 
   <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_TranscribeToData</defName>
+    <label>transcribe to data</label>
+    <description>A captured pattern is broken down into something the implant can use on anything that is not a person. Most of what made it a person does not survive.\n\nSpends 1 cortical imprint. Returns 8 adaptive data.\n\nThis is the archive's own exchange rate - the same points, in the other currency. Nothing is lost and nothing is made.</description>
+    <lane>Reforge</lane>
+    <tier>1</tier>
+    <uiOrder>0</uiOrder>
+    <isService>true</isService>
+    <costMode>CIOnly</costMode>
+    <costCI>1</costCI>
+    <serviceGrantAD>8</serviceGrantAD>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
+    <defName>CoM_DistilToImprints</defName>
+    <label>distil to imprints</label>
+    <description>Enough observation of enough dying things adds up to something almost like a mind. The four are not impressed by it.\n\nSpends 8 adaptive data. Returns 1 cortical imprint.\n\nThis is the archive's own exchange rate - the same points, in the other currency. Nothing is lost and nothing is made.</description>
+    <lane>Reforge</lane>
+    <tier>1</tier>
+    <uiOrder>5</uiOrder>
+    <isService>true</isService>
+    <costMode>ADOnly</costMode>
+    <costAD>8</costAD>
+    <serviceGrantCI>1</serviceGrantCI>
+  </CallOfMadness.CallOfMadnessPerkDef>
+
+  <CallOfMadness.CallOfMadnessPerkDef>
     <defName>CoM_OfferImprints</defName>
     <label>offer imprints</label>
     <description>The host gives back a captured pattern rather than a body. It is not what the four asked for, and they take it anyway.\n\nSpends 1 cortical imprint. The Four +18.\n\nCan be used as often as you can pay for it.</description>
-    <lane>Rites</lane>
+    <lane>Appease</lane>
     <tier>1</tier>
-    <uiOrder>0</uiOrder>
+    <uiOrder>10</uiOrder>
     <isService>true</isService>
     <requiresSettingTheFour>true</requiresSettingTheFour>
     <costMode>CIOnly</costMode>
@@ -74,40 +102,14 @@
     <defName>CoM_OfferData</defName>
     <label>offer data</label>
     <description>Adaptive data is not a mind and the four know the difference. They accept it the way a creditor accepts small coins.\n\nSpends 8 adaptive data. The Four +8.\n\nCan be used as often as you can pay for it.</description>
-    <lane>Rites</lane>
+    <lane>Appease</lane>
     <tier>1</tier>
-    <uiOrder>5</uiOrder>
+    <uiOrder>15</uiOrder>
     <isService>true</isService>
     <requiresSettingTheFour>true</requiresSettingTheFour>
     <costMode>ADOnly</costMode>
     <costAD>8</costAD>
     <serviceTheFourGain>8</serviceTheFourGain>
-  </CallOfMadness.CallOfMadnessPerkDef>
-
-  <CallOfMadness.CallOfMadnessPerkDef>
-    <defName>CoM_TranscribeToData</defName>
-    <label>transcribe to data</label>
-    <description>A captured pattern is broken down into something the implant can use on anything that is not a person. Most of what made it a person does not survive.\n\nSpends 1 cortical imprint. Returns 8 adaptive data.\n\nThis is the archive's own exchange rate - the same points, in the other currency. Nothing is lost and nothing is made.</description>
-    <lane>Rites</lane>
-    <tier>2</tier>
-    <uiOrder>10</uiOrder>
-    <isService>true</isService>
-    <costMode>CIOnly</costMode>
-    <costCI>1</costCI>
-    <serviceGrantAD>8</serviceGrantAD>
-  </CallOfMadness.CallOfMadnessPerkDef>
-
-  <CallOfMadness.CallOfMadnessPerkDef>
-    <defName>CoM_DistilToImprints</defName>
-    <label>distil to imprints</label>
-    <description>Enough observation of enough dying things adds up to something almost like a mind. The four are not impressed by it.\n\nSpends 8 adaptive data. Returns 1 cortical imprint.\n\nThis is the archive's own exchange rate - the same points, in the other currency. Nothing is lost and nothing is made.</description>
-    <lane>Rites</lane>
-    <tier>2</tier>
-    <uiOrder>15</uiOrder>
-    <isService>true</isService>
-    <costMode>ADOnly</costMode>
-    <costAD>8</costAD>
-    <serviceGrantCI>1</serviceGrantCI>
   </CallOfMadness.CallOfMadnessPerkDef>
 
   <CallOfMadness.CallOfMadnessPerkDef>
