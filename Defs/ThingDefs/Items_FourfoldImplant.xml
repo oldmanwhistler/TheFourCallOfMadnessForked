@@ -18,10 +18,9 @@
       <li>BodyPartsUltra</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Health/HealthItem</texPath>
+      <texPath>Things/Item/TheFour/FourfoldImplant</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.80</drawSize>
-      <color>(120, 78, 78)</color>
     </graphicData>
 
     <!-- Every implant carries unique state (points, The Four level, save version), so two
