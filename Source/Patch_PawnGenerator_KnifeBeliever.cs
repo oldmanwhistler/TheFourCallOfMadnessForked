@@ -19,6 +19,7 @@ public static class Patch_PawnGenerator_KnifeBeliever
 		PawnKindDef kindDef = __result.kindDef;
 		if (kindDef != null && (kindDef == CoM_PawnKindDefOf.CoM_KnifeBeliever || kindDef == CoM_PawnKindDefOf.CoM_KnifeBeliever_Veteran || kindDef == CoM_PawnKindDefOf.CoM_KnifeBeliever_First))
 		{
+			ApplyRandomXenotype(__result);
 			ApplyBodyType(__result);
 			if (kindDef == CoM_PawnKindDefOf.CoM_KnifeBeliever_Veteran)
 			{
@@ -30,6 +31,18 @@ public static class Patch_PawnGenerator_KnifeBeliever
 				ApplyMeleePassion(__result);
 				ApplyBloodlust(__result);
 			}
+		}
+	}
+
+	private static void ApplyRandomXenotype(Pawn pawn)
+	{
+		if (!ModsConfig.BiotechActive || pawn.genes == null)
+		{
+			return;
+		}
+		if (DefDatabase<XenotypeDef>.AllDefsListForReading is { Count: > 0 } xenotypes)
+		{
+			pawn.genes.SetXenotype(xenotypes.RandomElement());
 		}
 	}
 
