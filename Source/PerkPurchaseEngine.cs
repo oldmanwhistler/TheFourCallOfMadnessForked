@@ -62,7 +62,7 @@ public static class PerkPurchaseEngine
 			why = "The host is downed.";
 			return false;
 		}
-		if (!RestUtility.Awake(pawn))
+		if (!pawn.health.capacities.CanBeAwake)
 		{
 			why = "The host is unconscious.";
 			return false;
