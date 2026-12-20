@@ -9,23 +9,11 @@ namespace CallOfMadness;
 
 public class Window_CallOfMadnessPerks : Window
 {
-	private const float RowHeight = 56f;
-
 	private const float LaneHeaderHeight = 32f;
-
-	private const float LaneGapAbove = 14f;
 
 	private const float GroupHeaderHeight = 30f;
 
 	private const float LaneGapBelow = 6f;
-
-	private const float HeaderBlockHeight = 78f;
-
-	private const float CurrencyButtonWidth = 66f;
-
-	private const float BuyWithLabelWidth = 58f;
-
-	private const float RightBlockWidth = 202f;
 
 	private static readonly HashSet<string> CollapsedLanes = new HashSet<string>();
 
@@ -38,14 +26,6 @@ public class Window_CallOfMadnessPerks : Window
 	private Vector2 summaryScrollPosition;
 
 	private static bool showingSummary;
-
-	public override Vector2 InitialSize
-	{
-		get
-		{
-			return new Vector2(920f, 740f);
-		}
-	}
 
 	public Window_CallOfMadnessPerks(Pawn pawn, HediffComp_FourfoldImplant comp)
 		: base(null)
