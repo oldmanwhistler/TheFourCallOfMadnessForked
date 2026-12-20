@@ -27,11 +27,15 @@ public class Window_CallOfMadnessPerks : Window
 
 	private static bool showingSummary;
 
+	// all the perk defs, cached for performance
+	private readonly List<CallOfMadnessPerkDef> allPerkDefs;
+
 	public Window_CallOfMadnessPerks(Pawn pawn, HediffComp_FourfoldImplant comp)
 		: base(null)
 	{
 		this.pawn = pawn;
 		this.comp = comp;
+		this.allPerkDefs = new List<CallOfMadnessPerkDef>(PerkPurchaseEngine.AllPerks());
 		CollapsedLanes.Clear();
 		base.doCloseX = true;
 		base.forcePause = true;
@@ -344,12 +348,13 @@ public class Window_CallOfMadnessPerks : Window
 		}
 		int num = 0;
 		int num2 = 0;
-		for (int i = 0; i < perks.Count; i++)
+		
+		for (int i = 0; i < allPerkDefs.Count; i++)
 		{
-			if (!(perks[i].lane != lane) && !perks[i].repeatable && !perks[i].isService)
+			if (!(allPerkDefs[i].lane != lane) && !allPerkDefs[i].repeatable && !allPerkDefs[i].isService)
 			{
 				num2++;
-				if (state.FindPerkRecord(perks[i].defName) != null)
+				if (state.FindPerkRecord(allPerkDefs[i].defName) != null)
 				{
 					num++;
 				}
