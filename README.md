@@ -1,4 +1,4 @@
-# The Four: Call of Madness (Unofficial Fork)
+# The Four: Call of Madness (OMW Fork)
 
 - EN: A brain implant that turns kills into points. Spend them on permanent upgrades for the pawn carrying it.
 - ZH: 一种将击杀转化为点数的脑部植入物。可消耗点数为携带它的棋子购买永久升级。
@@ -43,6 +43,10 @@ Nobody remembers who built it, and the host will not be the last to carry it.
 
 Craft the Fourfold cortical implant and install it in a colonist. Killing humanlikes pays Cortical Imprints and killing mechanoids, animals, insects and everything else pay Adaptive Data.
 
+- The Four is a need bar. It drains every day and refills only when the host kills something within five tiles of them.
+- The implant is transferable. Extract it and and give it to the next colonist without losing progression.
+- Have to be out of combat to buy perks.
+
 Use the implant's perk window to buy updates. The control is on the pawn's gizmo bar.
 
 - Upgrade/Imprinting - multiply what every kill pays
@@ -61,30 +65,24 @@ The Four - slow the need or raise its ceiling
 Presence - stop feeding the raid scaler with your pawn's value
 Specials - one-off upgrades, up to refusing to die
 
-- The Four is a need bar. It drains every day and refills only when the host kills something within five tiles of them.
-- The implant is transferable. Extract it and and give it to the next colonist without losing progression.
-- Have to be out of combat to buy perks.
-
 ## Technical Details
 
 - Safe to add to a save in progress but the Knife Believers faction will not be added.
-- TODO: use mod setting to remove the mod.
-- Tested with [FIXME mods](FIXME).
+- Mod settings has a "prepare for mod uninstall" button that will remove all implants and allow you to safely uninstall the mod.
+- Tested with [652 mods](FIXME).
 
 ## Language Support
 
-FIXME
-
-- English with machine translations for Simplified Chinese, Korean, Japanese, Russian, Spanish, and French.
+- English prepared for translation. Leave a comment for any languages you want translations for.
 
 ## Links
 
-- [Changelog](FIXME)
+- [Changelog](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked/blob/main/Docs/CHANGELOG.md)
 - [Steam](FIXME)
-- [GitHub](FIXME)
-- [AI Disclosure](FIXME)
-- [MIT License](FIXME)
+- [GitHub](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked)
+- [AI Disclosure](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked/blob/main/Docs/AI.md)
+- [MIT License](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked/blob/main/LICENSE)
 
-![Splash](FIXME)
+![Splash](https://raw.githubusercontent.com/oldmanwhistler/TheFourCallOfMadnessForked/refs/heads/main/Docs/images/splash-big.png)
 
-keywords: bloodthirst, progression fantasy, litrpg, isekai, numberslop
+keywords: bloodthirsty, progression fantasy, litrpg, isekai, numberslop
