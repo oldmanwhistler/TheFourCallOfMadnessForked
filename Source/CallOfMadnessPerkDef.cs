@@ -20,15 +20,15 @@ public class CallOfMadnessPerkDef : Def
 
 	public int uiOrder;
 
-	public string series;
+	public required string series;
 
 	public bool additive;
 
 	public bool requiresSettingTheFour;
 
-	public List<StatModifier> statOffsets;
+	public required List<StatModifier> statOffsets;
 
-	public List<StatModifier> statFactors;
+	public required List<StatModifier> statFactors;
 
 	public float hungerRateFactor = 1f;
 
@@ -50,7 +50,7 @@ public class CallOfMadnessPerkDef : Def
 
 	public float regenerationPerLevel;
 
-	public List<PawnCapacityModifier> capMods;
+	public required List<PawnCapacityModifier> capMods;
 
 	public float outgoingDamageFactor = 1f;
 
@@ -64,13 +64,13 @@ public class CallOfMadnessPerkDef : Def
 
 	public float meleeArmorPenetrationCE;
 
-	public TraitDef grantsTrait;
+	public required TraitDef grantsTrait;
 
 	public int grantsTraitDegree;
 
 	public bool consumedOnTrigger;
 
-	public HediffDef grantsHediff;
+	public required HediffDef grantsHediff;
 
 	public float gestationSpeedFactor = 1f;
 
@@ -90,7 +90,7 @@ public class CallOfMadnessPerkDef : Def
 
 	public bool serviceClearsBadHediffs;
 
-	public ThoughtDef serviceThought;
+	public required ThoughtDef serviceThought;
 
 	public bool repeatable;
 
@@ -98,7 +98,7 @@ public class CallOfMadnessPerkDef : Def
 
 	public int costPerLevel;
 
-	public List<StatModifier> statOffsetsPerLevel;
+	public required List<StatModifier> statOffsetsPerLevel;
 
 	public float ciBonusPerKillPerLevel;
 

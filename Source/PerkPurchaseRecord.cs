@@ -4,7 +4,7 @@ namespace CallOfMadness;
 
 public class PerkPurchaseRecord : IExposable
 {
-	public string perkDefName;
+	public required string perkDefName;
 
 	public int paidCI;
 

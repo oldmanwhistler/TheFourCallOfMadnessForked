@@ -9,7 +9,7 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 {
 	public List<ThingDef> apparel = new List<ThingDef>();
 
-	public ThingDef stuff;
+	public required ThingDef stuff;
 
 	public QualityCategory minQuality;
 
@@ -89,6 +89,6 @@ public class ScenPart_StartingApparel : ScenPart_PawnModifier
 	}
 
 	public ScenPart_StartingApparel()
-	{
+	{	
 	}
-}
+}	
