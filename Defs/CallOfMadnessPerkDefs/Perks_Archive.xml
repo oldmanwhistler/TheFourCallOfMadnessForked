@@ -20,7 +20,7 @@
          Deep      13 <=  15 CI,  104 <= 120 AD
          Unbound   36 <=  40 CI,  288 <= 320 AD
          Boundless 80 <= 100 CI,  640 <= 800 AD
-       CallOfMadnessPerkDef.ConfigErrors re-checks this at load.
+       CallOfMadnessPerkDef.ConfigErrors re-checks this at load. 
 
        These are ordinary purchase records, so extraction refunds them at their recorded
        price and capacity falls back to the factory 3 / 24 - which is exactly how a legal
@@ -29,15 +29,15 @@
   <CallOfMadness.CallOfMadnessPerkDef>
     <defName>CoM_ExpandedArchive</defName>
     <label>expanded archive</label>
-    <description>The implant partitions additional substrate for storage. It processes more at once, and forgets less of what it takes.\n\nRaises archive capacity to 15 cortical imprints and 120 adaptive data.</description>
+    <description>The implant partitions additional substrate for storage. It processes more at once, and forgets less of what it takes.\n\nRaises archive capacity to 16 cortical imprints and 128 adaptive data.</description>
     <lane>Archive</lane>
     <tier>1</tier>
     <uiOrder>-30</uiOrder>
     <costMode>Hybrid</costMode>
-    <costCI>2</costCI>
+    <costCI>1</costCI>
     <costAD>16</costAD>
-    <archiveCiCapacity>15</archiveCiCapacity>
-    <archiveAdCapacity>120</archiveAdCapacity>
+    <archiveCiCapacity>16</archiveCiCapacity>
+    <archiveAdCapacity>128</archiveAdCapacity>
   </CallOfMadness.CallOfMadnessPerkDef>
 
   <CallOfMadness.CallOfMadnessPerkDef>
@@ -48,8 +48,8 @@
     <tier>2</tier>
     <uiOrder>-29</uiOrder>
     <costMode>Hybrid</costMode>
-    <costCI>13</costCI>
-    <costAD>104</costAD>
+    <costCI>11</costCI>
+    <costAD>96</costAD>
     <archiveCiCapacity>40</archiveCiCapacity>
     <archiveAdCapacity>320</archiveAdCapacity>
     <prerequisites>
@@ -60,15 +60,15 @@
   <CallOfMadness.CallOfMadnessPerkDef>
     <defName>CoM_UnboundArchive</defName>
     <label>unbound archive</label>
-    <description>The four minds stop distinguishing between what they have recorded and what they are. There is no longer a clear boundary to run out of.\n\nRaises archive capacity to 100 cortical imprints and 800 adaptive data.</description>
+    <description>The four minds stop distinguishing between what they have recorded and what they are. There is no longer a clear boundary to run out of.\n\nRaises archive capacity to 120 cortical imprints and 960 adaptive data.</description>
     <lane>Archive</lane>
     <tier>3</tier>
     <uiOrder>-28</uiOrder>
     <costMode>Hybrid</costMode>
-    <costCI>36</costCI>
-    <costAD>288</costAD>
-    <archiveCiCapacity>100</archiveCiCapacity>
-    <archiveAdCapacity>800</archiveAdCapacity>
+    <costCI>33</costCI>
+    <costAD>272</costAD>
+    <archiveCiCapacity>120</archiveCiCapacity>
+    <archiveAdCapacity>960</archiveAdCapacity>
     <prerequisites>
       <li>CoM_DeepArchive</li>
     </prerequisites>
@@ -112,7 +112,7 @@
     <tier>4</tier>
     <uiOrder>-27</uiOrder>
     <costMode>Either</costMode>
-    <costCI>80</costCI>
+    <costCI>72</costCI>
     <costAD>640</costAD>
     <archiveCiCapacity>7500</archiveCiCapacity>
     <archiveAdCapacity>12000</archiveAdCapacity>
