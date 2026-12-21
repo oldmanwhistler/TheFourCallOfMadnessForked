@@ -78,7 +78,7 @@ Access the implant's perk window from the pawn's gizmo bar to buy updates.
 - Safe to upgrade from the 1.6 version of the mod -- all HediffDefs/PerkDefs remain the same.
 - Safe to add to a save in progress but the Knife Believers faction will not be added.
 - Mod settings has a "prepare for mod uninstall" button that will remove all implants and allow you to safely uninstall the mod.
-- Tested with [652 mods](FIXME).
+- Tested with [652 mods](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked/blob/main/Docs/tests/Modlist.md).
 
 ## Language Support
 
@@ -87,7 +87,7 @@ Access the implant's perk window from the pawn's gizmo bar to buy updates.
 ## Links
 
 - [Changelog](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked/blob/main/Docs/CHANGELOG.md)
-- [Steam](FIXME)
+- [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860210049)
 - [GitHub](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked)
 - [AI Disclosure](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked/blob/main/Docs/AI.md)
 - [MIT License](https://github.com/oldmanwhistler/TheFourCallOfMadnessForked/blob/main/LICENSE)
