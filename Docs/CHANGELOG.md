@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - FIXME
+## [2.0.0] - 2026/12/21
 
 - Fork from the original "The Four: Call of Madness (1.6)".
 - Updated to RimWorld 1.7.
